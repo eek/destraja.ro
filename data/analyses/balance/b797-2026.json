@@ -1,0 +1,75 @@
+{
+  "slug": "b797-2026",
+  "billId": "B797/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-30T09:14:41.658Z",
+  "basis": {
+    "text": "SF-8FC79FC8",
+    "baseline": "32e22b87111c8b06",
+    "analysis": 4.3,
+    "prompt": 2
+  },
+  "riskScore": 4.3,
+  "input": {
+    "textChars": 1557,
+    "memoChars": 2956,
+    "baseline": {
+      "file": "data/baseline/b797-2026.json",
+      "key": "32e22b87111c8b06",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un scop justificat de eliminare a unei discriminări, dar redactat fără limite și fără corelare cu protecția terenurilor fertile, a ariilor protejate și a bugetului agricol.",
+  "good": [
+    {
+      "text": "Fermierii și micii antreprenori fără fonduri europene primesc dreptul de a cere autorizație pentru imobile agroturistice pe teren agricol din extravilan, eliminând discriminarea bazată pe sursa de finanțare.",
+      "article": "art. unic",
+      "quote": "imobile cu destinație agroturistică, indiferent de sursa de finanțare a acestora;",
+      "lawQuote": "imobile cu destinație agroturistică pentru proiectele cu finanțare din fonduri europene;",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Fermierii și vecinii din zonele turistice riscă apariția unor vile mascate în pensiuni: textul nu definește imobilul agroturistic, nu cere legătura cu o fermă activă, nu limitează suprafața și nu interzice schimbarea destinației.",
+      "article": "art. unic",
+      "quote": "imobile cu destinație agroturistică, indiferent de sursa de finanțare a acestora;",
+      "lawQuote": "imobile cu destinație agroturistică pentru proiectele cu finanțare din fonduri europene;",
+      "weight": 2
+    },
+    {
+      "text": "Terenurile agricole fertile (clasele I–II), parcurile naționale, rezervațiile și monumentele devin expuse pensiunilor private: art. 92 alin. (3) preia automat lit. c), deși avizele speciale de mediu sau patrimoniu rămân necesare.",
+      "article": "art. unic (cu efect în art. 92 alin. (3))",
+      "quote": "imobile cu destinație agroturistică, indiferent de sursa de finanțare a acestora;",
+      "lawQuote": "doar construcțiile care servesc activităților agricole și/sau serviciilor conexe prevăzute la alin. (2) lit. c),",
+      "weight": 2
+    },
+    {
+      "text": "Fondul public de ameliorare a fondului funciar poate pierde venituri: art. 92 alin. (6) lit. a) scutește lit. c) de tariful de scoatere din circuitul agricol, extinzând gratuit scutirea la investiții private, fără estimare bugetară.",
+      "article": "art. unic (cu efect în art. 92 alin. (6) lit. a))",
+      "quote": "imobile cu destinație agroturistică, indiferent de sursa de finanțare a acestora;",
+      "lawQuote": "tariful prevăzut în anexa nr. 1 nu se datorează pentru scoaterea din circuitul agricol a terenurilor situate în extravilan privind:",
+      "weight": 2
+    }
+  ],
+  "fix": {
+    "text": "Mutarea imobilelor agroturistice cu finanțare privată într-o literă separată la art. 92 alin. (2) — excluzând terenurile de clasa I–II, ariile protejate și scutirea de tarif — și impunerea legăturii cu o fermă activă, a unei limite de suprafață și a interdicției schimbării destinației.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 2
+  },
+  "quotes": {
+    "checked": 4,
+    "verified": 4,
+    "lawChecked": 4,
+    "lawVerified": 4
+  }
+}

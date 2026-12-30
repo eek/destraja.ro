@@ -1,0 +1,92 @@
+{
+  "slug": "b796-2026",
+  "billId": "B796/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-30T09:16:01.915Z",
+  "basis": {
+    "text": "SF-E25ED00E",
+    "baseline": "a281fa9093a1be44",
+    "analysis": 2.3,
+    "prompt": 2
+  },
+  "riskScore": 2.3,
+  "input": {
+    "textChars": 1688,
+    "memoChars": 3393,
+    "baseline": {
+      "file": "data/baseline/b796-2026.json",
+      "key": "a281fa9093a1be44",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O lege simplă, cu risc redus, care adaugă o a 18-a zi liberă legală pe 22 decembrie, dar fără evaluarea costurilor și cu intrare în vigoare grăbită.",
+  "good": [
+    {
+      "text": "Salariații din mediul public și privat primesc o a 18-a zi liberă legală plătită, pe 22 decembrie, având răgaz de odihnă și posibilitatea de a comemora Revoluția din 1989.",
+      "article": "Art. I",
+      "quote": "- 1 decembrie;\n\n- 22 decembrie;\n\n- prima și a doua zi de Crăciun;",
+      "lawQuote": "– 30 noiembrie - Sfântul Apostol Andrei, cel Întâi chemat, Ocrotitorul României;\n– 1 decembrie;\n– prima și a doua zi de Crăciun;",
+      "weight": 2
+    },
+    {
+      "text": "Angajații obligați să lucreze pe 22 decembrie, în servicii esențiale sau cu activitate continuă, primesc automat protecția Codului Muncii (timp liber compensatoriu sau spor salarial), fără să li se impună obligații noi.",
+      "article": "Art. I",
+      "quote": "Art. 139 (1) Zilele de sărbătoare legală în care nu se lucrează sunt:",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Firmele private, mai ales IMM-urile din comerț, HoReCa, transporturi și contabilitate, pierd o zi lucrătoare în săptămâna de vârf dinaintea Crăciunului și suportă costuri cu sporuri sau reorganizarea muncii.",
+      "article": "Art. I",
+      "quote": "- 1 decembrie;\n\n- 22 decembrie;\n\n- prima și a doua zi de Crăciun;",
+      "lawQuote": "– 1 decembrie;\n– prima și a doua zi de Crăciun;",
+      "weight": 2
+    },
+    {
+      "text": "Spitalele, poliția, armata și alte servicii publice cu foc continuu vor avea costuri în plus cu sporurile sau recuperările, dar proiectul nu prezintă calcule și declară impactul bugetar „nesemnificativ”.",
+      "article": "Art. I",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Intrarea în vigoare la 3 zile de la publicare poate da peste cap turele, bugetele anuale și hotărârea de Guvern pentru punțile bugetarilor, care după legea actuală (art. 139 alin. 4) se adoptă până la 15 ianuarie.",
+      "article": "Art. II",
+      "quote": "„Art. II.-Prezenta lege intră în vigoare la trei zile de la data publicării în Monitorul Oficial al României, Partea I\".",
+      "lawQuote": "Până la data de 15 ianuarie a fiecărui an, se stabilesc prin hotărâre a Guvernului, pentru personalul din sistemul bugetar, zilele lucrătoare pentru care se acordă zile libere",
+      "weight": 2
+    },
+    {
+      "text": "În textul legii apare simplu „22 decembrie”, fără nicio denumire care să o lege de Revoluția din 1989, deși comemorarea Revoluției este întregul scop declarat al proiectului.",
+      "article": "Art. I",
+      "quote": "- 30 noiembrie - Sfântul Apostol Andrei, cel Întâi chemat, Ocrotitorul României;\n\n- 1 decembrie;\n\n- 22 decembrie;",
+      "weight": 1
+    },
+    {
+      "text": "Redactarea are scăpări tehnice: formula de adoptare scrie „Camera Deputaților” și pentru Senat, lipsește alineatul din art. 76 al Constituției, Art. II e pus între ghilimele, iar titlul „Sărbătorile legale” intră în alin. (1).",
+      "article": "Art. I, Art. II și formula de adoptare",
+      "quote": "cu respectarea prevederilor art. 75 și 76 din Constituția României. Președintele Senatului",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Amânarea intrării în vigoare pentru 1 ianuarie al anului următor (Art. II), adăugarea denumirii zilei în Art. I și corectarea erorilor de redactare ar elimina problemele de aplicare și tehnică legislativă.",
+    "removes": [
+      2,
+      3,
+      4
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.5
+  },
+  "quotes": {
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 3,
+    "lawVerified": 3
+  }
+}

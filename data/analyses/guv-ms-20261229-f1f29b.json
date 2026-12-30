@@ -1,0 +1,156 @@
+{
+  "billId": "guv-ms-20261229-f1f29b",
+  "slug": "guv-ms-20261229-f1f29b",
+  "updatedAt": "2026-12-30T08:21:33.333Z",
+  "coverage": {
+    "method": "whole-text-v1",
+    "form": "proiect",
+    "billChars": 3121,
+    "ordinanceChars": 0,
+    "memoChars": 13975,
+    "memoSupplied": 13975,
+    "marker": "SF-52A18A25"
+  },
+  "promptVersion": "d45f787c",
+  "baseline": {
+    "method": "baseline-v2",
+    "file": "data/baseline/guv-ms-20261229-f1f29b.json",
+    "form": "initiator",
+    "textHash": "52a18a25e0bf0e6e",
+    "fetchedAt": "2026-12-30T08:20:18.429Z",
+    "acts": 0,
+    "actsFound": 0,
+    "actsRepealed": 0,
+    "articlesFound": 0,
+    "articlesShown": 0,
+    "articleCap": 8000,
+    "articlesCut": 0,
+    "chars": 0,
+    "truncated": false,
+    "included": false,
+    "reason": "proiectul nu modifică un act numit în text"
+  },
+  "consensus": {
+    "riskScore": 3,
+    "riskLevel": "green",
+    "plainTitle": "Rețete compensate cu 90% pentru pensionarii cu venituri din pensii de până la 2.168 lei",
+    "summaryTlDr": "Măsură utilă: plafonul pentru medicamente compensate cu 90% crește de la 2.020 la 2.168 lei, ca pensionarii cu venituri mici să nu piardă reducerea după majorarea pensiilor. Calculul pare însă scurt cu 2 lei: cine are acum o pensie chiar la limita de 2.020 lei ar ajunge la circa 2.170 lei și ar ieși din program.",
+    "initiatorClaim": "Ministerul Sănătății vrea să coreleze plafonul programului cu majorarea punctului de referință de la 81 la 87 lei din ianuarie 2027, astfel încât accesul pensionarilor la medicamentele compensate cu 90% să nu fie afectat.",
+    "realityCheck": "Hotărârea păstrează un drept existent mai mult decât îl extinde: plafonul urcă odată cu pensiile. Nota de fundamentare aplică 7,3%, dar trecerea de la 81 la 87 lei înseamnă circa 7,41%, așa că unii pensionari aflați chiar la limita actuală pot pierde compensarea fără să fi câștigat ceva real. Dacă hotărârea se publică după 1 ianuarie 2027, rămâne neclar și ce se întâmplă cu rețetele eliberate între timp celor a căror pensie a trecut deja de 2.020 lei.",
+    "affectedGroups": [
+      "Sănătate & Educație"
+    ],
+    "senatForm": {
+      "articleRef": "Art. I (alin. (3^2)) și Art. II",
+      "proposalContent": "La Art. I, în cuprinsul alin. (3^2), și la Art. II, în sintagma nou-introdusă, suma „2.168 lei/lună inclusiv” se înlocuiește cu suma „2.170 lei/lună inclusiv”.",
+      "argumentation": "Punctul de referință crește de la 81 la 87 lei, adică cu circa 7,41%, nu 7,3%. O pensie de 2.020 lei ajunge astfel la 2.170 lei (2.020 : 81 x 87 = 2.169,6) și depășește plafonul de 2.168 lei. Pensionarul ar pierde compensarea de 90% doar din cauza majorării, contrar scopului declarat în nota de fundamentare.",
+      "otherComments": "Rog clarificarea regimului rețetelor eliberate între 1 ianuarie 2027 și publicarea hotărârii, ca pensionarii a căror pensie a trecut de 2.020 lei să nu piardă compensarea. Rog și completarea Secțiunii a 4-a din nota de fundamentare cu numărul estimat de beneficiari și costul pentru 2027."
+    }
+  },
+  "council": {
+    "agy": {
+      "model": "agy",
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 55035,
+      "sourceEndMarker": "SF-52A18A25",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Plafonul pentru medicamente compensate 90% la pensionari urcă la 2.168 lei",
+      "verdictShort": "Măsură utilă care păstrează compensarea cu 90% a medicamentelor pentru aproximativ 380.000 de pensionari cu venituri mici după indexarea din 2027, dar are o eroare de calcul de 2 lei la plafon și un risc de retroactivitate dacă apare în Monitorul Oficial după 1 ianuarie 2027.",
+      "initiatorClaim": "Ministerul Sănătății dorește să majoreze plafonul de pensie de la 2.020 lei la 2.168 lei/lună pentru ca pensionarii cu venituri mici să nu își piardă accesul la medicamentele compensate cu 90% din sublista B odată cu creșterea punctului de referință din ianuarie 2027.",
+      "realityCheck": "Proiectul actualizează efectiv plafonul în toate cele trei hotărâri de Guvern care guvernează programul (HG nr. 186/2009, HG nr. 720/2008 și HG nr. 521/2023). Însă creșterea reală a valorii punctului de referință de la 81 la 87 lei este de 7,41%, nu 7,3%, ceea ce împinge pensiile de 2.019–2.020 lei din 2026 la 2.169–2.170 lei în 2027, lăsând exact acești pensionari în afara plafonului de 2.168 lei; în plus, aplicarea depinde de modificarea ulterioară a trei ordine MS/CNAS și poate crea blocaje la rețete în primele zile ale anului.",
+      "blindSpotsCaught": "Diferența ascunsă dintre procentul teoretic de indexare (7,3%) și creșterea reală a valorii punctului de referință rotunjit de la 81 la 87 lei (+7,407%): aplicând 7,3% la 2.020 lei a rezultat 2.168 lei în loc de 2.170 lei (2.020 × 87 / 81 = 2.169,63 lei), ceea ce exclude involuntar tocmai pensionarii aflați la limita superioară a vechiului plafon.",
+      "constitutionalityNote": "Art. III (intrarea în vigoare la data fixă de 1 ianuarie 2027) contravine principiului neretroactivității (art. 15 alin. 2) și regulii existenței hotărârilor Guvernului de la publicarea în Monitorul Oficial (art. 108 alin. 4 din Constituție) în cazul în care publicarea intervine după 1 ianuarie 2027. Totodată, lipsa oricărei evaluări a impactului financiar în Secțiunea a 4-a vulnerabilizează fundamentarea în raport cu cerința indicării resurselor bugetare (art. 138 alin. 5 din Constituție).",
+      "euLawNote": "Nu pare să se aplice o regulă UE anume.",
+      "affectedGroups": [
+        "Sănătate & Educație"
+      ],
+      "keyFindings": [
+        "Pensionarii cu pensii de 2.019–2.020 lei în 2026 riscă să piardă compensarea de 90% (Art. I și Art. II): trecerea punctului de referință de la 81 la 87 lei reprezintă o majorare reală de 7,41%, care ridică aceste pensii la 2.169–2.170 lei/lună (cu rotunjirea la leu), peste noul plafon de 2.168 lei calculat cu 7,3%.",
+        "Risc de retroactivitate și vid temporar la farmacii (Art. III): actul fixează intrarea în vigoare la 1 ianuarie 2027, însă o hotărâre de Guvern publicată în Monitorul Oficial după această dată nu poate produce efecte retroactiv; până la publicare și până la modificarea celor trei ordine subsecvente MS/CNAS (nr. 726/507/2017, nr. 1857/441/2023 și nr. 563/2023), pensionarii care depășesc 2.020 lei după indexare riscă să nu poată ridica rețetele compensate cu 90%.",
+        "Lipsa calculelor financiare în Nota de fundamentare: Secțiunea a 4-a este complet necompletată, fără estimarea impactului bugetar pe FNUASS (50%) și bugetul de stat (40%) și fără fișa financiară cerută de art. 15 din Legea nr. 500/2002, deși consumul mediu lunar raportat depășește 33,9 milioane lei."
+      ],
+      "senatForm": {
+        "articleRef": "Art. I, Art. II și Art. III",
+        "proposalContent": "Majorarea plafonului de la 2.168 lei la 2.170 lei/lună inclusiv în Art. I și Art. II. La Art. III, corelarea intrării în vigoare cu data publicării în Monitorul Oficial dacă actul apare după 1 ianuarie 2027, plus stabilirea unui termen clar pentru actualizarea ordinelor MS/CNAS de aplicare.",
+        "argumentation": "Punctul de referință crește de la 81 la 87 lei (+7,41%, nu +7,3%). O pensie de 2.019-2.020 lei în 2026 ajunge la 2.169-2.170 lei în 2027, deci pensionarii de la limita plafonului pierd compensarea de 90%. În plus, o hotărâre publicată după 1 ianuarie 2027 nu poate intra în vigoare retroactiv (Constituția, art. 15 alin. 2 și art. 108 alin. 4).",
+        "otherComments": "Se impune completarea Secțiunii a 4-a din Nota de fundamentare cu estimarea impactului financiar și fișa financiară prevăzută de art. 15 din Legea nr. 500/2002, precum și actualizarea rapidă a ordinelor MS/CNAS nr. 726/507/2017, nr. 1857/441/2023 și nr. 563/2023 pentru a evita blocarea rețetelor în ianuarie 2027."
+      },
+      "reachedEnd": true,
+      "status": "ok"
+    },
+    "claude": {
+      "model": "claude",
+      "modelId": "claude-opus-5-6",
+      "durationMs": 35468,
+      "sourceEndMarker": "SF-52A18A25",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Rețete compensate cu 90% pentru pensionarii cu venituri din pensii de până la 2.168 lei",
+      "verdictShort": "Măsură utilă: plafonul pentru medicamente compensate cu 90% crește de la 2.020 la 2.168 lei, ca pensionarii cu venituri mici să nu piardă reducerea după majorarea pensiilor. Calculul pare însă scurt cu 2 lei: cine are acum o pensie chiar la limita de 2.020 lei ar ajunge la circa 2.170 lei și ar ieși din program.",
+      "initiatorClaim": "Ministerul Sănătății vrea să coreleze plafonul programului cu majorarea punctului de referință de la 81 la 87 lei din ianuarie 2027, astfel încât accesul pensionarilor la medicamentele compensate cu 90% să nu fie afectat.",
+      "realityCheck": "Hotărârea păstrează un drept existent mai mult decât îl extinde: plafonul urcă odată cu pensiile. Nota de fundamentare aplică 7,3%, dar trecerea de la 81 la 87 lei înseamnă circa 7,41%, așa că unii pensionari aflați chiar la limita actuală pot pierde compensarea fără să fi câștigat ceva real. Dacă hotărârea se publică după 1 ianuarie 2027, rămâne neclar și ce se întâmplă cu rețetele eliberate între timp celor a căror pensie a trecut deja de 2.020 lei.",
+      "blindSpotsCaught": "Diferența vine din rotunjire: 2.020 lei majorați cu 7,3% dau 2.167,46, adică 2.168 lei. Punctul de referință crește însă de la 81 la 87 lei, adică cu circa 7,41%, ceea ce duce o pensie de 2.020 lei la 2.170 lei. În plus, nota indică trei ordine subsecvente care trebuie modificate, inclusiv Normele tehnice aprobate prin Ordinul nr. 726/507/2017; întârzierea lor poate crea confuzie la medici și în farmacii.",
+      "constitutionalityNote": "Conținutul susține dreptul la ocrotirea sănătății (art. 34) și protecția socială (art. 47), iar hotărârea are ca temei art. 108 și OUG nr. 105/2024, care permite actualizarea plafonului prin HG. Punctul sensibil este data de 1 ianuarie 2027: conform art. 108 alin. (4), o hotărâre nepublicată este inexistentă, iar o publicare ulterioară ar ridica problema aplicării pentru trecut (art. 15 alin. (2)). Efectul ar fi favorabil pensionarilor, dar situația rețetelor deja eliberate trebuie clarificată, pentru previzibilitate (art. 1 alin. (5)).",
+      "euLawNote": "Nu pare să se aplice o regulă UE anume.",
+      "affectedGroups": [
+        "Sănătate & Educație"
+      ],
+      "keyFindings": [
+        "Art. I și Art. II: pensionarii aflați acum chiar la limita de 2.020 lei riscă să piardă compensarea de 90%. Dacă pensia crește proporțional cu punctul de referință, 2.020 : 81 x 87 = 2.169,6 lei, rotunjit la 2.170 lei, peste noul plafon de 2.168 lei. Problema apare la pensiile actuale de aproximativ 2.019-2.020 lei.",
+        "Art. I: pensionarii cu venituri din pensii și indemnizație socială de până la 2.168 lei pe lună inclusiv beneficiază de compensarea cu 90% a prețului de referință la medicamentele din sublista B, chiar dacă au și alte venituri. În ianuarie-noiembrie 2026, programul a avut 383.306 beneficiari.",
+        "Art. III: intrarea în vigoare este fixată la 1 ianuarie 2027, fără o regulă pentru cazul în care publicarea are loc mai târziu. Până la publicare, pensionarii trecuți de la sub 2.020 lei la o sumă mai mare pot fi tratați ca ieșiți din program și pot plăti mai mult la farmacie.",
+        "Nota de fundamentare, Secțiunea a 4-a: rubricile privind impactul bugetar nu conțin cifre, deși programul consumă în medie circa 33,95 milioane lei pe lună. Nu se arată câți beneficiari vor fi în 2027 și cât va costa noul plafon."
+      ],
+      "senatForm": {
+        "articleRef": "Art. I (alin. (3^2)) și Art. II",
+        "proposalContent": "La Art. I, în cuprinsul alin. (3^2), și la Art. II, în sintagma nou-introdusă, suma „2.168 lei/lună inclusiv” se înlocuiește cu suma „2.170 lei/lună inclusiv”.",
+        "argumentation": "Punctul de referință crește de la 81 la 87 lei, adică cu circa 7,41%, nu 7,3%. O pensie de 2.020 lei ajunge astfel la 2.170 lei (2.020 : 81 x 87 = 2.169,6) și depășește plafonul de 2.168 lei. Pensionarul ar pierde compensarea de 90% doar din cauza majorării, contrar scopului declarat în nota de fundamentare.",
+        "otherComments": "Rog clarificarea regimului rețetelor eliberate între 1 ianuarie 2027 și publicarea hotărârii, ca pensionarii a căror pensie a trecut de 2.020 lei să nu piardă compensarea. Rog și completarea Secțiunii a 4-a din nota de fundamentare cu numărul estimat de beneficiari și costul pentru 2027."
+      },
+      "reachedEnd": true,
+      "status": "ok"
+    },
+    "codex": {
+      "model": "codex",
+      "modelId": "gpt-6.1-sol",
+      "durationMs": 74892,
+      "sourceEndMarker": "SF-52A18A25",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Plafonul pentru medicamente crește, dar unii pensionari pot pierde compensarea de 90%",
+      "verdictShort": "Unii pensionari aflați la limita actuală de eligibilitate pot pierde compensarea de 90% după indexarea pensiei: plafonul propus nu acoperă integral creșterea descrisă chiar în nota de fundamentare. Măsura este utilă, dar calculul și data intrării în vigoare trebuie corectate.",
+      "initiatorClaim": "Inițiatorii urmăresc menținerea accesului pensionarilor la medicamente compensate cu 90% după majorarea pensiilor din ianuarie 2027. Pentru aceasta, propun creșterea plafonului lunar de la 2.020 la 2.168 lei.",
+      "realityCheck": "Art. I și II măresc plafonul cu 148 lei și păstrează eligibilitatea indiferent de alte venituri; compensarea privește prețul de referință al medicamentelor din sublista B, astfel că plata pacientului poate depăși 10% din prețul de vânzare. Creșterea punctului de referință de la 81 la 87 lei reprezintă aproximativ 7,4074%, nu 7,3%, iar o pensie de 2.020 lei poate ajunge, după indexare și rotunjire, la 2.170 lei, peste plafonul propus. Art. III fixează aplicarea la 1 ianuarie 2027, ceea ce necesită corectare dacă publicarea hotărârii intervine ulterior.",
+      "blindSpotsCaught": "Eroarea relevantă este folosirea procentului declarat de 7,3% în locul raportului dintre valorile de 87 și 81 lei. Separat, secțiunea 5.1 a notei identifică trei ordine care necesită modificări, deși secțiunea 8.1 tratează implementarea ca neaplicabilă; HG nu stabilește un termen pentru corelarea acestora și a sistemelor de prescriere și decontare.",
+      "constitutionalityNote": "Competența Guvernului este susținută de art. 108 din Constituție și de abilitarea pentru actualizarea plafonului invocată din OUG nr. 105/2024. Plafonul numeric este clar, însă calculul său nu asigură integral obiectivul social declarat; această necorelare nu dovedește automat neconstituționalitatea. Art. 1 alin. (5) impune corelarea normelor de aplicare. Art. III trebuie raportat la obligația publicării din art. 108 alin. (4) și la neretroactivitatea prevăzută de art. 15 alin. (2): o publicare ulterioară datei fixate nu poate fi ignorată prin simpla declarare a aplicării de la 1 ianuarie. Protecția sănătății și nivelul de trai, prevăzute de art. 34 și 47, susțin obiectivul măsurii. Finanțarea existentă este identificată, dar impactul suplimentar trebuie fundamentat inclusiv în raport cu art. 138 alin. (5). Art. 23 alin. (12) nu este incident, deoarece proiectul nu reglementează pedepse.",
+      "euLawNote": "Nu pare să se aplice o regulă UE anume.",
+      "affectedGroups": [
+        "Sănătate & Educație"
+      ],
+      "keyFindings": [
+        "Art. I și II: pensionarii cu pensii apropiate de plafonul actual de 2.020 lei pot depăși noul plafon exclusiv prin indexare și pot pierde accesul la compensarea de 90%. Raportul 87/81 justifică un plafon de cel puțin 2.170 lei pentru protejarea pensiilor anterior eligibile care cresc potrivit acestui raport; valoarea de 2.168 lei nu îndeplinește integral scopul declarat.",
+        "Art. I: procentul de 90% se aplică prețului de referință și numai medicamentelor din sublista B. Diferența dintre prețul de vânzare și prețul de referință poate rămâne suplimentar în sarcina pacientului; proiectul nu promite medicamente la 10% din orice preț de farmacie.",
+        "Art. III: dacă hotărârea este publicată după 1 ianuarie 2027, data fixată poate determina aplicarea unor reguli noi prescripțiilor și eliberărilor de medicamente anterioare publicării. Este necesară o regulă de intrare în vigoare care să respecte publicarea și neretroactivitatea.",
+        "Nota de fundamentare, secțiunea 4: rubricile privind impactul financiar și calculele nu sunt completate. Sunt indicate sursele existente de finanțare și consumul istoric, dar nu sunt estimate diferența de cheltuială, numărul beneficiarilor după indexare și efectul pe cinci ani; această lipsă nu dovedește, singură, inexistența finanțării.",
+        "Proiectul nu introduce taxe, sancțiuni, autorizații sau obligații administrative noi pentru cetățeni ori IMM-uri. Nu rezultă privilegii pentru anumite farmacii sau producători și nici restrângeri directe ale concurenței."
+      ],
+      "senatForm": {
+        "articleRef": "Art. I, art. II și art. III",
+        "proposalContent": "La art. I și II, plafonul de 2.168 lei se înlocuiește cu 2.170 lei. Art. III: «Prezenta hotărâre intră în vigoare la 1 ianuarie 2027, dar nu mai devreme de data publicării în Monitorul Oficial al României, Partea I.»",
+        "argumentation": "Raportul 87/81 înseamnă o creștere de aproximativ 7,4074%, nu 7,3%. O pensie de 2.020 lei poate ajunge, după indexare și rotunjire, la 2.170 lei; plafonul propus poate exclude beneficiari actuali. Intrarea în vigoare trebuie să respecte publicarea și neretroactivitatea.",
+        "otherComments": "Solicit completarea estimărilor bugetare cu numărul beneficiarilor, ipotezele de calcul și impactul pe cinci ani, precum și corelarea la timp a celor trei ordine indicate în secțiunea 5.1 a notei de fundamentare și a sistemelor de prescriere și decontare."
+      },
+      "reachedEnd": true,
+      "status": "ok"
+    }
+  },
+  "check": {
+    "analysis": "2026-12-30T08:21:33.333Z",
+    "checkedAt": "2026-12-30T09:09:09.111Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": []
+  }
+}

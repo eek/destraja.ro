@@ -1,0 +1,92 @@
+{
+  "slug": "b799-2026",
+  "billId": "B799/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-30T09:16:56.997Z",
+  "basis": {
+    "text": "SF-756ADDBD",
+    "baseline": "89e4f5fd8c7d95d5",
+    "analysis": 3.3,
+    "prompt": 2
+  },
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 5399,
+    "memoChars": 9527,
+    "baseline": {
+      "file": "data/baseline/b799-2026.json",
+      "key": "89e4f5fd8c7d95d5",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O lege cu scop reparatoriu legitim, dar vulnerabilă la CCR prin retroactivitate și lipsa sursei reale de finanțare.",
+  "good": [
+    {
+      "text": "Aproximativ 191.000 de copii ai persecutaților politic, etnic și ai beneficiarilor Legii 341/2004 își păstrează indemnizațiile în 2027, la nivelul din decembrie 2026, anulând suspendarea integrală impusă de OUG 54/2026.",
+      "article": "Art. I",
+      "quote": "În anul 2027 se mențin în plată la nivelul acordat/cuvenit pentru luna decembrie 2026:",
+      "lawQuote": "în anul 2027 nu se mai acordă drepturile bănești primite în calitatea de copil potrivit Legii nr. 341/2004, cu modificările și completările ulterioare, Decretului-lege nr. 118/1990",
+      "weight": 3
+    },
+    {
+      "text": "Copiii persoanelor persecutate etnic din categoriile prevăzute de OG 105/1999 nu mai sunt amânați până la 1 ianuarie 2028, putând primi indemnizațiile cuvenite încă din 2027.",
+      "article": "Art. I",
+      "quote": "indemnizațiile prevăzute de Ordonanța Guvernului nr. 105/1999 privind acordarea unor drepturi persoanelor persecutate de către regimurile instaurate în România cu începere de la 6 septembrie 1940",
+      "lawQuote": "Drepturile stabilite pentru copiii persoanelor care s-au aflat în una dintre situațiile prevăzute la art. 1 alin. (1) lit. c) și g) din Ordonanța Guvernului nr. 105/1999",
+      "weight": 2
+    },
+    {
+      "text": "Beneficiarii, mulți de vârstă înaintată, nu trebuie să depună cereri sau să deschidă procese: casele de pensii trebuie să le vireze banii din oficiu, într-o singură tranșă, în cel mult 30 de zile.",
+      "article": "Art. II alin. (2)",
+      "quote": "se plătesc din oficiu de către casele territoriale de pensii, într-o singură tranșă, în termen de cel mult 30 de zile de la data intrării în vigoare a prezentei legi.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Copiii beneficiari ai DL 118/1990, OG 105/1999 și Legii 341/2004 pot pierde restanțele din 2027: legea anulează retroactiv tăierile de la 1 ianuarie 2027 fără a fi legea de aprobare a OUG 54/2026, cu risc serios la CCR.",
+      "article": "Art. II alin. (1)",
+      "quote": "nu au fost acordate în perioada cuprinsă între data de 1 ianuarie 2027 și data intrării în vigoare a prezentei legi ca urmare a aplicării prevederilor art. 46 alin. (2) și (3)",
+      "weight": 3
+    },
+    {
+      "text": "Copiii persecutaților etnic amânați până în 2028 riscă blocaje la plățile curente din 2027: art. 46 menține doar sumele din decembrie 2026 și nu stabilește clar calculul pentru drepturile care nu erau încă în plată.",
+      "article": "Art. I și Art. II alin. (2)",
+      "quote": "Sumele prevăzute la alin. (1) se stabilesc la nivelul acordat/cuvenit pentru luna decembrie 2026, respectiv la nivelul stabilit prin decizia de acordare a drepturilor, după caz",
+      "lawQuote": "precum și pentru copiii prevăzuți la art. 3^1 alin. (1) din aceeași ordonanță se acordă începând cu data de 1 ianuarie 2028.",
+      "weight": 2
+    },
+    {
+      "text": "Cheltuieli de peste 3 miliarde lei pe an sunt repuse în plată fără fișă financiară și fără sursă reală de finanțare; bugetul Ministerului Muncii e menționat generic doar pentru restanțe, nu și pentru plățile curente din 2027.",
+      "article": "Art. I și Art. II alin. (3)",
+      "quote": "Fondurile necesare plății sumelor prevăzute la alin. (1) se asigură de la bugetul de stat, prin bugetul Ministerului Muncii, Familiei, Tineretului și Solidarității Sociale.",
+      "weight": 3
+    },
+    {
+      "text": "Textul are greșeli de redactare: lit. f) apare dublată la finalul lit. e), art. 46 păstrează cifra „(1)” deși rămâne un singur alineat, iar în art. II apare eroarea „casele territoriale de pensii”.",
+      "article": "Art. I și Art. II alin. (2)",
+      "quote": "și membrilor Academiei de Științe Tehnice din România; f) sprijinul material acordat urmașilor membrilor Academiei Române",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Adoptarea măsurilor direct în legea de aprobare a OUG nr. 54/2026, cu fișă financiară și sursă concretă de finanțare pentru tot anul 2027, plus o regulă clară de calcul pentru beneficiarii OG nr. 105/1999 care nu erau în plată în decembrie 2026.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.2
+  },
+  "quotes": {
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 3,
+    "lawVerified": 3
+  }
+}

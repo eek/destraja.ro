@@ -1,0 +1,102 @@
+{
+  "slug": "oug-65-2026",
+  "billId": "OUG nr. 65/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-30T09:20:09.724Z",
+  "basis": {
+    "text": "SF-D20DF4BF",
+    "baseline": "no-acts",
+    "analysis": 4,
+    "prompt": 2
+  },
+  "riskScore": 4,
+  "input": {
+    "textChars": 12917,
+    "memoChars": 0,
+    "baseline": "no-acts"
+  },
+  "summary": "O ordonanță utilă pe fond pentru protejarea pacienților și spitalelor, dar grăbită la trecerea pe formulare electronice și cu încă o amânare pentru pacienții medicilor fără contract cu Casa.",
+  "good": [
+    {
+      "text": "Pacienții asigurați nu vor plăti contribuție personală la clinicile și laboratoarele private în contract cu Casa pentru serviciile de ambulatoriu vizate, amânarea fiind prelungită până în 2029.",
+      "article": "art. 1",
+      "quote": "Termenele prevăzute la art. 230 alin. (2^6) și art. 386 alin. (6) din Legea nr. 95/2006 privind reforma în domeniul sănătății",
+      "weight": 3
+    },
+    {
+      "text": "Spitalele evită blocarea decontărilor din 2027, deoarece validarea datelor clinice și calculul DRG rămân la INMSS până la 1 ianuarie 2029, cât timp CNAS nu are personalul necesar.",
+      "article": "art. 2",
+      "quote": "Termenele prevăzute la art. 280 alin. (6) din Legea nr. 95/2006, republicată, cu modificările și completările ulterioare, și la art. X din Legea nr. 163/2025",
+      "weight": 3
+    },
+    {
+      "text": "Biletele de trimitere, scrisorile medicale și recomandările pentru dispozitive, îngrijiri la domiciliu, paliație sau reabilitare trec în format electronic prin PIAS, reducând birocrația pentru pacienți și medici.",
+      "article": "art. 3 alin. (1)",
+      "quote": "planul de proceduri specifice de medicină fizică și de reabilitare se emit în format electronic, prin Platforma informatică din asigurările de sănătate, denumită în continuare PIAS.",
+      "weight": 2
+    },
+    {
+      "text": "Biletele de trimitere pe hârtie se mai pot elibera șase luni până la epuizarea stocurilor și rămân valabile până la expirare, iar normele trebuie să permită și emiterea offline când PIAS nu funcționează.",
+      "article": "art. 3 alin. (2) și (3)",
+      "quote": "Condițiile privind emiterea formularelor medicale electronice, atât online, cât și offline în situații justificate în care nu se poate realiza comunicația cu PIAS",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Pacienții asigurați care plătesc consultația la specialiști fără contract cu Casa pierd încă cel puțin doi ani dreptul de a primi direct rețete compensate și trimiteri, fiind obligați la drumuri suplimentare la alți medici.",
+      "article": "art. 1",
+      "quote": "Termenele prevăzute la art. 230 alin. (2^6) și art. 386 alin. (6) din Legea nr. 95/2006 privind reforma în domeniul sănătății",
+      "weight": 2
+    },
+    {
+      "text": "Pacienții care au nevoie de dispozitive medicale, îngrijiri la domiciliu, paliație, reabilitare sau scrisori medicale nu au perioadă de tranziție pe hârtie, aceste documente trecând brusc în PIAS de la 1 ianuarie 2027.",
+      "article": "art. 3 alin. (1) și (2)",
+      "quote": "În perioada 1 ianuarie 2027-30 iunie 2027, în cadrul sistemului de asigurări sociale de sănătate se eliberează în continuare și formularele cu regim special unice pe țară, în format fizic",
+      "weight": 2
+    },
+    {
+      "text": "Medicii și spitalele nu au timp să se pregătească: ordonanța din 29 decembrie cere normele pentru emiterea online și offline până pe 31 decembrie 2026, iar obligația electronică începe chiar a doua zi, pe 1 ianuarie 2027.",
+      "article": "art. 3 alin. (1) și (3)",
+      "quote": "se reglementează prin ordin al ministrului sănătății și al președintelui Casei Naționale de Asigurări de Sănătate, care se aprobă până la data de 31 decembrie 2026 și se publică în Monitorul Oficial al României, Partea I.",
+      "weight": 2
+    },
+    {
+      "text": "Furnizorii privați de ambulatoriu în contract cu Casa rămân împiedicați încă cel puțin doi ani să încaseze contribuția personală prevăzută de lege, fără măsuri compensatorii sau reguli noi de finanțare.",
+      "article": "art. 1",
+      "quote": "solicitarea unei contribuții personale de către furnizorii privați care încheie contracte cu casele de asigurări de sănătate pentru unele servicii medicale acordate în ambulatoriu clinic de specialitate",
+      "weight": 1
+    },
+    {
+      "text": "Termenul din art. 1 nu este o dată fixă, ci depinde de adoptarea bugetului pe 2029, iar ordonanța nu impune etape obligatorii pentru adaptarea PIAS sau angajările la CNAS, riscând noi amânări.",
+      "article": "art. 1 și art. 2",
+      "quote": "se prorogă până la împlinirea termenului de 60 de zile de la data intrării în vigoare a legii bugetului de stat pe anul 2029.",
+      "weight": 1
+    },
+    {
+      "text": "Guvernul impune trecerea bruscă la formulare electronice prin ordonanță de urgență pe 29 decembrie, ocolind dezbaterea parlamentară deși recunoaște că modulul PIAS este încă în curs de operaționalizare.",
+      "article": "preambul, art. 3",
+      "quote": "portalul „e-SănătateaMea”, funcționalitate a Platformei informatice din asigurările de sănătate, iar componenta destinată formularelor medicale este în curs de operaționalizare",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Parlamentul ar trebui să extindă tranziția de șase luni pe hârtie la toate documentele din art. 3 alin. (1), cu un termen realist după publicarea ordinului, și să pună în art. 1 o dată fixă și etape obligatorii de implementare.",
+    "removes": [
+      1,
+      2,
+      4
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 2
+  },
+  "quotes": {
+    "checked": 10,
+    "verified": 10,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

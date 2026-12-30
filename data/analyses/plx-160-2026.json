@@ -34,7 +34,7 @@
     "riskScore": 7.7,
     "riskLevel": "red",
     "plainTitle": "Instituțiile ar putea refuza informații publice pe baza unor liste interne de „secrete” stabilite chiar de ele",
-    "summaryTlDr": "Sub pretextul combaterii cererilor abuzive, proiectul lasă fiecare șef de instituție să decidă prin ordin intern ce informații publice nu mai sunt publice. Introduce și un temei de refuz formulat vag, care poate fi folosit discreționar. Este un regres serios pentru transparență, aproape sigur neconstituțional.",
+    "summaryTlDr": "Sub pretextul combaterii cererilor abuzive, proiectul lasă fiecare șef de instituție să decidă prin ordin intern ce informații despre cercetări științifice, secrete comerciale sau brevete nu mai sunt publice. Introduce și un temei de refuz formulat vag, care poate fi folosit discreționar. Este un regres serios pentru transparență, aproape sigur neconstituțional.",
     "initiatorClaim": "Inițiatorii spun că vor să oprească cererile repetate sau de rea-credință care blochează instituțiile și să protejeze rezultatele cercetărilor, secretele comerciale și brevetele instituțiilor publice, obligând în schimb instituțiile să publice din oficiu informațiile timp de 5 ani.",
     "realityCheck": "Textul nu tratează deloc cererile repetate sau abuzive, deși expunerea de motive vorbește despre ele. În schimb, introduce categoria «informații cu regim special», stabilită prin ordinul conducătorului fiecărei instituții, și scoate aceste informații din dreptul de acces (art. 6 alin. 1). Permite apoi refuzul cererilor «formulate cu încălcarea alin. (1)», un criteriu fără conținut concret. Mai permite răspunsul doar verbal, la sediu, ceea ce poate lăsa solicitantul fără un răspuns scris pe care să-l conteste.",
     "affectedGroups": [
@@ -184,5 +184,63 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-11-24T15:11:42.073Z",
+    "checkedAt": "2026-12-30T13:03:37.442Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Sub pretextul combaterii cererilor abuzive, proiectul lasă fiecare șef de instituție să decidă prin ordin intern ce informații publice nu mai sunt publice. Introduce și un temei de refuz formulat vag, care poate fi folosit discreționar. Este un regres serios pentru transparență, aproape sigur neconstituțional.",
+        "proofs": [
+          {
+            "wrong": "ce informații publice nu mai sunt publice",
+            "why": "Șeful instituției poate scoate de la acces doar informații din categoriile definite de lege (cercetări științifice, secrete comerciale, patente), nu orice informație publică.",
+            "quote": "prin informație cu regim special se înțelege orice informație care privește cercetări științifice în curs de derulare sau finalizate, rezultate și metodologii ale cercetărilor științifice, informații privind secrete comerciale, patente",
+            "article": "art. I pct. 1 (art. 2 lit. d)"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Ce informații poate ascunde șeful instituției",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Șeful fiecărei instituții decide singur, prin ordin intern, ce informații publice nu mai sunt publice.",
+            "said": "proiectul lasă fiecare șef de instituție să decidă prin ordin intern ce informații publice nu mai sunt publice"
+          },
+          {
+            "model": "codex",
+            "says": "Șeful poate alege doar din categoriile enumerate de lege, chiar dacă acestea sunt largi.",
+            "said": "Competența privește categoriile enumerate, dar acestea sunt suficient de largi pentru a permite practici restrictive foarte diferite între instituții."
+          }
+        ],
+        "text": "Definiția limitează regimul special la cercetări științifice, rezultatele și metodologiile lor, secrete comerciale și patente. Prin ordin, șeful stabilește doar informații din aceste categorii. Are dreptate ChatGPT.",
+        "article": "art. I pct. 1 (art. 2 lit. d)",
+        "quote": "prin informație cu regim special se înțelege orice informație care privește cercetări științifice în curs de derulare sau finalizate, rezultate și metodologii ale cercetărilor științifice, informații privind secrete comerciale, patente"
+      },
+      {
+        "topic": "Poate instituția cere solicitantului să-și justifice interesul",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Refuzul pentru „încălcarea alin. (1)” poate fi folosit ca să i se ceară solicitantului să-și justifice interesul.",
+            "said": "Criteriul e imprevizibil și poate fi invocat arbitrar, de exemplu pentru a cere solicitantului să-și justifice interesul."
+          },
+          {
+            "model": "codex",
+            "says": "Trimiterea la alin. (1) nu permite, prin ea însăși, să i se ceară solicitantului justificarea unui interes.",
+            "said": "nu definește abuzul și nu permite, prin ea însăși, impunerea justificării unui interes personal."
+          }
+        ],
+        "text": "Noul alin. (1) dă dreptul oricărei persoane, fără vreo condiție de interes, cu excepția regimului special. Trimiterea la el nu permite cererea unei justificări. Are dreptate ChatGPT.",
+        "article": "art. I pct. 3 (art. 6 alin. 1)",
+        "quote": "Orice persoană are dreptul să solicite și să obțină de la autoritățile și instituțiile publice, în condițiile prezentei legi, informații de interes public, cu excepția celor pentru care s-a stabilit un regim special."
+      }
+    ]
+  }
 }

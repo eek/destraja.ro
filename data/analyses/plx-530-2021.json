@@ -36,7 +36,7 @@
     "plainTitle": "Închisoare pentru cei care nu fac munca în folosul comunității primită în locul amenzii neplătite. Totodată, legea șterge din greșeală infracțiunea de încălcare a ordinului european de protecție",
     "summaryTlDr": "Oamenii fără venituri și fără bunuri, care nu și-au putut plăti amenda, ajung să riște închisoare de la 3 luni la 2 ani și cazier dacă nu termină în 90 de zile munca în folosul comunității. În plus, prin rescrierea integrală a art. 287 din Codul penal, dispare infracțiunea de încălcare a ordinului european de protecție, ceea ce lasă victimele violenței fără protecție penală.",
     "initiatorClaim": "Inițiatorii spun că mulți contravenienți ignoră hotărârile definitive prin care amenda le-a fost înlocuită cu muncă în folosul comunității. Vor să fixeze un termen de executare și să pedepsească penal nerespectarea, pentru ca primăriile să aibă interes să ceară instanței înlocuirea amenzii.",
-    "realityCheck": "Legea prinde doar persoanele pentru care executarea silită a fost imposibilă, adică pe cei săraci. Dacă nu termină cele maximum 50 de ore de muncă (25 de ore pentru minorii de la 16 ani) în 90 de zile de la comunicarea mandatului de executare, devin infractori, deși termenul depinde și de felul în care primăria organizează munca. Singurele scuze acceptate sunt certificatul de handicap și avizul «inapt» de la medicina muncii; boala temporară, sarcina, îngrijirea unui copil sau a unui bolnav ori un program de lucru incompatibil nu sunt prevăzute. Efectul secundar cel mai grav: art. II înlocuiește actuala lit. h) din art. 287 Cod penal (încălcarea unei măsuri dispuse prin ordin european de protecție) și elimină alin. (3). Fapta ar fi dezincriminată, iar dezincriminarea se aplică retroactiv în favoarea agresorilor aflați în cercetare sau deja condamnați (art. 4 Cod penal).",
+    "realityCheck": "Legea prinde doar persoanele pentru care executarea silită a fost imposibilă, adică pe cei săraci. Dacă nu termină cele maximum 50 de ore de muncă (25 de ore pentru minorii de la 16 ani) în 90 de zile de la comunicarea mandatului de executare, devin infractori, deși termenul depinde și de felul în care primăria organizează munca. Singurele scuze prevăzute expres sunt certificatul de handicap și avizul «inapt» de la medicina muncii; boala temporară, sarcina, îngrijirea unui copil sau a unui bolnav ori un program de lucru incompatibil nu sunt prevăzute. Efectul secundar cel mai grav: art. II înlocuiește actuala lit. h) din art. 287 Cod penal (încălcarea unei măsuri dispuse prin ordin european de protecție) și elimină alin. (3). Fapta ar fi dezincriminată, iar dezincriminarea se aplică retroactiv în favoarea agresorilor aflați în cercetare sau deja condamnați (art. 4 Cod penal).",
     "affectedGroups": [
       "Justiție & Drepturi Civile",
       "Toți cetățenii",
@@ -174,5 +174,63 @@
         "reluare"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-12-16T08:44:20.604Z",
+    "checkedAt": "2026-12-30T13:00:28.427Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Legea prinde doar persoanele pentru care executarea silită a fost imposibilă, adică pe cei săraci. Dacă nu termină cele maximum 50 de ore de muncă (25 de ore pentru minorii de la 16 ani) în 90 de zile de la comunicarea mandatului de executare, devin infractori, deși termenul depinde și de felul în care primăria organizează munca. Singurele scuze acceptate sunt certificatul de handicap și avizul «inapt» de la medicina muncii; boala temporară, sarcina, îngrijirea unui copil sau a unui bolnav ori un program de lucru incompatibil nu sunt prevăzute. Efectul secundar cel mai grav: art. II înlocuiește actuala lit. h) din art. 287 Cod penal (încălcarea unei măsuri dispuse prin ordin european de protecție) și elimină alin. (3). Fapta ar fi dezincriminată, iar dezincriminarea se aplică retroactiv în favoarea agresorilor aflați în cercetare sau deja condamnați (art. 4 Cod penal).",
+        "proofs": [
+          {
+            "wrong": "Singurele scuze acceptate",
+            "why": "Acestea sunt doar scutirile scrise expres în proiect; regulile generale ale Codului penal despre vinovăție, pe care proiectul nu le înlătură, rămân aplicabile.",
+            "quote": "stare de fapt dovedită printr-un certificat de încadrare în grad de handicap sau un certificat de medicina muncii cu mențiunea inapt",
+            "article": "art. I pct. 2 (art. 39² alin. (3) din OG nr. 2/2001)"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Dacă minorii de 16-17 ani riscă închisoare",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Minorii de 16-17 ani fără bani riscă și ei până la 2 ani de închisoare dacă nu termină munca în 90 de zile.",
+            "said": "Persoanele fără venituri sau bunuri executabile (inclusiv minori de 16-17 ani) riscă până la 2 ani de închisoare"
+          },
+          {
+            "model": "codex",
+            "says": "Minorilor de 16-17 ani li se aplică regimul penal special al minorilor, nu automat închisoarea prevăzută pentru adulți.",
+            "said": "Pentru minorii de 16–17 ani, care pot primi asemenea obligații potrivit art. 39¹ existent, rămâne aplicabil regimul penal special al minorilor, nu automat pedeapsa închisorii prevăzută pentru adulți."
+          }
+        ],
+        "text": "Proiectul îi include pe minorii de la 16 ani (cel mult 25 de ore) și nu le prevede altă pedeapsă, dar nici nu schimbă regulile Codului penal pentru minori, care rămân în vigoare. Are dreptate ChatGPT.",
+        "article": "art. 39¹ alin. (2) din OG nr. 2/2001",
+        "quote": "pe o durată maximă de 50 de ore, iar pentru minori începând cu vârsta de 16 ani, de 25 de ore"
+      },
+      {
+        "topic": "Condamnare când întârzierea nu e vina contravenientului",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Pot ajunge la închisoare chiar fără rea-credință, de exemplu când primăria nu organizează munca la timp.",
+            "said": "chiar și atunci când nu au acționat cu rea-credință (de exemplu, dacă primăria nu organizează activitatea la timp sau dacă le lipsește o singură oră)"
+          },
+          {
+            "model": "codex",
+            "says": "Condamnarea nu e automată: trebuie dovedite vinovăția și posibilitatea de a executa, iar întârzierile primăriei nu ajung pentru condamnare.",
+            "said": "condamnarea nu rezultă automat din simpla depășire a termenului: trebuie dovedite inclusiv vinovăția și posibilitatea îndeplinirii obligației"
+          }
+        ],
+        "text": "Lit. h) pedepsește neexecutarea în 90 de zile și nu cere expres rea-credință, dar proiectul nu înlătură regulile generale ale Codului penal despre vinovăție, care rămân aplicabile. Are dreptate ChatGPT.",
+        "article": "art. II (art. 287 alin. (1) lit. h) Cod penal)",
+        "quote": "neexecutarea hotărârii judecătorești prin care contravenientul a fost obligat la prestarea unei activități în folosul comunității"
+      }
+    ]
+  }
 }

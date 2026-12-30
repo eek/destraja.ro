@@ -2,7 +2,7 @@
   "billId": "PL-x 43/2025",
   "slug": "plx-43-2025",
   "version": "initiator",
-  "updatedAt": "2026-12-21T09:00:47.123Z",
+  "updatedAt": "2026-12-30T10:10:27.403Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -12,136 +12,171 @@
     "memoSupplied": 22786,
     "marker": "SF-F43E7756"
   },
+  "promptVersion": "22e2cc3b",
   "baseline": {
     "method": "baseline-v2",
+    "file": "data/baseline/versions/plx-43-2025/initiator.json",
     "form": "initiator",
-    "included": false,
-    "reason": "legislatie.just.ro nu a răspuns: HTTP 500 pentru https://legislatie.just.ro/Public/DetaliiDocument/63969 (titlu: „Runtime Error”, 3420 caractere, început: „Runtime Error Server Error in '/' Application. Runtime Error Description: An application error occurred on the server. The current custom error settings for thi”)"
+    "textHash": "f43e7756283c2f65",
+    "fetchedAt": "2026-12-23T18:59:22.507Z",
+    "acts": 1,
+    "actsFound": 1,
+    "actsRepealed": 0,
+    "articlesFound": 20,
+    "articlesShown": 20,
+    "articleCap": 5270,
+    "articlesCut": 2,
+    "chars": 39787,
+    "truncated": false,
+    "included": true,
+    "key": "8122e874336c8333"
   },
   "consensus": {
-    "riskScore": 4.3,
+    "riskScore": 4.7,
     "riskLevel": "yellow",
-    "plainTitle": "Filmele românești primesc granturi de la stat în loc de împrumuturi",
-    "summaryTlDr": "Este o reformă utilă și aliniată la practica europeană: producătorii de film primesc bani nerambursabili în loc de credite de rambursat. Punctul slab este o sancțiune fără plafon: producătorii care nu își respectă obligațiile sunt excluși de la finanțare „cel puțin” 4 sesiuni, fără limită maximă și fără o procedură clară de constatare.",
-    "initiatorClaim": "Guvernul spune că finanțarea filmului românesc este blocată și dezavantajată față de restul UE, unde sprijinul e nerambursabil. Vrea alinierea la Convenția Consiliului Europei privind coproducția cinematografică și la regulile europene de ajutor de stat.",
-    "realityCheck": "Legea transformă creditul direct rambursabil al CNC în subvenție (sprijin financiar direct) de până la 50% din cheltuielile eligibile, 60% la coproducții transfrontaliere și 80% la filmele greu de realizat. Introduce o secțiune separată pentru coproducții minoritare, un concurs în trei etape cu interviu și depunere digitală a dosarelor. Lasă însă loc de arbitrar: criteriile de selecție sunt subiective, ponderea lor e stabilită prin regulament, iar sancțiunea de excludere nu are plafon. Contractele de credit în derulare rămân sub vechea lege, deci nu există o aplicare retroactivă în defavoarea beneficiarilor.",
+    "plainTitle": "Banii publici pentru film devin subvenții nerambursabile, nu credite de returnat",
+    "summaryTlDr": "Producătorii de film care încalcă ordonanța sau contractul cu CNC pierd accesul la bani publici pentru cel puțin 4 concursuri la rând, fără limită maximă și fără diferență între abateri mici și grave. Trecerea de la credite la subvenții este o reformă utilă, dar textul are contradicții care pot lovi chiar producătorii români, iar costul nu este calculat.",
+    "initiatorClaim": "Guvernul spune că aliniază finanțarea filmului la practica europeană și la Convenția Consiliului Europei privind coproducția cinematografică, înlocuind creditul rambursabil cu subvenția. Susține că sectorul este blocat și că producătorii români sunt dezavantajați față de cei din alte state UE.",
+    "realityCheck": "Producătorii primesc bani pe care nu îi mai returnează, dar riscă excluderea de la finanțare pentru minimum 4 sesiuni, iar producătorii persoane fizice pot fi lăsați pe dinafară, fiindcă art. 19 vorbește doar despre persoane juridice. Ordonanța se aplică deja din 9 decembrie 2024, iar legea o aprobă fără nicio corectură. Creditele rambursate nu vor mai realimenta în același fel Fondul cinematografic, însă expunerea de motive afirmă că nu există impact bugetar și nu prezintă niciun calcul.",
     "affectedGroups": [
       "IMM & Antreprenori",
       "Toți cetățenii",
-      "Sănătate & Educație",
+      "Contabili & Fiscalitate",
       "Justiție & Drepturi Civile"
     ],
     "senatForm": {
-      "articleRef": "Art. I pct. 21 – art. 34 alin. (2) OG 39/2005",
-      "proposalContent": "(2) Persoanele fizice și juridice pentru care Consiliul CNC a constatat, prin hotărâre motivată și contestabilă, nerespectarea obligațiilor contractuale nu pot beneficia de sprijin din Fondul cinematografic timp de 2 până la 4 sesiuni consecutive de concurs, în funcție de gravitatea încălcării.",
-      "argumentation": "„Cel puțin 4 sesiuni” nu are limită maximă și nu cere o constatare formală: o întârziere minoră poate scoate o firmă mică din finanțare ani de zile. Art. 1 alin. (5) din Constituție cere previzibilitate; sancțiunea trebuie graduală, motivată și supusă controlului judecătoresc (art. 21 și art. 53).",
-      "otherComments": "Corectați eroarea „OVERNU” din art. 16 alin. (7) în „nu”. La art. 16 alin. (3^3), stabiliți un termen și o fereastră minimă de audiență pentru difuzare. Publicați punctajele pe criterii și rezultatele fiecărei etape a concursului (art. 41-41^2), pentru transparență."
+      "articleRef": "Art. 34 alin. (2) din OG nr. 39/2005",
+      "proposalContent": "„(2) Persoanele care au încălcat grav obligațiile din contractele în derulare, fapt constatat prin decizie motivată a CNC, nu pot primi sprijin din Fondul cinematografic pentru 1-4 sesiuni consecutive, proporțional cu gravitatea faptei. Decizia poate fi contestată în contencios administrativ. Abaterile remediate în termen nu se sancționează.”",
+      "argumentation": "Textul actual impune excluderea pentru „cel puțin 4 sesiuni”, fără maxim și fără a distinge o întârziere minoră de o fraudă. Pentru o casă de producție mică, sancțiunea poate însemna închiderea. O durată gradată, o decizie motivată și dreptul la remediere respectă claritatea legii și proporționalitatea și păstrează protecția banilor publici.",
+      "otherComments": "Rog corelarea art. 19 cu art. 21 și 34 privind persoanele fizice autorizate și a art. 3 lit. d) cu art. 24 lit. c) privind cota minimă în coproducții. La art. 21 alin. (2) și (2^1), plafoanele de 160% și 80% să limiteze obligația de a cheltui în România, nu cheltuiala voluntară. Solicit și o estimare a impactului asupra Fondului cinematografic."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
       "modelId": "gemini-4-neon-high",
-      "durationMs": 70589,
+      "durationMs": 76288,
       "sourceEndMarker": "SF-F43E7756",
       "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Subvenții nerambursabile pentru filme, dar cu bani deviați spre seriale TV și excluderi fără limită",
-      "verdictShort": "Producătorii și regizorii români primesc subvenții nerambursabile în locul creditelor, dar pot fi interziși pe termen nelimitat de la finanțare pentru orice abatere contractuală, iar Fondul cinematografic riscă să piardă bani redirecționați de televiziuni spre propriile seriale fără concurs. Reforma aliniază industria filmului la practicile europene, însă a fost adoptată forțat prin OUG și fără niciun calcul de impact financiar.",
-      "initiatorClaim": "Guvernul (la inițiativa Ministerului Culturii și a CNC) susține că OUG nr. 142/2024 deblochează cinematografia și o aliniază la normele UE și la Convenția Consiliului Europei privind coproducțiile, înlocuind creditele rambursabile cu subvenții nerambursabile.",
-      "realityCheck": "În realitate, casele de producție și regizorii scapă de rambursarea creditelor, dar pierd accesul automat la sprijinul pentru succes la public/calitate artistică dacă nu câștigă un nou concurs (art. 27) și pot fi excluși fără limită maximă din concursuri pentru orice nerespectare a contractelor (art. 34 alin. (2)). Totodată, posturile TV pot devia până la 1% din contribuția pe publicitate către propriile filme și seriale TV doar pe baza unui sinopsis, fără selecție competitivă și cu difuzare la orice oră aleg (art. 16 alin. (3^1)-(3^3)). Inițiatorul nu prezintă nicio estimare financiară care să arate dacă Fondul cinematografic rezistă simultan renunțării la rambursări și redirecționării acestor sume.",
+      "plainTitle": "Bani nerambursabili pentru filme, dar cu portițe pentru TV și sancțiuni nelimitate",
+      "verdictShort": "Producătorii de film primesc finanțări nerambursabile în locul împrumuturilor rambursabile, o reformă așteptată, dar riscă excluderea pe termen nedeterminat din fond pentru orice abatere contractuală, iar PFA-urile pot fi blocate de o contradicție în lege. În plus, televiziunile pot redirecționa 1% din publicitate către propriile seriale fără concurs și fără obligație de difuzare la ore de audiență.",
+      "initiatorClaim": "Guvernul susține că OUG nr. 142/2024 aliniază urgent cinematografia românească la practicile europene și la Convenția Consiliului Europei privind coproducția, înlocuind creditele rambursabile cu subvenții nerambursabile și reducând birocrația din concursurile CNC.",
+      "realityCheck": "Reforma de fond (trecerea la granturi nerambursabile, depunerea digitală și pragurile mai mici pentru coproducții) ajută industria filmului, însă textul conține capcane concrete: producătorii care încalcă o obligație contractuală pot fi excluși din Fondul cinematografic pe o durată fără plafon maxim („cel puțin 4 sesiuni consecutive”), iar art. 19 limitează sprijinul direct la „persoane juridice”, contrazicând articolele care admit și PFA. Totodată, televiziunile pot direcționa 1% din contravaloarea publicității spre propriile seriale fără concurs CNC, doar pe baza unui sinopsis, diminuând banii disponibili pentru cinematografie, iar reguli esențiale de acordare a premiilor și ponderile de evaluare sunt mutate prin ordin de ministru.",
+      "blindSpotsCaught": "În art. 16, Guvernul a introdus alin. (3^1)–(3^3) pentru finanțarea serialelor TV cu până la 1% din publicitate, dar a omis să extindă trimiterile din alin. (4), (5), (6) și (7) — care se referă în continuare doar la „alin. (1)–(3)”. Rezultă o breșă tehnică prin care scăderea sumelor din contribuția datorată Fondului cinematografic (alin. 6) și obligația de a depune trimestrial dovezile de plată (alin. 5) nu acoperă formal noile finanțări pentru seriale TV. În plus, Expunerea de motive susține că proiectul nu are impact asupra bugetului general consolidat deoarece Fondul cinematografic este fond special, ignorând pierderea încasărilor viitoare din rambursările de credite și reducerea contribuțiilor virate de televiziuni.",
+      "constitutionalityNote": "Există două vulnerabilități serioase: (1) Art. 1 alin. (5) privind calitatea și previzibilitatea legii este afectat de sancțiunea fără plafon maxim din art. 34 alin. (2) („cel puțin 4 sesiuni consecutive”), de excluderea implicită a PFA din art. 19 în contradicție cu art. 21/24/34, de necorelarea art. 3 lit. d) cu art. 24 lit. c) și de trimiterile rupte din art. 16 alin. (4)–(7). (2) Art. 115 alin. (4) privind regimul ordonanțelor de urgență este fragil motivat: sunt invocate disfuncționalități cronice de peste 18 ani și o convenție din 2021, iar noul sistem nici nu devine aplicabil imediat, ci după până la 180 de zile necesare adoptării regulamentului și schemelor de ajutor de stat. Dispozițiile tranzitorii respectă însă art. 15 alin. (2) (neretroactivitatea), păstrând regulile vechi pentru contractele și dosarele deja în curs.",
+      "euLawNote": "Se aplică art. 107–108 TFUE și art. 54 din Regulamentul (UE) nr. 651/2014 (GBER) privind ajutoarele de stat pentru opere audiovizuale. Plafoanele de intensitate (50%, 60% coproducții transfrontaliere, 80% opere greu de realizat și coproducții cu țări DAC-OCDE) și limitele de cheltuire teritorială din art. 21 (maxim 160% din ajutor și maxim 80% din bugetul total) respectă art. 54 GBER, însă acordarea efectivă a subvențiilor nerambursabile, a mecanismului din art. 16 alin. (3^1) pentru televiziuni și a eventualului spațiu gratuit la SRR/SRTv impune parcurgerea procedurilor de avizare/notificare prevăzute de OUG nr. 77/2014 și conformarea cu regulile UE privind ajutorul de stat înainte de plată.",
       "affectedGroups": [
         "IMM & Antreprenori",
-        "Toți cetățenii"
+        "Contabili & Fiscalitate"
       ],
       "keyFindings": [
-        "Excludere fără plafon maxim pentru producători și cineaști (Art. I pct. 21 – art. 34 alin. (2)): persoanele fizice și juridice care nu respectă ordonanța sau obligațiile din contractele în derulare cu CNC nu mai pot primi sprijin «cel puțin 4 sesiuni consecutive», fără limită superioară și fără diferențiere între întârzieri minore și fraude grave.",
-        "Televiziunile pot redirecționa bani din Fondul cinematografic spre propriile seriale fără concurs (Art. I pct. 6 – art. 16 alin. (3^1)-(3^3)): operatorii de publicitate TV pot finanța direct filme și seriale TV cu până la 1% din contravaloarea minutelor de publicitate, la cererea posturilor TV, doar cu un sinopsis notificat la CNC și difuzare într-un interval orar decis exclusiv de post.",
-        "Condiționarea sprijinului pentru succes și eliminarea anonimizării scenariilor (Art. I pct. 18, 23, 27, 29): sprijinul pentru succes la public/calitate artistică se acordă doar pentru proiecte noi declarate câștigătoare la concurs (art. 27 alin. (2)), iar abrogarea secretizării scenariilor, combinată cu criterii generale în lege (art. 41) ale căror ponderi sunt lăsate la ordin de ministru, crește discreționarismul comisiilor.",
-        "Zero evaluare financiară și urgență contrazisă de propriile termene: tabelul de impact bugetar din Expunerea de Motive este complet gol (invocându-se statutul de fond special), iar OUG prevede 120 de zile pentru noul regulament plus încă 60 de zile pentru schemele de ajutor de stat, arătând că măsura nu se poate aplica imediat."
+        "Sancțiune disproporționată fără limită superioară pentru producători (art. I pct. 21 – art. 34 alin. (2)): cine nu respectă ordonanța sau obligațiile din contractele în derulare cu CNC nu mai poate primi bani din Fondul cinematografic „timp de cel puțin 4 sesiuni consecutive de concurs”. Lipsa unui plafon maxim și a unei gradări în funcție de gravitatea faptei permite excluderea practic definitivă a unui producător independent chiar și pentru o abatere minoră.",
+        "Redirecționarea fără concurs a banilor din publicitate către serialele televiziunilor (art. I pct. 6 – art. 16 alin. (3^1)–(3^3)): operatorii de publicitate pot finanța direct filme și seriale TV cu până la 1% din contravaloarea minutelor de publicitate, la cererea posturilor TV, doar pe baza unui sinopsis, fără concurs CNC și cu difuzare într-un interval orar ales exclusiv de postul TV (inclusiv noaptea). Mai grav, alin. (4)–(7) ale art. 16 nu au fost actualizate să includă alin. (3^1), creând incertitudine privind deductibilitatea și raportarea trimestrială a acestor sume.",
+        "Producătorii autorizați ca PFA riscă excluderea din finanțările directe (art. I pct. 8 – art. 19): textul modificat prevede că CNC acordă sprijin financiar direct doar „persoanelor juridice” înscrise în Registrul cinematografiei, deși art. 21 alin. (1), art. 24 lit. a) și art. 34 alin. (1) mențin dreptul persoanelor fizice autorizate (PFA) de a participa la concurs și de a primi sprijin.",
+        "Contradicție internă la pragurile de coproducție (art. I pct. 14 – art. 24 lit. c) vs. art. 3 lit. d)): deși art. 24 lit. c) reduce pragul participării românești la minimum 5% (multilateral) și 10% (bilateral), definiția „filmului în coproducție” din art. 3 lit. d) a rămas nemodificată la 10% și 20%, putând genera blocaje de eligibilitate.",
+        "Eliminarea anonimatului scenariilor și mutarea regulilor în legislație secundară (art. I pct. 18–19, 27, 29): abrogarea art. 39 alin. (3) elimină secretizarea scenariilor la concurs, iar abrogarea art. 28 și modificarea art. 27 și 41 mută modul de acordare a sprijinului pentru succes la public/calitate artistică și ponderile criteriilor de selecție într-un ordin al ministrului culturii."
       ],
-      "blindSpotsCaught": "Textul extras acoperă primele 12 din 21 de pagini ale OUG (până la Art. I pct. 35), însă Expunerea de Motive dezvăluie în dispozițiile tranzitorii o inegalitate subtilă: proiectele deja câștigătoare la concursuri anterioare pentru care nu s-au semnat încă contractele primesc direct contracte de sprijin nerambursabil, în timp ce câștigătorii care semnaseră deja rămân cu obligații de creditare. În plus, Art. I pct. 4 (art. 13 alin. (4) lit. f)) alocă până la 10% din Fondul cinematografic «în vederea administrării și funcționării Fondului cinematografic și pentru Arhiva Națională de Filme», fără a separa clar cât merge la birocrație și cât la restaurarea efectivă a filmelor.",
-      "constitutionalityNote": "Există două vulnerabilități serioase: (1) Art. 115 alin. (4) privind ordonanțele de urgență – Guvernul invocă disfuncționalități cronice vechi de 18 ani și o convenție din 2021, dar amână aplicarea reală prin termene de 120 + 60 de zile pentru acte subsecvente și scheme de ajutor de stat, contrazicând urgența imediată cerută de CCR; (2) Art. 1 alin. (5) privind claritatea și previzibilitatea legii – sancțiunea de excludere «cel puțin 4 sesiuni consecutive» (art. 34 alin. (2)) nu are plafon maxim și nu gradează gravitatea faptei, iar reguli esențiale ale competiției (ponderile criteriilor) sunt trimise integral la ordin de ministru.",
-      "euLawNote": "Plafoanele de sprijin nerambursabil (50%, 60% pentru coproducții transfrontaliere, 80% pentru opere greu de realizat) și obligația de cheltuire teritorială (art. 20, 21, 23) se aliniază corect la art. 54 din Regulamentul (UE) nr. 651/2014 (GBER). Risc pe dreptul concurenței și ajutoare de stat (art. 107 TFUE): redirecționarea contribuției parafiscale din publicitatea TV direct către serialele posturilor TV fără concurs și fără criterii culturale explicite (art. 16 alin. (3^1)), precum și protocolul cu SRR/SRTV pentru spațiu de emisie fără plată necesită parcurgerea strictă a procedurilor de ajutor de stat (OUG nr. 77/2014). Directivele (UE) 2018/958 și 2015/1535 (TRIS) nu sunt incidente.",
       "senatForm": {
-        "articleRef": "Art. I pct. 21 (Art. 34 alin. (2) OG 39/2005)",
-        "proposalContent": "La art. 34, alin. (2) se modifică: „(2) Persoanele fizice și juridice care încalcă grav, din culpă, obligațiile esențiale din contractele cu CNC și nu remediază neconformitatea în termenul notificat nu pot beneficia de sprijin din Fondul cinematografic pentru o perioadă de la 1 la 4 sesiuni consecutive, stabilită proporțional cu gravitatea faptei.”",
-        "argumentation": "Textul actual interzice accesul la finanțare „cel puțin 4 sesiuni consecutive”, fără plafon maxim și fără diferențiere între întârzieri minore și fraude grave. Lipsa limitei maxime încalcă cerința de previzibilitate a legii (art. 1 alin. (5) din Constituție) și riscă să blocheze definitiv casele independente de producție pentru abateri minore.",
-        "otherComments": "Recomandăm revizuirea art. 16 alin. (3^1)-(3^3), care permite redirecționarea a până la 1% din publicitatea TV spre seriale proprii fără concurs CNC și cu difuzare la orice oră, precum și completarea notei financiare (lipsesc estimările de impact asupra Fondului cinematografic la trecerea la subvenții nerambursabile)."
+        "articleRef": "Art. I pct. 21 (art. 34 alin. 2 din OG 39/2005)",
+        "proposalContent": "Art. 34 alin. (2) se modifică: «Persoanele fizice autorizate și juridice care încalcă din culpă obligații esențiale din contractele cu CNC nu pot beneficia de sprijin din Fondul cinematografic timp de 1 până la 4 sesiuni consecutive, stabilit proporțional cu gravitatea faptei prin decizie motivată a Consiliului.»",
+        "argumentation": "Sintagma «cel puțin 4 sesiuni consecutive» nu are plafon maxim și nu diferențiază abaterile minore de cele grave, permițând blocarea arbitrară a producătorilor pe termen nelimitat. Un interval clar (1–4 sesiuni), bazat pe culpă și decizie motivată, respectă proporționalitatea și art. 1 alin. (5) din Constituție.",
+        "otherComments": "Corelați și alte trei neconcordanțe din OUG: 1) includeți PFA în art. 19, în acord cu art. 21, 24 și 34; 2) actualizați art. 3 lit. d) la pragurile de 5%/10% din art. 24 lit. c); 3) corelați art. 16 alin. (4)-(7) cu alin. (3^1) și introduceți criterii concurențiale și de audiență pentru procentul de 1% redirecționat către seriale TV."
       },
       "reachedEnd": true,
       "status": "ok"
     },
     "claude": {
       "model": "claude",
-      "durationMs": 40209,
+      "modelId": "claude-opus-5-6",
+      "durationMs": 45302,
       "sourceEndMarker": "SF-F43E7756",
-      "riskScore": 3,
-      "riskLevel": "green",
-      "plainTitle": "Filmele românești primesc granturi de la stat în loc de împrumuturi",
-      "verdictShort": "Este o reformă utilă și aliniată la practica europeană: producătorii de film primesc bani nerambursabili în loc de credite de rambursat. Punctul slab este o sancțiune fără plafon: producătorii care nu își respectă obligațiile sunt excluși de la finanțare „cel puțin” 4 sesiuni, fără limită maximă și fără o procedură clară de constatare.",
-      "initiatorClaim": "Guvernul spune că finanțarea filmului românesc este blocată și dezavantajată față de restul UE, unde sprijinul e nerambursabil. Vrea alinierea la Convenția Consiliului Europei privind coproducția cinematografică și la regulile europene de ajutor de stat.",
-      "realityCheck": "Legea transformă creditul direct rambursabil al CNC în subvenție (sprijin financiar direct) de până la 50% din cheltuielile eligibile, 60% la coproducții transfrontaliere și 80% la filmele greu de realizat. Introduce o secțiune separată pentru coproducții minoritare, un concurs în trei etape cu interviu și depunere digitală a dosarelor. Lasă însă loc de arbitrar: criteriile de selecție sunt subiective, ponderea lor e stabilită prin regulament, iar sancțiunea de excludere nu are plafon. Contractele de credit în derulare rămân sub vechea lege, deci nu există o aplicare retroactivă în defavoarea beneficiarilor.",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Banii publici pentru film devin subvenții nerambursabile, nu credite de returnat",
+      "verdictShort": "Producătorii de film care încalcă ordonanța sau contractul cu CNC pierd accesul la bani publici pentru cel puțin 4 concursuri la rând, fără limită maximă și fără diferență între abateri mici și grave. Trecerea de la credite la subvenții este o reformă utilă, dar textul are contradicții care pot lovi chiar producătorii români, iar costul nu este calculat.",
+      "initiatorClaim": "Guvernul spune că aliniază finanțarea filmului la practica europeană și la Convenția Consiliului Europei privind coproducția cinematografică, înlocuind creditul rambursabil cu subvenția. Susține că sectorul este blocat și că producătorii români sunt dezavantajați față de cei din alte state UE.",
+      "realityCheck": "Producătorii primesc bani pe care nu îi mai returnează, dar riscă excluderea de la finanțare pentru minimum 4 sesiuni, iar producătorii persoane fizice pot fi lăsați pe dinafară, fiindcă art. 19 vorbește doar despre persoane juridice. Ordonanța se aplică deja din 9 decembrie 2024, iar legea o aprobă fără nicio corectură. Creditele rambursate nu vor mai realimenta în același fel Fondul cinematografic, însă expunerea de motive afirmă că nu există impact bugetar și nu prezintă niciun calcul.",
+      "blindSpotsCaught": "Definiția filmului în coproducție de la art. 3 lit. d) cere în continuare o participare românească de minimum 20% (bilaterale) și 10% (multilaterale), dar noul art. 24 lit. c) admite 10% și 5%. Un film poate deci îndeplini condiția de finanțare fără să se încadreze în definiția legală. În plus, art. 16 alin. (4)-(6), despre virarea sumelor neutilizate, dovada plăților și scăderea din contribuție, trimite la alin. (1)-(3), fără să menționeze expres noul alin. (3^1) privind filmele și serialele TV. Interviul din etapa a III-a a concursului (art. 41^1) nu are criterii proprii în ordonanță.",
+      "constitutionalityNote": "Principala vulnerabilitate ține de art. 115 alin. (4) din Constituție: urgența este motivată mai ales prin decalaje vechi, „disfuncționalitate cronică” și oportunitate, nu printr-o situație extraordinară clar delimitată. Contradicțiile dintre art. 3, 19, 21, 24 și 34 ridică probleme de claritate față de art. 1 alin. (5), iar excluderea fără limită maximă ridică probleme de proporționalitate. Privind art. 15 alin. (2), expunerea de motive arată că dosarele depuse și contractele în derulare rămân sub legea veche, ceea ce reduce riscul de retroactivitate. Art. 34 alin. (2) nu precizează însă dacă excluderea privește și abateri anterioare datei de 9 decembrie 2024 din contracte aflate încă în derulare.",
+      "euLawNote": "Se aplică art. 54 din Regulamentul (UE) nr. 651/2014 privind ajutoarele pentru opere audiovizuale. Plafoanele de 50%, 60% și 80% se încadrează în limitele lui, care permit până la 100% pentru operele dificile și coproducțiile cu țări de pe lista OCDE. Regulamentul limitează însă cât poate statul să oblige producătorul să cheltuiască pe teritoriul său (160% din ajutor, cel mult 80% din buget), nu cât poate acesta cheltui voluntar, iar art. 21 alin. (2) și (2^1) formulează greșit această limită.",
       "affectedGroups": [
         "IMM & Antreprenori",
-        "Sănătate & Educație",
-        "Justiție & Drepturi Civile"
+        "Toți cetățenii"
       ],
       "keyFindings": [
-        "Art. 34 alin. (2): producătorii (în mare parte firme mici) și persoanele fizice care nu respectă ordonanța sau un contract cu CNC pierd accesul la Fondul cinematografic „cel puțin 4 sesiuni consecutive”. Nu există o limită maximă, o gradare după gravitate sau o procedură formală de constatare.",
-        "Art. 20 alin. (3)-(4), art. 23 și art. 19: creditul rambursabil e înlocuit cu subvenție nerambursabilă de 50%, 60% sau 80% din cheltuielile eligibile. Este un beneficiu clar pentru producători și o pierdere a sumelor care s-ar fi întors în Fondul cinematografic.",
-        "Art. 22 alin. (5): un producător poate obține maximum 3 proiecte de dezvoltare pe an. Art. 22 alin. (4) și art. 48 alin. (2^1) impun termene stricte: înscrierea la producție în 2 ani, dovada dezvoltării în 12 luni, contract în 6 luni. Altfel sprijinul se pierde sau devine neconform.",
-        "Art. 16 alin. (3^1)-(3^3): televiziunile pot direcționa până la 1% din contravaloarea publicității către filme și seriale proprii. Sunt apoi obligate să le difuzeze, dar în orice interval orar aleg ele, deci obligația poate fi golită de conținut prin difuzare la ore fără audiență.",
-        "Art. 21 alin. (2)-(2^1): obligația de a cheltui în România între 50% și 160% din ajutor, plafonată la 80% din bugetul total, respectă art. 54 din Regulamentul (UE) 651/2014.",
-        "Art. 36 și art. 41-41^2: directorul CNC numește singur comisia economico-financiară de 3 persoane. Etapa a III-a (interviul) nu are criterii prevăzute în lege, ceea ce creează risc de arbitrar. Termenul de 5 zile lucrătoare pentru remedierea erorilor din dosar este însă o garanție bună pentru solicitanți.",
-        "Art. 13 alin. (4) lit. f): până la 10% din Fond poate merge la administrarea Fondului și la Arhiva Națională de Filme, fără o defalcare minimă pentru conservarea patrimoniului."
+        "Art. 34 alin. (2): cine nu a respectat ordonanța și obligațiile din contractele în derulare cu CNC nu mai poate primi sprijin din Fondul cinematografic „cel puțin 4 sesiuni consecutive”. Nu există durată maximă, grade de gravitate sau posibilitatea de a remedia abaterea, deși pentru o casă de producție mică sancțiunea poate însemna închiderea.",
+        "Art. 19 acordă sprijinul direct doar „persoanelor juridice”, în timp ce art. 21 alin. (1) și art. 34 alin. (1) permit și persoanelor fizice autorizate să îl ceară. Un producător persoană fizică poate fi respins pe baza unui articol și admis pe baza altuia.",
+        "Art. 21 alin. (2) și (2^1): producătorul trebuie să cheltuiască în România minimum 50% din ajutor, „dar nu mai mult de 160%” din ajutor și nici peste 80% din bugetul filmului. Citit literal, textul îl pune în culpă pe producătorul care își face tot filmul în România.",
+        "Art. 19, 20 și 23: creditul rambursabil este înlocuit cu ajutor nerambursabil de până la 50% din cheltuielile eligibile, 60% la coproducțiile transfrontaliere și 80% la filmele greu de realizat și la coproducțiile cu țări de pe lista OCDE. Este un avantaj real pentru producători, dar riscul financiar trece în mare parte la fondul public.",
+        "Art. 37 alin. (3) rezervă minimum 15% din fonduri debuturilor de lungmetraj, 10% documentarelor, 5% animației, 5% scurtmetrajelor de ficțiune și 10% coproducțiilor minoritare. Este o protecție concretă pentru categorii care altfel concurează greu cu producătorii consacrați."
       ],
-      "blindSpotsCaught": "Textul primit al ordonanței este trunchiat: s-au citit 12 din 21 de pagini. Lipsesc deci dispozițiile tranzitorii (art. II și următoarele), anexele 2 și 3 și eventualele abrogări, iar analiza lor se bazează doar pe expunerea de motive. Potrivit acesteia, producătorii cu credite în curs pot opta să păstreze drepturile de exploatare încă 10 ani, cu plata unui procent din venituri către CNC și cedarea drepturilor de prezentare publică. Termenul de opțiune de 1 an poate surprinde producătorii neinformați. Protocolul CNC–SRR–SRTV privind difuzarea filmelor românești poate constitui ajutor de stat dacă spațiul de emisie e acordat gratuit, lucru recunoscut chiar de inițiator. Art. 16 alin. (7) conține o eroare de redactare („OVERNU”), care trebuie citită „nu reprezintă co-finanțare”.",
-      "constitutionalityNote": "Folosirea ordonanței de urgență (art. 115 alin. (4)) se sprijină pe o motivare generică și retorică („blocaj”, „pierdere iremediabilă”). Curtea Constituțională a sancționat astfel de motivări în alte cazuri, dar aici nu sunt afectate drepturi fundamentale în sensul art. 115 alin. (6). Art. 34 alin. (2) ridică probleme de previzibilitate (art. 1 alin. (5)) și de proporționalitate (art. 53) prin sintagma „cel puțin 4 sesiuni”, fără plafon și fără criterii de gradare. Dispozițiile tranzitorii, așa cum sunt descrise în expunerea de motive, mențin contractele în curs sub legea veche și soluționează dosarele depuse după legea de la data depunerii, deci respectă art. 15 alin. (2).",
-      "euLawNote": "Schemele de sprijin trebuie să respecte art. 54 GBER (Regulamentul 651/2014): intensitate de 50%, 60% la coproducții transfrontaliere, 80% la opere greu de realizat, iar teritorializarea cheltuielilor de maximum 160% din ajutor și maximum 80% din buget este conformă. Directiva 2018/958 nu se aplică, deoarece nu sunt reglementate profesii. Nici Directiva TRIS 2015/1535 nu se aplică, deoarece nu există reguli tehnice pentru servicii ale societății informaționale; platforma digitală a CNC este doar o modalitate administrativă. Alinierea la Convenția Consiliului Europei privind coproducția cinematografică (revizuită) este pozitivă. Schemele de ajutor de stat trebuie notificate sau înregistrate conform OUG 77/2014.",
       "senatForm": {
-        "articleRef": "Art. I pct. 21 – art. 34 alin. (2) OG 39/2005",
-        "proposalContent": "(2) Persoanele fizice și juridice pentru care Consiliul CNC a constatat, prin hotărâre motivată și contestabilă, nerespectarea obligațiilor contractuale nu pot beneficia de sprijin din Fondul cinematografic timp de 2 până la 4 sesiuni consecutive de concurs, în funcție de gravitatea încălcării.",
-        "argumentation": "„Cel puțin 4 sesiuni” nu are limită maximă și nu cere o constatare formală: o întârziere minoră poate scoate o firmă mică din finanțare ani de zile. Art. 1 alin. (5) din Constituție cere previzibilitate; sancțiunea trebuie graduală, motivată și supusă controlului judecătoresc (art. 21 și art. 53).",
-        "otherComments": "Corectați eroarea „OVERNU” din art. 16 alin. (7) în „nu”. La art. 16 alin. (3^3), stabiliți un termen și o fereastră minimă de audiență pentru difuzare. Publicați punctajele pe criterii și rezultatele fiecărei etape a concursului (art. 41-41^2), pentru transparență."
+        "articleRef": "Art. 34 alin. (2) din OG nr. 39/2005",
+        "proposalContent": "„(2) Persoanele care au încălcat grav obligațiile din contractele în derulare, fapt constatat prin decizie motivată a CNC, nu pot primi sprijin din Fondul cinematografic pentru 1-4 sesiuni consecutive, proporțional cu gravitatea faptei. Decizia poate fi contestată în contencios administrativ. Abaterile remediate în termen nu se sancționează.”",
+        "argumentation": "Textul actual impune excluderea pentru „cel puțin 4 sesiuni”, fără maxim și fără a distinge o întârziere minoră de o fraudă. Pentru o casă de producție mică, sancțiunea poate însemna închiderea. O durată gradată, o decizie motivată și dreptul la remediere respectă claritatea legii și proporționalitatea și păstrează protecția banilor publici.",
+        "otherComments": "Rog corelarea art. 19 cu art. 21 și 34 privind persoanele fizice autorizate și a art. 3 lit. d) cu art. 24 lit. c) privind cota minimă în coproducții. La art. 21 alin. (2) și (2^1), plafoanele de 160% și 80% să limiteze obligația de a cheltui în România, nu cheltuiala voluntară. Solicit și o estimare a impactului asupra Fondului cinematografic."
       },
       "reachedEnd": true,
       "status": "ok"
     },
     "codex": {
       "model": "codex",
-      "durationMs": 64108,
+      "modelId": "gpt-6.1-sol",
+      "durationMs": 81702,
       "sourceEndMarker": "SF-F43E7756",
       "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Bani nerambursabili pentru filme, cu reguli de excludere prea largi",
-      "verdictShort": "Producătorii care au încălcat obligații legale sau contractuale pot pierde accesul la finanțarea CNC pentru minimum patru sesiuni, fără un plafon expres și fără diferențierea gravității abaterilor. Trecerea la finanțări nerambursabile este utilă, dar această excludere și controlul insuficient precizat al finanțării producțiilor TV justifică un risc mediu; evaluarea rămâne provizorie deoarece lipsesc ultimele nouă pagini ale ordonanței.",
-      "initiatorClaim": "Guvernul urmărește modernizarea finanțării cinematografiei prin înlocuirea creditelor rambursabile cu sprijin nerambursabil, adaptarea coproducțiilor la cadrul european și simplificarea concursurilor CNC.",
-      "realityCheck": "Textul permite excluderea solicitanților de la finanțare pentru nerespectarea obligațiilor, fără să distingă expres între abateri minore și grave. Introduce sprijin nerambursabil și permite direcționarea unei părți din contribuțiile aferente publicității către filme și seriale solicitate de televiziuni, ceea ce poate reduce resursele disponibile pentru concursurile Fondului cinematografic. Extrasul normativ se oprește la punctul 35: regulile tranzitorii descrise în expunerea de motive nu pot fi considerate verificate ca dispoziții adoptabile.",
+      "plainTitle": "Finanțarea filmelor prin granturi: sprijin util, dar cu excluderi și reguli neclare",
+      "verdictShort": "Producătorii care nu respectă legea și contractele CNC riscă pierderea finanțării pentru minimum patru sesiuni de concurs, fără o durată maximă stabilită expres. Aprobarea ordonanței păstrează o reformă utilă a finanțării filmelor, dar și necorelări care pot afecta accesul la bani.",
+      "initiatorClaim": "Guvernul urmărește înlocuirea creditelor rambursabile cu sprijin nerambursabil, adaptarea finanțării cinematografiei la practicile europene și simplificarea concursurilor. Invocă blocaje ale sectorului, protejarea patrimoniului și facilitarea coproducțiilor internaționale.",
+      "realityCheck": "Legea de aprobare nu introduce pentru prima dată aceste măsuri: articolul unic aprobă fără amendamente OUG nr. 142/2024, ale cărei modificări apar deja în forma consolidată din 9 decembrie 2024. Păstrează atât avantajele granturilor și ale înscrierii digitale, cât și excluderea de minimum patru sesiuni și contradicțiile privind eligibilitatea coproducțiilor. Transformarea finanțării viitoare nu trebuie confundată cu anularea creditelor vechi, iar caracterul special al Fondului cinematografic nu justifică singur afirmația că reforma nu are impact asupra finanțelor publice.",
+      "blindSpotsCaught": "La art. 21 alin. (2) și (2¹), plafoanele teritoriale trebuie formulate ca limite ale obligației de cheltuire impuse beneficiarului, nu ca interdicție de a cheltui voluntar mai mult în România. Separat, regulile despre contractele vechi și prelungirea exploatării filmelor descrise în expunerea de motive nu produc efecte juridice prin simpla lor prezentare în motivare. Anomaliile de numerotare din extras nu justifică, singure, un verdict de neconstituționalitate.",
+      "constitutionalityNote": "Art. 1 alin. (5) este relevant pentru contradicțiile de eligibilitate și pentru excluderea de minimum patru sesiuni fără plafon maxim expres. Remediul este precizarea beneficiarilor, a duratei și a criteriilor de individualizare; lipsa repetării unei căi de atac nu înseamnă înlăturarea contenciosului administrativ sau încălcarea automată a art. 21. Motivarea OUG prin disfuncționalități cronice și obiective generale ridică o problemă distinctă sub art. 115 alin. (4): trebuie demonstrată situația extraordinară concretă și imposibilitatea amânării, iar aprobarea parlamentară nu vindecă automat un asemenea viciu. Nu rezultă din prevederile analizate o retroactivitate certă în sensul art. 15 alin. (2). Art. 23 alin. (12), privind pedepsele, nu este temeiul direct pentru evaluarea acestei excluderi administrative de la finanțare.",
+      "euLawNote": "Sunt aplicabile art. 107-108 TFUE și, pentru ajutoarele acordate în temeiul exceptării pe categorii, art. 54 din Regulamentul (UE) nr. 651/2014. Acesta condiționează plafonul de 60% pentru coproducții transfrontaliere de finanțarea din mai mult de un stat membru și participarea producătorilor din mai mult de un stat membru; formularea națională trebuie corelată cu aceste condiții. Trebuie verificate cumulul ajutoarelor, cheltuielile eligibile și limitele obligațiilor teritoriale, inclusiv 160% din ajutor și 80% din bugetul producției. Directiva (UE) 2018/958 nu este declanșată de simpla reglementare a finanțării filmelor, iar înscrierea dosarelor pe o platformă digitală nu constituie, prin ea însăși, o regulă tehnică notificabilă potrivit Directivei (UE) 2015/1535.",
       "affectedGroups": [
         "IMM & Antreprenori",
         "Justiție & Drepturi Civile",
         "Toți cetățenii"
       ],
       "keyFindings": [
-        "Art. I pct. 21, privind art. 34 alin. (2): persoanele fizice și juridice care nu au respectat ordonanța și obligațiile contractelor în derulare pot pierde accesul la sprijin pentru cel puțin patru sesiuni consecutive. Textul nu stabilește un maximum, o clasificare a abaterilor sau criterii pentru durata excluderii; afectează direct șansele producătorilor de a finanța proiecte viitoare.",
-        "Modificarea art. 16 permite finanțarea directă a producțiilor cinematografice cu până la 1,5% din contravaloarea minutelor de publicitate și introduce până la 1% pentru filme și seriale TV. Pentru componenta TV sunt prevăzute notificarea, sinopsisul și dovada difuzării, dar alineatele reproduse nu precizează selecția competitivă, verificarea costurilor ori prevenirea avantajelor între entități afiliate. Nu rezultă însă o taxă nouă asupra publicului.",
-        "Art. 19, 20 și 23 configurează finanțarea nerambursabilă, cu plafoane de 50%, 60% pentru coproducții transfrontaliere și 80% pentru categoriile speciale. Producătorii eligibili beneficiază de sprijin fără mecanismul obișnuit al creditului rambursabil, însă Fondul trebuie să își susțină finanțările viitoare cu recuperări potențial mai mici.",
-        "Art. 37 alin. (3) rezervă minimum 45% cumulat pentru debut, scurtmetraj, documentar, animație și coproducții minoritare. Măsura poate diversifica accesul la finanțare; nu instituie, prin ea însăși, un monopol sau un privilegiu pentru un beneficiar nominalizat.",
-        "Art. 39 alin. (2) impune depunerea pe platforma CNC, iar noul art. 41² alin. (2) permite remedierea erorilor în maximum cinci zile lucrătoare. Digitalizarea și posibilitatea corectării dosarelor sunt utile, dar trebuie clarificate termenul acordat efectiv solicitantului și soluția pentru indisponibilitatea platformei.",
-        "Expunerea de motive susține lipsa impactului asupra bugetului general consolidat deoarece finanțarea provine dintr-un fond special. Această explicație nu dovedește neutralitatea bugetară: sunt necesare estimări privind recuperările pierdute, direcționarea contribuțiilor către producții TV și costurile administrării."
+        "Producătorii vizați de art. 34 alin. (2) nu mai pot primi sprijin pentru cel puțin patru sesiuni consecutive. Textul nu fixează limita maximă și nu diferențiază expres consecința după gravitatea încălcării; durata efectivă în ani depinde de organizarea concursurilor. Regula este deja în vigoare prin OUG și ar fi păstrată prin aprobare.",
+        "Producătorii unor coproducții cu participare românească redusă primesc semnale contradictorii: art. 24 lit. c) admite minimum 10% pentru coproducțiile bilaterale și 5% pentru cele multilaterale, dar definiția din art. 3 lit. d) păstrează pragurile de 20%, respectiv 10%. Necorelarea poate produce respingeri sau practici diferite de finanțare.",
+        "Producătorii persoane fizice autorizate rămân menționați între solicitanții eligibili la art. 21 și între coproducători la art. 24, însă noul art. 19 descrie acordarea sprijinului direct numai persoanelor juridice. Categoria beneficiarilor trebuie armonizată pentru a evita excluderea lor prin interpretare.",
+        "Finanțarea filmelor și serialelor cerută de televiziuni, în limita a 1% din contravaloarea minutelor de publicitate, este prevăzută la art. 16 alin. (3¹)-(3³). Alineatele (4)-(6), privind virarea sumelor neutilizate, documentele trimestriale și scăderea din contribuția datorată, trimit însă numai la alin. (1)-(3); această omisiune creează incertitudine asupra funcționării noului mecanism, fără să elimine controalele generale.",
+        "Plafoanele de sprijin de 50%, 60% și, pentru categoriile exceptate, 80% sunt deja înscrise în regimul modificat prin OUG. Aprobarea lor nu înseamnă că orice coproducție transfrontalieră poate primi automat 60% și nici că ajutoarele publice pentru același proiect pot fi cumulate fără verificarea intensității totale.",
+        "Granturile reduc sarcina rambursării pentru beneficiarii noilor finanțări, dar pot diminua încasările viitoare ale Fondului față de un sistem de credite. Expunerea de motive nu cuantifică acest efect; simpla calificare a Fondului drept fond special nu demonstrează neutralitatea bugetară."
       ],
-      "blindSpotsCaught": "Codul final de verificare nu dovedește integralitatea documentului: materialul precizează că sunt reproduse numai primele 12 din 21 de pagini. Lipsesc dispozițiile normative finale și anexele, inclusiv definițiile decisive pentru accesul la finanțarea de până la 80%. Expunerea descrie păstrarea regimului contractelor existente, opțiuni privind exploatarea filmelor și trecerea unor proiecte deja câștigătoare la noile contracte, dar acestea trebuie confruntate cu articolele efective. Numerotările deformate și fragmentul «OVERNU» sunt indicii de extracție defectuoasă, nu dovezi suficiente ale unor vicii din original.",
-      "constitutionalityNote": "Principala problemă de previzibilitate, raportată la art. 1 alin. (5), este excluderea pentru minimum patru sesiuni fără plafon și fără criterii suficiente privind gravitatea încălcării. Garanțiile procedurale și controlul judecătoresc trebuie verificate în cadrul normativ complet, prin raportare și la art. 21 și 52. Art. 23 alin. (12) privește legalitatea pedepsei și nu se aplică automat unei condiții administrative de finanțare. Aplicarea unei excluderi noi sau agravate exclusiv pentru încălcări consumate anterior ar ridica o problemă serioasă sub art. 15 alin. (2), însă extrasul nu demonstrează că aceasta este soluția tranzitorie aleasă. Preambulul invocă în principal disfuncționalități cronice, fără repere factuale și temporale suficient de concrete pentru a elimina îndoielile privind situația extraordinară cerută de art. 115 alin. (4); urgența parlamentară nu suplinește această cerință.",
-      "euLawNote": "Directiva (UE) 2018/958 privește proporționalitatea reglementării profesiilor; extrasul nu introduce evident o restricție profesională care să declanșeze testul său obligatoriu. Depunerea dosarelor pe o platformă nu constituie, singură, o regulă privind serviciile societății informaționale notificabilă prin TRIS, conform Directivei (UE) 2015/1535; nu apare o reglementare a AI. Problema europeană centrală este ajutorul de stat: plafoanele și condițiile teritoriale trebuie aplicate cu respectarea art. 54 din Regulamentul (UE) nr. 651/2014 și a regulilor de cumul. Finanțarea direcționată către producții TV necesită verificarea avantajului economic și a beneficiarilor efectivi, fără a presupune automat că orice contribuție astfel direcționată este ajutor de stat. Compatibilitatea deplină nu poate fi confirmată fără anexele și dispozițiile finale.",
       "senatForm": {
-        "articleRef": "Art. I pct. 21 – art. 34 alin. (2)",
-        "proposalContent": "Excluderea de la finanțare se dispune pentru cel mult patru sesiuni, proporțional cu gravitatea utilizării fondurilor în alte scopuri ori a refuzului nejustificat al controlului, prin decizie motivată, după ascultarea beneficiarului. Decizia poate fi atacată în contencios administrativ. Măsura se aplică numai faptelor ulterioare intrării în vigoare a prezentei dispoziții.",
-        "argumentation": "Formula «cel puțin 4 sesiuni» nu stabilește un plafon și poate exclude producători inclusiv pentru încălcări minore. Propunerea delimitează faptele, limitează durata, impune proporționalitate și apărare și previne aplicarea măsurii unor fapte anterioare.",
-        "otherComments": "Propunere cetățenească adresată comisiilor Camerei Deputaților pentru PL-x 43/2025, care poate fi preluată de un deputat. Înaintea raportului trebuie confruntate originalul integral al OUG, anexele și dispozițiile tranzitorii; extrasul furnizat cuprinde numai 12 din 21 de pagini."
+        "articleRef": "Articol unic – art. 34 alin. (2) din OG 39/2005",
+        "proposalContent": "(2) Încălcarea gravă sau repetată, imputabilă beneficiarului, a obligațiilor legale ori contractuale atrage excluderea de la finanțare pentru una până la patru sesiuni consecutive, proporțional cu gravitatea faptei. CNC dispune măsura prin decizie motivată, după audierea beneficiarului. Decizia poate fi contestată potrivit Legii nr. 554/2004.",
+        "argumentation": "Formula «cel puțin 4 sesiuni» nu stabilește o durată maximă și nu diferențiază încălcările după gravitate. Un interval determinat, audierea și motivarea deciziei sporesc previzibilitatea și proporționalitatea măsurii, păstrând protecția banilor publici.",
+        "otherComments": "Propunere pentru comisiile de buget și cultură ale Camerei Deputaților, la PL-x 43/2025. Sunt necesare și corelarea art. 3 lit. d) cu art. 24 lit. c), armonizarea beneficiarilor din art. 19 și 21 și actualizarea trimiterilor din art. 16 alin. (4)-(6)."
       },
       "reachedEnd": true,
       "status": "ok"
     }
-  }
+  },
+  "history": [
+    {
+      "riskScore": 4.3,
+      "riskLevel": "yellow",
+      "analyzedAt": "2026-12-21T09:00:47.123Z",
+      "method": "whole-text-v1",
+      "textChars": 21314,
+      "form": "initiator",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5",
+      "scores": {
+        "agy": 5,
+        "claude": 3,
+        "codex": 5
+      },
+      "corrections": 0,
+      "replacedAt": "2026-12-30T10:10:27.403Z",
+      "reasons": [
+        "model"
+      ]
+    }
+  ]
 }

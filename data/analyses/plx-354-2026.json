@@ -33,7 +33,7 @@
   "consensus": {
     "riskScore": 8,
     "riskLevel": "red",
-    "plainTitle": "Interzicerea rețelelor sociale sub 16 ani, cu amenzi pentru părinți și risc de pierdere a drepturilor părintești",
+    "plainTitle": "Interzicerea rețelelor sociale sub 16 ani, cu amenzi pentru părinți și risc de restrângere temporară a drepturilor părintești",
     "summaryTlDr": "Scopul de a proteja copiii online e legitim, dar textul e prost construit. Platformele nu primesc nicio sancțiune concretă, iar părinții riscă avertisment, amendă și, la a treia abatere, trimiterea în instanță pentru restrângerea drepturilor părintești. Definițiile sunt atât de largi încât interdicția prinde aproape orice serviciu online cu cont.",
     "initiatorClaim": "Inițiatorul vrea să oprească expunerea copiilor la conținut violent, la droguri și la modele antisociale. Pentru asta ridică la 16 ani vârsta minimă pentru rețelele sociale, responsabilizează platformele și implică părinții, invocând creșterea delincvenței juvenile și „cazul Mario”.",
     "realityCheck": "Art. 27³ interzice crearea și utilizarea unui cont de către copiii sub 16 ani, dar nu spune cine răspunde. Art. 27⁷ sancționează „nerespectarea obligațiilor din capitol” doar prin măsuri îndreptate spre părinți: avertisment cu consiliere, amendă, apoi sesizarea instanței pentru restrângerea drepturilor părintești. Pentru platforme nu există amendă, autoritate de constatare sau procedură. Definiția din art. 27² lit. a) acoperă orice serviciu cu cont și interacțiune semi-publică (forumuri, jocuri, mesagerie de grup, platforme educaționale), iar verificarea vârstei, fără o metodă stabilită, poate duce la colectarea masivă de acte de identitate.",
@@ -189,5 +189,45 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-11-24T15:10:11.914Z",
+    "checkedAt": "2026-12-30T12:56:44.800Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Interzicerea rețelelor sociale sub 16 ani, cu amenzi pentru părinți și risc de pierdere a drepturilor părintești",
+        "proofs": [
+          {
+            "wrong": "pierdere",
+            "why": "Proiectul nu prevede pierderea drepturilor părintești. La a treia abatere prevede doar sesizarea instanței pentru o restrângere temporară a exercițiului acestor drepturi.",
+            "quote": "sesizarea instanței de judecată competente în vederea analizării măsurilor de restrângere temporară a exercițiului drepturilor părintești",
+            "article": "art. unic, art. 27⁷ alin. (1) lit. c)"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Luarea copilului din familie din cauza rețelelor sociale",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Monitorizarea familială și plasamentul copilului sunt prevăzute pentru folosirea rețelelor sociale, ceea ce e vădit disproporționat.",
+            "said": "iar pentru utilizarea rețelelor sociale sunt menționate monitorizarea familială și plasamentul"
+          },
+          {
+            "model": "codex",
+            "says": "Plasamentul e prevăzut separat, doar pentru situații de pericol și în condițiile legii, nu ca urmare a abaterilor digitale.",
+            "said": "Plasamentul este menționat separat pentru situații de pericol și «în condițiile legii»"
+          }
+        ],
+        "text": "Monitorizarea familială și plasamentul pot fi dispuse doar în situații de pericol grav, iminent sau repetat pentru dezvoltarea copilului, în condițiile legii, nu pentru simplul cont. Are dreptate ChatGPT.",
+        "article": "art. unic, art. 27⁷ alin. (2)",
+        "quote": "În situații de pericol grav, iminent sau repetat asupra dezvoltării fizice, psihice ori morale a copilului, autoritățile competente pot dispune măsuri de protecție specială, inclusiv monitorizarea familială sau plasamentul temporar, în condițiile legii."
+      }
+    ]
+  }
 }

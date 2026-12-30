@@ -1,10 +1,11 @@
 {
   "slug": "plx-102-2026",
   "billId": "PL-x 102/2026",
-  "updatedAt": "2026-11-27T10:30:19.323Z",
+  "updatedAt": "2026-12-30T09:51:39.939Z",
   "plan": [
     "initiator",
-    "senat"
+    "senat",
+    "camera"
   ],
   "versions": [
     {
@@ -22,7 +23,8 @@
         "codex": 6
       },
       "method": "whole-text-v1",
-      "agyModel": "gemini-4-neon-high"
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
     },
     {
       "key": "senat",
@@ -39,7 +41,26 @@
         "codex": 7
       },
       "method": "whole-text-v1",
-      "agyModel": "gemini-4-neon-high"
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
+    },
+    {
+      "key": "camera",
+      "label": "Forma adoptată de Cameră",
+      "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl102_cd102_26.pdf",
+      "source": "cdep.ro",
+      "riskScore": 6.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Scumpirile la apă și gunoi vor fi aprobate mai ales de ANRSC, nu de consiliul local",
+      "summaryTlDr": "Cei care plătesc apa și gunoiul pot primi facturi sau taxe mai mari aprobate de o autoritate națională, fără votul consilierilor aleși de ei. Legea are și părți bune (fond de solidaritate, planuri contra pierderilor de apă), dar mută puterea de la primării la ANRSC și asociații și conține reguli care se contrazic.",
+      "scores": {
+        "agy": 7,
+        "claude": 6,
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
     }
   ],
   "changes": [
@@ -186,6 +207,207 @@
         "prompt": 4
       },
       "updatedAt": "2026-11-26T13:00:56.767Z"
+    },
+    {
+      "from": "senat",
+      "to": "camera",
+      "direction": "mai_riscant",
+      "headline": "Scumpirile ulterioare la salubrizare le aprobă ANRSC, fără votul consiliului local sau al asociației",
+      "summary": "După stabilirea tarifelor de gunoi, scumpirile sunt aprobate de ANRSC, nu de consiliul local sau asociație. Consiliile păstrează însă stabilirea inițială a taxei și tarifele pentru serviciile de pe străzi. Locuitorii au mai puțin control local asupra facturii.",
+      "changes": [
+        {
+          "title": "ANRSC aprobă singură scumpirile la gunoi",
+          "text": "Inițial, ajustarea tarifelor era votată de consiliul local sau de asociație, după decizia ANRSC. Acum o aprobă direct ANRSC pentru activitățile de la art. 2 alin. (3) lit. a), c)-j). Îi prinde pe toți plătitorii.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. II pct. 17 (art. 43 alin. (6) din Legea nr. 101/2006)",
+          "before": "Ajustarea sau modificarea ulterioară a tarifelor se aprobă de către autoritățile deliberative ale administrației publice locale sau, după caz, de adunarea generală a asociației de dezvoltare intercomunitară",
+          "after": "Ajustarea sau modificarea ulterioară a tarifelor pentru activitățile prevăzute la art. 2 alin. (3) lit. a), c)-j), se aprobă de către A.N.R.S.C.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Consiliul local păstrează stabilirea taxei de salubrizare",
+          "text": "Inițial, literele k), l), m) și n) ale art. 6 alin. (1) erau abrogate. Acum se abrogă doar m), iar aprobarea stabilirii taxei și a tarifelor rămâne locală. Stabilirea taxei nu poate fi delegată asociației.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. II pct. 2, 3, 4 și 6 (art. 6 din Legea nr. 101/2006)",
+          "before": "La articolul 6, alineatul (1) literele k), l), m) și n) se abrogă.",
+          "after": "k) aprobarea stabilirii taxei de salubrizare, pentru activitățile desfășurate de operatori pe fluxul deșeurilor municipale, în conformitate cu normele metodologice elaborate și aprobate de A.N.R.S.C.;",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Contribuția de la art. 15 se modifică prin ordin",
+          "text": "Prevedere nouă: cuantumul contribuției de la art. 15 alin. (1) lit. d) din Legea nr. 51/2006 se modifică prin ordin al președintelui ANRSC. Textul nu fixează un plafon, ci trimite la reglementările în vigoare.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. I pct. 3 (art. 15 alin. (3) din Legea nr. 51/2006)",
+          "before": null,
+          "after": "Modalitatea de achitare a contribuției prevăzute la alin. (1) lit. d), precum și modificarea cuantumului acesteia se stabilesc prin ordin al președintelui A.N.R.S.C., conform reglementărilor în vigoare.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Tarifele pentru serviciile de pe străzi rămân locale",
+          "text": "Pentru activitățile de la art. 2 alin. (3) lit. b), k)-m), consiliul sau asociația aprobă și stabilirea, și scumpirile. Din art. 43 alin. (7) a dispărut condiția deciziei prealabile a ANRSC.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. II pct. 5 și 17 (art. 43 alin. (7) din Legea nr. 101/2006)",
+          "before": "desfășurate de operatori pe căile publice și la obiectivele din proprietatea publică, numai după obținerea în prealabil a deciziei autorității de reglementare.",
+          "after": "desfășurate de operatori pe căile publice și la obiectivele din proprietatea publică.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Dispare regula generală a votului local pe prețuri",
+          "text": "Inițial, prețurile tuturor utilităților publice se stabileau și se ajustau prin vot local, după decizia sau avizul ANRSC. Modificarea art. 43 alin. (5) din Legea nr. 51/2006 a fost scoasă, deci rămâne textul din legea actuală.",
+          "effect": "neutru",
+          "major": true,
+          "article": "art. I pct. 4 (art. 43 din Legea nr. 51/2006)",
+          "before": "Prețurile și tarifele pentru plata serviciilor de utilități publice se propun de operatori și se stabilesc, se ajustează sau se modifică, prin hotărâri ale adunării generale în cazul Asociațiilor de Dezvoltare Intercomunitară",
+          "after": null,
+          "beforeAbsent": false,
+          "afterAbsent": true
+        },
+        {
+          "title": "ANRSC are 180 de zile să actualizeze normele",
+          "text": "Articol nou: ANRSC trebuie să modifice patru ordine privind tarifele la apă, canalizare și salubrizare în 180 de zile de la intrarea în vigoare a legii.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. IV",
+          "before": null,
+          "after": "Autoritatea Națională de Reglementare pentru Serviciile Comunitare de Utilități Publice va aproba, în termen de 180 de zile de la data intrării în vigoare a prezentei legi, modificarea și completarea Ordinului președintelui A.N.R.S.C. nr. 65/2007",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "ANRSC poate majora taxa de salubrizare fără votul consiliului local",
+            "major": true,
+            "article": "art. II pct. 10"
+          },
+          {
+            "text": "ANRSC aprobă singură ajustarea tarifelor pentru deșeurile municipale",
+            "major": true,
+            "article": "art. II pct. 9, 13 și 17"
+          },
+          {
+            "text": "Scumpirile ulterioare la apă și canalizare sunt aprobate de ANRSC, fără vot local",
+            "major": true,
+            "article": "art. III pct. 10, 11, 13 și 22"
+          },
+          {
+            "text": "Tarifele votate de asociație obligă și localitățile care au votat împotrivă",
+            "major": true,
+            "article": "art. II pct. 18"
+          },
+          {
+            "text": "Organizațiile pentru ambalaje pot pierde licența în 30 de zile, fără termen de remediere",
+            "major": true,
+            "article": "art. II pct. 15"
+          },
+          {
+            "text": "Refuzul justificat al prețurilor e abrogat, dar art. 45 încă îl menționează",
+            "major": true,
+            "article": "art. I pct. 1; art. II pct. 8 și 18"
+          },
+          {
+            "text": "Cuantumul contribuției de la art. 15 se modifică prin ordin, fără plafon în text",
+            "major": true,
+            "article": "art. I pct. 3"
+          },
+          {
+            "text": "ANRSC aprobă tarifele la deșeuri, deși stabilirea lor revine și autorităților locale",
+            "major": true,
+            "article": "art. II pct. 4 și 19"
+          },
+          {
+            "text": "Investițiile neamortizate sunt plătite operatorului de „delegatar”, termen care îl desemnează chiar pe operator",
+            "major": true,
+            "article": "art. II pct. 14"
+          },
+          {
+            "text": "Art. 45 cere decizia ANRSC și pentru tarife de competență locală exclusivă",
+            "major": false,
+            "article": "art. II pct. 17 și 18"
+          },
+          {
+            "text": "Termenul de 60 de zile nu acoperă asociațiile care sunt autoritate contractantă",
+            "major": false,
+            "article": "art. II pct. 18"
+          }
+        ],
+        "good": [
+          {
+            "text": "Consiliul local aprobă stabilirea inițială a taxei de salubrizare",
+            "major": true,
+            "article": "art. II pct. 2 și 6"
+          },
+          {
+            "text": "Tarifele pentru salubrizarea căilor publice rămân de competență locală",
+            "major": true,
+            "article": "art. II pct. 5 și 17"
+          },
+          {
+            "text": "Prețurile inițiale la apă și canalizare sunt aprobate de autoritățile locale sau asociații",
+            "major": true,
+            "article": "art. III pct. 6"
+          },
+          {
+            "text": "Fond de solidaritate obligatoriu când rata de suportabilitate prognozată depășește 3%",
+            "major": true,
+            "article": "art. III pct. 5"
+          },
+          {
+            "text": "Scumpirile la apă se amână dacă operatorul ratează repetat obiectivele de eficiență",
+            "major": true,
+            "article": "art. III pct. 23"
+          },
+          {
+            "text": "Operatorii mari de apă trebuie să planifice reducerea pierderilor la 20%",
+            "major": true,
+            "article": "art. III pct. 18"
+          },
+          {
+            "text": "Sunt interzise înțelegerile între operatori privind tarifele de sortare, tratare și depozitare",
+            "major": true,
+            "article": "art. II pct. 11"
+          },
+          {
+            "text": "Planurile de investiții la apă trebuie să arate sursele de finanțare și termenele",
+            "major": false,
+            "article": "art. III pct. 17"
+          },
+          {
+            "text": "Primarul sau consiliul director nu poate respinge singur cererea de tarife",
+            "major": false,
+            "article": "art. II pct. 18"
+          },
+          {
+            "text": "ANRSC are termen de 180 de zile pentru actualizarea normelor",
+            "major": false,
+            "article": "art. IV"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 81,
+        "removed": 73,
+        "same": 0.52
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "7198b01432e84902",
+        "b": "ddf32007baf81ce6",
+        "findings": "553931bfb5d4dacc",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-30T09:51:39.939Z"
     }
   ]
 }

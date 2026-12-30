@@ -1,10 +1,11 @@
 {
   "slug": "plx-329-2026",
   "billId": "PL-x 329/2026",
-  "updatedAt": "2026-12-02T12:16:49.671Z",
+  "updatedAt": "2026-12-30T09:58:39.333Z",
   "plan": [
     "initiator",
-    "senat"
+    "senat",
+    "camera"
   ],
   "versions": [
     {
@@ -22,7 +23,8 @@
         "codex": 7
       },
       "method": "whole-text-v1",
-      "agyModel": "gemini-4-neon-high"
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
     },
     {
       "key": "senat",
@@ -39,7 +41,26 @@
         "codex": 8
       },
       "method": "whole-text-v1",
-      "agyModel": "gemini-4-neon-high"
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
+    },
+    {
+      "key": "camera",
+      "label": "Forma adoptată de Cameră",
+      "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl329_cd329_26.pdf",
+      "source": "cdep.ro",
+      "riskScore": 8,
+      "riskLevel": "red",
+      "plainTitle": "Clădiri vechi, scutite de autorizația de incendiu; partidele propun șefii Concurenței",
+      "summaryTlDr": "Clienții, turiștii și angajații din multe clădiri vechi pot rămâne în spații fără autorizație de securitate la incendiu, pentru că scutirea de 6 luni, încheiată în septembrie 2026, revine fără termen. În aceeași lege, 7 din cele 9 locuri din conducerea Consiliului Concurenței ajung să fie propuse de grupurile parlamentare.",
+      "scores": {
+        "agy": 8,
+        "claude": 7,
+        "codex": 9
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
     }
   ],
   "changes": [
@@ -191,6 +212,237 @@
         "prompt": 4
       },
       "updatedAt": "2026-12-02T12:16:49.671Z"
+    },
+    {
+      "from": "senat",
+      "to": "camera",
+      "direction": "mai_riscant",
+      "headline": "Clădirile vechi puse legal în funcțiune primesc acord de funcționare fără autorizație de incendiu",
+      "summary": "Camera a relaxat regulile de securitate la incendiu: clădirile vechi pot funcționa fără autorizație, iar firmele primesc termene mai lungi și sancțiuni mai blânde. Firmele câștigă timp, dar clienții și angajații pierd din protecție. Plenul Consiliului Concurenței va fi numit de Parlament.",
+      "changes": [
+        {
+          "title": "Clădirile vechi funcționează fără autorizație de incendiu",
+          "text": "Art. XIV rescris: spațiile puse legal în funcțiune la vremea lor primesc acordul fără autorizație și fără termen-limită, chiar dacă se schimbă proprietarul. Clienții și angajații sunt mai puțin protejați.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. I pct. 26 (art. XIV)",
+          "before": null,
+          "after": "(4) În toate cazurile prevăzute de prezentul articol, autoritățile competente au obligația de a emite acordul de funcționare fără a solicita documente sau avize suplimentare care nu erau prevăzute de legislația aplicabilă la data punerii în funcțiune.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Firmele care au cerut autorizația nu pot fi închise",
+          "text": "Cine a depus cererea sau a început conformarea înainte de lege nu poate fi sancționat cu oprirea activității până la soluționare. Textul nu exceptează pericolele grave pentru public.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. IV alin. (2)",
+          "before": null,
+          "after": "Operatorii economici care, până la data intrării în vigoare a prezentei legi, au depus cererea de autorizare sau de emitere a acordului provizoriu ori au demarat procedura de conformare nu pot fi sancționați cu oprirea activității până la soluționarea cererii.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Sancțiuni mai blânde pentru instalații de incendiu defecte",
+          "text": "Lipsa măsurilor alternative sau nesuspendarea activității trece de la pct. VI la pct. V, cu amendă mai mică și fără oprirea funcționării. Termenul de reparație crește de la 72 la 120 de ore.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. I pct. 4, 19 și 20",
+          "before": null,
+          "after": "b¹) neîndeplinirea de către administrator sau conducătorul instituției a obligațiilor prevăzute la art. 19 alin. (1) lit. r²) și r³);",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Parlamentul numește conducerea Consiliului Concurenței",
+          "text": "Plenul va avea 9 membri: 7 propuși de grupurile parlamentare, unul de Președinte și unul de premier. Nu se spune ce se întâmplă cu mandatele actualilor membri, care pot fi afectați.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. I pct. 1",
+          "before": null,
+          "after": "Plenul Consiliului Concurenței este un organ colegial și este format din 9 membri: un președinte, 2 vicepreședinți și 6 consilieri de concurență, numiți de cele două Camere reunite ale Parlamentului",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Încă 24 de luni pentru conformare",
+          "text": "Termenul de conformare din ordonanță se prelungește cu 24 de luni de la intrarea în vigoare a legii. Firmele au timp pentru lucrări, dar spațiile neconforme rămân mai mult timp în uz.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. IV alin. (2)",
+          "before": null,
+          "after": "Termenul de conformare prevăzut de Ordonanța de urgență a Guvernului nr. 17/2026 privind modificarea și completarea unor acte normative, cu modificările ulterioare, se prelungește cu 24 de luni de la data intrării în vigoare a prezentei legi.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Autorizația nu se pierde doar pentru acte lipsă",
+          "text": "Dacă lipsește documentația tehnică, inspectoratul verifică întâi arhivele și clădirea. Autorizația rămâne valabilă când condițiile inițiale sunt menținute, iar beneficiarul are 90 de zile să refacă actele.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. I pct. 13",
+          "before": null,
+          "after": "În situația în care, în urma verificărilor, se constată că nu au intervenit modificări de natură să afecteze cerința fundamentală de securitate la incendiu și sunt menținute condițiile care au stat la baza autorizării, valabilitatea autorizației nu se suspendă.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Clădirile vechi primesc acord de funcționare fără autorizație de incendiu, fără termen-limită",
+            "major": true,
+            "article": "art. I pct. 26 (art. XIV)"
+          },
+          {
+            "text": "Activitatea nu poate fi oprită ca sancțiune, fără excepție pentru pericole grave",
+            "major": true,
+            "article": "art. IV alin. (2)"
+          },
+          {
+            "text": "Sancțiune redusă pentru administratorii care ignoră instalațiile de incendiu defecte",
+            "major": true,
+            "article": "art. I pct. 19 și 20"
+          },
+          {
+            "text": "Plenul Consiliului Concurenței, propus majoritar de partide; soarta mandatelor actuale rămâne neclară",
+            "major": true,
+            "article": "art. I pct. 1"
+          },
+          {
+            "text": "Avertismentul rămâne posibil dacă doar s-au inițiat demersurile pentru autorizație",
+            "major": true,
+            "article": "art. I pct. 25"
+          },
+          {
+            "text": "Clădirile publice existente amână cu 24 de luni regulile stricte de sancționare",
+            "major": true,
+            "article": "art. IV alin. (1)"
+          },
+          {
+            "text": "Reguli diferite pentru clădirile existente: unele cer constatarea inspectoratului, altele nu",
+            "major": true,
+            "article": "art. II și art. I pct. 26"
+          },
+          {
+            "text": "Bugetele locale pierd cote din impozitul pe venit din declarația unică",
+            "major": true,
+            "article": "art. XVI din ordonanță"
+          },
+          {
+            "text": "CNAIR virează lunar statului jumătate din rovinietă și TollRO",
+            "major": true,
+            "article": "art. XVIII din ordonanță"
+          },
+          {
+            "text": "Veniturile ANCPI sunt rescrise fără motivarea urgenței",
+            "major": true,
+            "article": "art. XIX din ordonanță"
+          },
+          {
+            "text": "Sumele pentru organizațiile minorităților scad cu 10% față de 2025",
+            "major": true,
+            "article": "art. XX din ordonanță"
+          },
+          {
+            "text": "Examinarea investițiilor acoperă cumpărări de active în domenii foarte largi, inclusiv pentru investitori UE",
+            "major": true,
+            "article": "art. 2¹ din OUG 46/2022"
+          },
+          {
+            "text": "Autorizația de investiții nu trece la succesorul legal, risc la fuziuni",
+            "major": true,
+            "article": "art. 9 alin. (25) din OUG 46/2022"
+          },
+          {
+            "text": "Investiția poate fi respinsă sau condiționată cu aviz CEISD doar consultativ",
+            "major": true,
+            "article": "art. 9 alin. (7) din OUG 46/2022"
+          },
+          {
+            "text": "Termenul de reparare a instalațiilor de incendiu ajunge la 120 de ore",
+            "major": false,
+            "article": "art. I pct. 4"
+          },
+          {
+            "text": "Nicio sancțiune dacă autoritatea de mediu depășește noile termene",
+            "major": false,
+            "article": "Anexa 5 la Legea 292/2018"
+          }
+        ],
+        "good": [
+          {
+            "text": "Autorizația nu se pierde doar pentru documentație lipsă, dacă sunt menținute condițiile",
+            "major": true,
+            "article": "art. I pct. 13"
+          },
+          {
+            "text": "Artificiile și flacăra deschisă decorativă, interzise în spațiile publice închise",
+            "major": true,
+            "article": "art. I pct. 4"
+          },
+          {
+            "text": "Publicul este avertizat la intrare și online când lipsește autorizația de incendiu",
+            "major": true,
+            "article": "art. I pct. 4"
+          },
+          {
+            "text": "Spațiile comerciale și turistice mari, noi sau modificate, au nevoie de autorizație",
+            "major": true,
+            "article": "art. I pct. 28 și art. II alin. (1)"
+          },
+          {
+            "text": "Monumentele istorice pot folosi măsuri compensatorii, fără afectarea valorii de patrimoniu",
+            "major": true,
+            "article": "art. I pct. 11"
+          },
+          {
+            "text": "Sancțiuni pentru serviciile private de urgență fără dotare, personal sau aviz",
+            "major": true,
+            "article": "art. I pct. 21 și 22"
+          },
+          {
+            "text": "Pragul investițiilor examinate crește la 5 milioane €, taxa scade la 5.000 €",
+            "major": true,
+            "article": "OUG 46/2022"
+          },
+          {
+            "text": "Firmele primesc încă 24 de luni pentru conformare",
+            "major": false,
+            "article": "art. IV alin. (2)"
+          },
+          {
+            "text": "Cererile de avize și autorizații de incendiu se depun electronic",
+            "major": false,
+            "article": "art. I pct. 12"
+          },
+          {
+            "text": "Hotelurile cu activități conexe primesc o singură autorizație pentru tot ansamblul",
+            "major": false,
+            "article": "art. IV alin. (3)"
+          },
+          {
+            "text": "Termene mai scurte la procedurile de mediu, exceptând proiectele cu impact transfrontalier",
+            "major": false,
+            "article": "Anexa 5 la Legea 292/2018"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 134,
+        "removed": 4,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "260b850692c17c29",
+        "b": "42434da3260df0b5",
+        "findings": "64f7670be21734d5",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-30T09:58:39.333Z"
     }
   ]
 }

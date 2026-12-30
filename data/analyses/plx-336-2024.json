@@ -36,7 +36,7 @@
     "plainTitle": "Lege-cadru pe AI, vagă: dă serviciilor secrete control pe datele și efectele AI și pedepsește penal fără să spună ce",
     "summaryTlDr": "Este un text-cadru declarativ, cu definiții greșite din punct de vedere tehnic și juridic. Reale și periculoase sunt doar trei lucruri: controlul general dat SRI/STS asupra datelor și asupra efectului AI asupra publicului, interdicțiile foarte largi și o clauză penală care nu definește nicio faptă. Pe deasupra, textul se suprapune peste Regulamentul (UE) 2024/1689 și intră în conflict cu el.",
     "initiatorClaim": "Inițiatorii spun că vor să pună bazele implementării, utilizării, dezvoltării și protecției AI în România, în contextul noilor tehnologii și al nevoii de securitate cibernetică sporită la nivel național și european.",
-    "realityCheck": "Mecanic, legea face patru lucruri. Interzice folosirea AI pentru «automatizarea fluxului de resursă umană» în orice organizație și orice utilizare a datelor biometrice, cu excepția prevenirii și depistării infracțiunilor (art. 9). Dă Cyberint/SRI, STS, DNSC și ICI controlul asupra datelor, a produselor AI și a felului în care acestea influențează publicul, fără procedură sau garanții (art. 10). Obligă producătorii să obțină «autorizări necesare» nespecificate, imediat (primul art. 12). Califică orice încălcare drept infracțiune, prin trimitere generică (al doilea art. 12). Restul articolelor (2-8) sunt declarații fără efect normativ, iar excepția biometrică pentru poliție deschide mai mult decât permite AI Act.",
+    "realityCheck": "Mecanic, legea face patru lucruri. Interzice folosirea AI pentru «automatizarea fluxului de resursă umană» în orice organizație și orice utilizare a datelor biometrice, cu excepția prevenirii și depistării infracțiunilor (art. 9). Dă Cyberint/SRI, STS, DNSC și ICI controlul asupra datelor, a produselor AI și a felului în care acestea influențează publicul, fără procedură sau garanții (art. 10). Obligă producătorii să obțină «autorizări necesare» nespecificate, imediat (primul art. 12). Leagă încălcările doar de infracțiunile deja prevăzute în legi speciale sau în Codul Penal, prin trimitere generică (al doilea art. 12). Restul articolelor (2-8) sunt declarații fără efect normativ, iar excepția biometrică pentru poliție deschide mai mult decât permite AI Act.",
     "affectedGroups": [
       "IT & AI",
       "IMM & Antreprenori",
@@ -166,5 +166,91 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-04T17:46:32.461Z",
+    "checkedAt": "2026-12-30T12:53:46.721Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Mecanic, legea face patru lucruri. Interzice folosirea AI pentru «automatizarea fluxului de resursă umană» în orice organizație și orice utilizare a datelor biometrice, cu excepția prevenirii și depistării infracțiunilor (art. 9). Dă Cyberint/SRI, STS, DNSC și ICI controlul asupra datelor, a produselor AI și a felului în care acestea influențează publicul, fără procedură sau garanții (art. 10). Obligă producătorii să obțină «autorizări necesare» nespecificate, imediat (primul art. 12). Califică orice încălcare drept infracțiune, prin trimitere generică (al doilea art. 12). Restul articolelor (2-8) sunt declarații fără efect normativ, iar excepția biometrică pentru poliție deschide mai mult decât permite AI Act.",
+        "proofs": [
+          {
+            "wrong": "Califică orice încălcare drept infracțiune",
+            "why": "Articolul nu face automat infracțiune din orice încălcare. El trimite la infracțiunile deja prevăzute de legi speciale sau de Codul Penal, deci o încălcare e infracțiune doar dacă se încadrează într-una dintre ele.",
+            "quote": "Încălcarea dispozițiilor prezentei legi intră în sfera infracțiunilor prevăzute de legi speciale sau după caz a Codului Penal, dacă nu reprezintă abateri mai grave",
+            "article": "al doilea art. 12 (Sancțiuni)"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Devine orice încălcare a legii automat infracțiune?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Orice încălcare a legii ajunge în zona penală, fără ca faptele sau pedepsele să fie definite.",
+            "said": "trimite orice încălcare în sfera penală fără a defini faptele sau pedepsele (al doilea Art. 12)"
+          },
+          {
+            "model": "claude",
+            "says": "Legea face din orice încălcare a ei o infracțiune, printr-o trimitere generică.",
+            "said": "Califică orice încălcare drept infracțiune, prin trimitere generică (al doilea art. 12)."
+          },
+          {
+            "model": "codex",
+            "says": "Clauza nu face automat infracțiune din orice încălcare. Fapta trebuie să fie deja infracțiune după o altă lege.",
+            "said": "Nu poate transforma automat orice încălcare a proiectului în infracțiune: răspunderea penală presupune îndeplinirea elementelor unei incriminări existente."
+          }
+        ],
+        "text": "Articolul trimite la infracțiunile deja prevăzute de legi speciale sau de Codul Penal și nu descrie nicio faptă nouă. O încălcare e infracțiune doar dacă se încadrează acolo. Are dreptate ChatGPT.",
+        "article": "al doilea art. 12 (Sancțiuni)",
+        "quote": "Încălcarea dispozițiilor prezentei legi intră în sfera infracțiunilor prevăzute de legi speciale sau după caz a Codului Penal, dacă nu reprezintă abateri mai grave"
+      },
+      {
+        "topic": "Cât de larg e controlul dat SRI și STS",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "SRI și STS primesc control nelimitat asupra datelor și conținutului, fără mandat sau limite legale.",
+            "said": "oferă SRI și STS control nelimitat asupra fluxurilor de date și conținutului"
+          },
+          {
+            "model": "codex",
+            "says": "Formula „potrivit competențelor” nu le dă acces nelimitat, dar textul nu are proceduri și garanții.",
+            "said": "Sintagma «potrivit competențelor» nu conferă automat acces nelimitat, dar nici nu rezolvă aceste lacune."
+          }
+        ],
+        "text": "Controlul revine instituțiilor „potrivit competențelor”, adică în limitele atribuțiilor pe care le au deja prin lege. Textul nu adaugă însă nicio procedură sau garanție. Are dreptate ChatGPT.",
+        "article": "art. 10",
+        "quote": "Potrivit competențelor, Centrul Național Cyberint din cadrul Serviciului Român de Informații, Serviciul de Telecomunicații Speciale, Directoratul Național de Securitate Cibernetică și Institutul național de Cercetare – Dezvoltare în Informatică le revine sarcina verificării și controlului fluxului de date"
+      },
+      {
+        "topic": "Rezistă interdicția AI în resurse umane față de regulamentul UE?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Interdicția din art. 9 este o restricție națională în plus, care contravine regulamentului UE.",
+            "said": "act de armonizare maximă pe Piața Unică: folosește o definiție și o clasificare paralele ale AI (Art. 2 și Art. 4), impune interdicții naționale suplimentare (Art. 9)"
+          },
+          {
+            "model": "claude",
+            "says": "Interdicția privind HR ar putea fi apărată, fiindcă regulamentul UE permite reguli mai favorabile lucrătorilor.",
+            "said": "Interdicția din art. 9 privind HR ar putea fi apărată în dreptul UE prin art. 2 alin. 11 din AI Act, care permite norme naționale mai favorabile lucrătorilor."
+          },
+          {
+            "model": "codex",
+            "says": "Interdicția nu e incompatibilă cu dreptul UE doar pentru că e mai strictă, fiindcă se permit reguli mai protective pentru lucrători.",
+            "said": "art. 2 alin. (11) permite norme naționale mai favorabile protecției lucrătorilor: incompatibilitatea art. 9 nu poate fi dedusă numai din caracterul său mai strict."
+          }
+        ],
+        "text": "Proiectul interzice generic automatizarea HR prin AI. Dacă interdicția rezistă depinde de regulamentul UE, iar textul proiectului nu lămurește cine are dreptate.",
+        "article": "art. 9",
+        "quote": "Este interzisă folosirea Inteligenței Artificiale pentru automatizarea fluxului de resursă umană din cadrul oricărui tip de organizație"
+      }
+    ]
   }
 }

@@ -215,5 +215,60 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-12-21T08:02:54.679Z",
+    "checkedAt": "2026-12-30T13:02:39.363Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "Se mai aplică termenul de plată de 30 de zile?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Primăriile nu mai trebuie să plătească în 30 de zile, ci abia la 10 zile după ce primesc banii sau după o hotărâre definitivă.",
+            "said": "autoritățile locale nu mai au obligația de plată la 30 de zile, ci abia la 10 zile după ce primesc banii de la minister"
+          },
+          {
+            "model": "claude",
+            "says": "Firmele sunt plătite abia la 10 zile după ce finanțatorul virează banii, fără vreun termen maxim.",
+            "said": "ar fi plătiți abia la 10 zile după ce ministerul sau autoritatea de management virează banii. Nu există un termen maxim"
+          },
+          {
+            "model": "codex",
+            "says": "Nu e clar dacă noua literă înlocuiește termenele de 30 de zile. Dacă acestea rămân, amânarea nu se produce.",
+            "said": "Dacă termenele existente continuă să prevaleze, efectul urmărit nu este realizat; dacă noua literă este tratată ca derogare, apare riscul amânării nelimitate."
+          }
+        ],
+        "text": "Lit. d) e doar adăugată în lista de termene „cel târziu la”, lângă cel de 30 de zile, și nu spune că îl înlocuiește. Textul nu lămurește care termen prevalează.",
+        "article": "art. 6 alin. (1) din Legea nr. 72/2013",
+        "quote": "Autoritățile contractante execută obligația de plată a sumelor de bani rezultând din contractele încheiate cu profesioniști cel târziu la:"
+      },
+      {
+        "topic": "Protecția contra termenelor abuzive în contractele pe granturi",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "În contractele derulate pe finanțare nerambursabilă se pot impune termene mai lungi fără verificarea caracterului abuziv.",
+            "said": "firmele care derulează contracte de finanțare nerambursabilă pot impune subcontractorilor termene mai lungi fără verificarea caracterului abuziv"
+          },
+          {
+            "model": "agy",
+            "says": "În contractele legate de fonduri nerambursabile se pot impune termene peste 30 de zile fără filtrul clauzelor abuzive.",
+            "said": "în contractele B2B legate de fonduri nerambursabile se pot impune termene mai mari de 30 de zile chiar și fără filtrul împotriva clauzelor abuzive de la art. 12"
+          },
+          {
+            "model": "codex",
+            "says": "Formularea poate sugera o excepție, dar controlul general al clauzelor abuzive rămâne în lege.",
+            "said": "formularea «sau» pentru finanțările nerambursabile poate sugera o excepție autonomă de la condiția caracterului neabuziv; controlul general al clauzelor abuzive nu este abrogat."
+          }
+        ],
+        "text": "În noul art. 5 alin. (1), condiția „să nu fie abuzivă” e legată doar de prima variantă. Art. 12, la care trimite, nu e modificat. Textul nu lămurește dacă se aplică și contractelor pe granturi.",
+        "article": null,
+        "quote": "sub rezerva ca această clauză să nu fie abuzivă, potrivit art. 12, sau pentru situațiile în care raporturile dintre profesioniști se derulează în baza unor contracte de finanțare nerambursabilă"
+      }
+    ]
+  }
 }

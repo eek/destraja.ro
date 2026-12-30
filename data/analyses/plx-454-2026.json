@@ -36,7 +36,7 @@
     "plainTitle": "Plafon de 10 ha (sau 30 ha) la cumpărarea de teren agricol de către cetățenii și firmele din alte state UE",
     "summaryTlDr": "Proiectul reintroduce o restricție pe criteriul naționalității pe care România a putut-o aplica doar până în 2014, prin Tratatul de aderare. Încalcă direct dreptul UE și, prin art. 44 alin. (2) și art. 148, Constituția. În plus, e redactat astfel încât se ocolește cu un simplu SRL românesc.",
     "initiatorClaim": "Inițiatorii spun că puterea de cumpărare mult mai mare a cetățenilor din vestul UE scumpește necontrolat terenurile agricole și dezavantajează fermierii români. Propun plafoane de suprafață pentru cumpărătorii din alte state membre, cu o limită mai mare (30 ha) pentru firmele străine cu acționari și beneficiari reali români.",
-    "realityCheck": "Astăzi, art. 3 din Legea 312/2005 dă cetățenilor UE, apatrizilor cu domiciliul în UE sau în România și firmelor din UE aceleași condiții ca românilor. Art. 3¹ ar plafona la 10 ha doar aceste persoane, deci ar crea o diferență de tratament bazată exclusiv pe cetățenie sau sediu, care nu poate fi aplicată și poate atrage procedura de infringement. Totodată, legea se eludează ușor: un SRL românesc cu sub 50% capital străin ori cu un singur beneficiar real român nu are niciun plafon. Nu se precizează dacă limita e per tranzacție sau cumulată, nu există mecanism de verificare și nici sancțiune.",
+    "realityCheck": "Astăzi, art. 3 din Legea 312/2005 dă cetățenilor UE, apatrizilor cu domiciliul în UE sau în România și firmelor din UE aceleași condiții ca românilor. Art. 3¹ ar plafona la 10 ha doar aceste persoane, deci ar crea o diferență de tratament bazată exclusiv pe cetățenie sau sediu, care nu poate fi aplicată și poate atrage procedura de infringement. Un plafon de 30 ha se aplică și firmelor românești cu cel puțin 50% capital străin și fără beneficiari reali români. Totodată, legea se eludează ușor: un SRL românesc cu sub 50% capital străin ori cu un singur beneficiar real român nu are niciun plafon. Nu se precizează dacă limita e per tranzacție sau cumulată, nu există mecanism de verificare și nici sancțiune.",
     "affectedGroups": [
       "Agricultură & Mediu",
       "Proprietari & Imobiliare",
@@ -179,5 +179,27 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-11-24T14:47:30.668Z",
+    "checkedAt": "2026-12-30T12:59:04.130Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Astăzi, art. 3 din Legea 312/2005 dă cetățenilor UE, apatrizilor cu domiciliul în UE sau în România și firmelor din UE aceleași condiții ca românilor. Art. 3¹ ar plafona la 10 ha doar aceste persoane, deci ar crea o diferență de tratament bazată exclusiv pe cetățenie sau sediu, care nu poate fi aplicată și poate atrage procedura de infringement. Totodată, legea se eludează ușor: un SRL românesc cu sub 50% capital străin ori cu un singur beneficiar real român nu are niciun plafon. Nu se precizează dacă limita e per tranzacție sau cumulată, nu există mecanism de verificare și nici sancțiune.",
+        "proofs": [
+          {
+            "wrong": null,
+            "why": "Lipsea că proiectul limitează și firmele românești cu capital majoritar străin și fără beneficiar real român, care pierd dreptul de a dobândi teren agricol peste 30 ha.",
+            "quote": "juridice române cu o participație la capitalul social formată în proporție de cel puțin 50% din capital străin și care nu au beneficiari reali cetățeni români, pot dobândi dreptul de proprietate asupra terenurilor agricole, în limita a maximum 30 ha",
+            "article": "art. I, art. 3¹ alin. (3)",
+            "found": "codex"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
+  }
 }

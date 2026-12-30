@@ -1,7 +1,7 @@
 {
   "slug": "plx-439-2025",
   "billId": "PL-x 439/2025",
-  "updatedAt": "2026-12-22T09:57:59.720Z",
+  "updatedAt": "2026-12-30T10:13:12.895Z",
   "plan": [
     "initiator",
     "senat"
@@ -14,15 +14,16 @@
       "source": "senat.ro",
       "riskScore": 4.7,
       "riskLevel": "yellow",
-      "plainTitle": "Federațiile sportive finanțate de stat își publică online salariile, bugetele și averile",
-      "summaryTlDr": "Este o lege utilă de transparență pentru banii publici din sport. Are însă două probleme. Publică online, fără limite clare, venituri și declarații de avere ale unor persoane private, inclusiv ale sportivilor. Și poate tăia finanțarea unei federații întregi pentru o scăpare minoră de publicare, iar paguba o suportă sportivii.",
+      "plainTitle": "Federațiile sportive care nu publică online banii și salariile pierd finanțarea publică",
+      "summaryTlDr": "Sportivii și antrenorii riscă să-și vadă veniturile publicate online, iar federațiile pot pierde toată finanțarea publică pentru un singur document lipsă de pe site. Scopul, transparența banilor publici, este legitim, dar textul nu spune ale cui averi se publică și nu dă timp de conformare.",
       "scores": {
         "agy": 5,
         "claude": 4,
         "codex": 5
       },
       "method": "whole-text-v1",
-      "agyModel": "gemini-4-neon-high"
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
     },
     {
       "key": "senat",
@@ -39,7 +40,8 @@
         "codex": 4
       },
       "method": "whole-text-v1",
-      "agyModel": "gemini-4-neon-high"
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
     }
   ],
   "changes": [
@@ -47,47 +49,47 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat neschimbate regulile de transparență și condiționarea finanțării federațiilor sportive",
-      "summary": "Între forma inițiatorului și forma adoptată de Senat s-au schimbat doar detalii de redactare: titlul, numerotarea articolului și formula de adoptare. Obligațiile federațiilor și sancțiunea pierderii finanțării publice au rămas aceleași.",
+      "headline": "Senatul a păstrat regulile de transparență pentru federațiile sportive și a făcut doar corecturi de formă",
+      "summary": "Față de forma inițiatorului s-au schimbat doar titlul, formula de adoptare și câteva cuvinte. Obligațiile de publicare și interdicția de finanțare pentru federații au rămas aceleași, cu aceleași riscuri pentru datele personale.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Veniturile sportivilor, inclusiv ale minorilor, pot fi publicate nominal, fără excepții",
+            "text": "Publicarea remunerațiilor și a calității persoanei poate expune veniturile sportivilor, inclusiv ale minorilor",
             "major": true,
             "article": "art. 37 alin. (3) lit. d)"
           },
           {
-            "text": "Declarații de avere cerute fără titulari, model legal sau reguli de anonimizare",
+            "text": "Declarațiile de avere și de interese se cer fără a preciza cine le depune",
             "major": true,
             "article": "art. 37 alin. (3) lit. d)"
           },
           {
-            "text": "Orice întârziere minoră blochează toată finanțarea publică, fără remediere sau gradare",
+            "text": "Federațiile pot pierde toată finanțarea publică și pentru o omisiune minoră",
             "major": true,
             "article": "art. 71 alin. (4)"
+          },
+          {
+            "text": "Lipsește o perioadă de tranziție pentru publicarea noilor documente",
+            "major": false,
+            "article": null
           }
         ],
         "good": [
           {
-            "text": "Buget, bilanț și execuție bugetară publicate în cel mult 150 de zile",
+            "text": "Federațiile publică anual bugetul, bilanțul și execuția bugetară, în cel mult 150 de zile",
             "major": true,
             "article": "art. 37 alin. (3) lit. c)"
           },
           {
-            "text": "Finanțarea publică este condiționată de publicarea informațiilor obligatorii",
+            "text": "Finanțarea publică a federațiilor depinde de respectarea obligațiilor de transparență",
             "major": true,
             "article": "art. 71 alin. (4)"
           },
           {
-            "text": "Informațiile publicate trebuie actualizate în 5 zile de la modificare",
+            "text": "Informațiile despre conducere, salarizare și cluburi afiliate se actualizează în 5 zile",
             "major": false,
             "article": "art. 37 alin. (3) lit. d)"
-          },
-          {
-            "text": "Autoritatea finanțatoare corect indicată: Agenția Națională pentru Sport",
-            "major": false,
-            "article": "art. 37 alin. (3)"
           }
         ],
         "partial": false
@@ -100,12 +102,12 @@
       "model": "claude",
       "schema": 4,
       "basis": {
-        "a": "276dbec27999fbbe",
+        "a": "a80cdfe3a136bea4",
         "b": "766d0becb5c0172b",
-        "findings": "923343a181f1468a",
+        "findings": "aff21df2951f043d",
         "prompt": 4
       },
-      "updatedAt": "2026-12-22T09:57:59.719Z"
+      "updatedAt": "2026-12-30T10:13:12.895Z"
     }
   ]
 }

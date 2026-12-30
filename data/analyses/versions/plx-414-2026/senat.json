@@ -34,7 +34,7 @@
     "riskScore": 8,
     "riskLevel": "red",
     "plainTitle": "ONG-urile care nu-și declară anual finanțatorii sunt suspendate, iar după un an se desființează automat",
-    "summaryTlDr": "Transparența finanțării ONG-urilor este un scop legitim, dar mijloacele sunt disproporționate. Proiectul publică pe site-ul ANAF numele donatorilor persoane fizice și desființează automat, fără judecător, orice asociație care întârzie o declarație.",
+    "summaryTlDr": "Transparența finanțării ONG-urilor este un scop legitim, dar mijloacele sunt disproporționate. Proiectul publică pe site-ul ANAF numele donatorilor persoane fizice cu sume de peste 5.000 lei și desființează automat, fără judecător, orice asociație care nu depune declarația nici după un an de suspendare.",
     "initiatorClaim": "Inițiatorii spun că vor să elimine lipsa de transparență privind cine finanțează asociațiile, fundațiile și federațiile, mai ales din bani publici sau europeni. Susțin că unele entități sunt folosite în interes personal sau de finanțatori cu interese ascunse.",
     "realityCheck": "Art.48² obligă toate asociațiile, fundațiile și federațiile, de la clubul sportiv de cartier la ONG-urile mari, să declare anual la ANAF toate veniturile și sursele lor: persoanele juridice indiferent de sumă, iar persoanele fizice peste 5.000 lei. Declarația se publică pe site-ul ANAF cu numele donatorilor persoane fizice. Lipsa declarației duce la suspendarea de drept a entității, iar după un an la dizolvarea ei de drept, fără hotărâre judecătorească și fără o procedură prin care cineva să constate neconformarea. Deși motivarea vorbește despre bani publici și europeni, textul nu se limitează la aceștia: acoperă și cotizațiile, donațiile private și sponsorizările.",
     "affectedGroups": [
@@ -184,5 +184,69 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-11-24T14:59:36.569Z",
+    "checkedAt": "2026-12-30T12:58:31.198Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Transparența finanțării ONG-urilor este un scop legitim, dar mijloacele sunt disproporționate. Proiectul publică pe site-ul ANAF numele donatorilor persoane fizice și desființează automat, fără judecător, orice asociație care întârzie o declarație.",
+        "proofs": [
+          {
+            "wrong": "numele donatorilor persoane fizice",
+            "why": "Textul cere identificarea persoanelor fizice doar pentru sume mai mari de 5.000 de lei, așa că nu toți donatorii persoane fizice sunt numiți public.",
+            "quote": "cu precizarea tuturor elementelor de identificare ale persoanelor fizice - pentru sume mai mari de 5.000 de lei",
+            "article": "art. I (art. 48² alin. (1))"
+          },
+          {
+            "wrong": "care întârzie o declarație",
+            "why": "Întârzierea aduce doar suspendarea până la conformare, iar dizolvarea are loc numai dacă entitatea nu se conformează timp de un an.",
+            "quote": "atrage suspendarea de drept a activității persoanei juridice până la momentul conformării, dar nu mai mult de un an, după care aceasta este dizolvată de drept",
+            "article": "art. I (art. 48² alin. (3))"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Desființarea asociațiilor care doar întârzie declarația",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Orice asociație care întârzie declarația e desființată automat, fără judecător.",
+            "said": "desființează automat, fără judecător, orice asociație care întârzie o declarație"
+          },
+          {
+            "model": "codex",
+            "says": "Neconformarea aduce întâi suspendarea; dizolvarea vine doar după un an în care entitatea tot nu s-a conformat.",
+            "said": "nerespectarea obligației declarative atrage suspendarea de drept și, după cel mult un an de neconformare, dizolvarea de drept"
+          }
+        ],
+        "text": "Neconformarea aduce suspendarea până la depunerea declarației, cel mult un an. Entitatea e dizolvată doar dacă nu se conformează în acest timp. Are dreptate ChatGPT.",
+        "article": "art. I (art. 48² alin. (3))",
+        "quote": "atrage suspendarea de drept a activității persoanei juridice până la momentul conformării, dar nu mai mult de un an, după care aceasta este dizolvată de drept"
+      },
+      {
+        "topic": "Se poate contesta în instanță suspendarea sau dizolvarea",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Suspendarea și dizolvarea operează fără niciun control judecătoresc.",
+            "said": "dizolvarea de drept a organizației, fără somație, fără termen de remediere și fără control judecătoresc"
+          },
+          {
+            "model": "codex",
+            "says": "Caracterul „de drept” nu elimină accesul la instanță, dar proiectul lasă neclar cum funcționează protecția.",
+            "said": "Caracterul «de drept» al sancțiunilor nu elimină automat accesul la instanță ori regulile generale aplicabile dizolvării."
+          }
+        ],
+        "text": "Proiectul spune doar că sancțiunile operează „de drept”. Nu cere o hotărâre a instanței, dar nici nu interzice contestarea în instanță. Are dreptate ChatGPT.",
+        "article": "art. I (art. 48² alin. (3))",
+        "quote": "Nerespectarea obligației prevăzute la alin.(1) atrage suspendarea de drept a activității persoanei juridice"
+      }
+    ]
+  }
 }

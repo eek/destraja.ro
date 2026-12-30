@@ -33,10 +33,10 @@
   "consensus": {
     "riskScore": 8,
     "riskLevel": "red",
-    "plainTitle": "Primăriile cu datorii își pot îngheța plățile către firme și pot impune reeșalonări, sub controlul unui tribunal",
+    "plainTitle": "Primăriile cu datorii își pot îngheța plățile către firme și pot impune reeșalonări și tăieri de datorii, sub controlul unui tribunal",
     "summaryTlDr": "Ideea unei restructurări preventive pentru primăriile cu probleme de plată e legitimă. Textul este însă copiat din insolvența firmelor, păstrează uneltele care apasă pe creditori și scoate garanțiile: un plan poate fi impus chiar dacă toate categoriile de creditori l-au respins, iar tăcerea creditorului contează ca vot pentru.",
     "initiatorClaim": "Inițiatorii spun că unitățile administrativ-teritoriale au întârzieri la plată din cauza decontărilor lente din PNRR și din fondurile europene. Le oferă un mecanism de restructurare înainte de criză financiară sau insolvență, ca să poată continua investițiile și serviciile publice.",
-    "realityCheck": "Din ziua deschiderii procedurii sunt suspendate de drept toate executările silite și toate procesele pentru recuperarea creanțelor, iar suspendarea nu poate fi ridicată (art. 25, art. 46 alin. 2). Tot atunci se opresc dobânzile și penalitățile, iar furnizorii nu pot rezilia contractele. Urmează un plan de până la 36+12 luni, cu obligația de a plăti doar 10% din creanțe în primul an. Procedura o poate declanșa primarul singur, chiar dacă consiliul local refuză (art. 10 alin. 2), cu un practician ales de primărie și plătit din bugetul local. Costul real al „impactului financiar zero” îl suportă creditorii, în principal contractorii privați ai primăriilor.",
+    "realityCheck": "Din ziua deschiderii procedurii sunt suspendate de drept toate executările silite (cele pentru salarii, doar dacă decide judecătorul) și toate procesele pentru recuperarea creanțelor, iar suspendarea nu poate fi ridicată (art. 25, art. 46 alin. 2). Tot atunci se opresc dobânzile și penalitățile, iar furnizorii nu pot rezilia contractele. Urmează un plan de până la 36+12 luni, care poate și reduce definitiv datoriile, cu obligația de a plăti doar 10% din creanțe în primul an. Procedura o poate declanșa primarul singur, chiar dacă consiliul local refuză (art. 10 alin. 2), cu un practician ales de primărie și plătit din bugetul local. Costul real al „impactului financiar zero” îl suportă creditorii, în principal contractorii privați ai primăriilor.",
     "affectedGroups": [
       "IMM & Antreprenori",
       "Angajați & HR",
@@ -191,5 +191,70 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-11-19T16:47:37.673Z",
+    "checkedAt": "2026-12-30T12:57:12.366Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Primăriile cu datorii își pot îngheța plățile către firme și pot impune reeșalonări, sub controlul unui tribunal",
+        "proofs": [
+          {
+            "wrong": null,
+            "why": "Titlul pomenea doar reeșalonări, dar planul poate reduce definitiv creanțele, deci firmele pot pierde bani, nu doar aștepta.",
+            "quote": "dacă prin planul de restructurare s-au prevăzut reduceri de creanțe, reducerile rămân definitive de la data pronunțării hotărârii de închidere a procedurii",
+            "article": "art. 44 alin. (1) lit. a)",
+            "found": "agy"
+          }
+        ]
+      },
+      {
+        "field": "realityCheck",
+        "before": "Din ziua deschiderii procedurii sunt suspendate de drept toate executările silite și toate procesele pentru recuperarea creanțelor, iar suspendarea nu poate fi ridicată (art. 25, art. 46 alin. 2). Tot atunci se opresc dobânzile și penalitățile, iar furnizorii nu pot rezilia contractele. Urmează un plan de până la 36+12 luni, cu obligația de a plăti doar 10% din creanțe în primul an. Procedura o poate declanșa primarul singur, chiar dacă consiliul local refuză (art. 10 alin. 2), cu un practician ales de primărie și plătit din bugetul local. Costul real al „impactului financiar zero” îl suportă creditorii, în principal contractorii privați ai primăriilor.",
+        "proofs": [
+          {
+            "wrong": "sunt suspendate de drept toate executările silite",
+            "why": "Executările pentru salarii nu se suspendă automat. Le poate suspenda doar judecătorul, la cererea primăriei.",
+            "quote": "Prin excepție de la prevederile alin.(1), executarea silită a creanțelor salariale nu este suspendată de drept.",
+            "article": "art. 25 alin. (3)"
+          },
+          {
+            "wrong": null,
+            "why": "Lipsea faptul că planul poate tăia definitiv din creanțe, nu doar să le eșaloneze.",
+            "quote": "dacă prin planul de restructurare s-au prevăzut reduceri de creanțe, reducerile rămân definitive de la data pronunțării hotărârii de închidere a procedurii",
+            "article": "art. 44 alin. (1) lit. a)",
+            "found": "codex"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Se suspendă automat și executările pentru salarii?",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Toate executările silite se suspendă automat de la deschiderea procedurii, oricare ar fi creanța.",
+            "said": "toate executările silite sunt suspendate de drept, «indiferent de natura creanței», inclusiv cele întemeiate pe hotărâri judecătorești definitive"
+          },
+          {
+            "model": "agy",
+            "says": "Executarea silită a salariilor nu se oprește automat. Doar judecătorul o poate suspenda.",
+            "said": "iar executarea silită a salariilor poate fi suspendată de judecător"
+          },
+          {
+            "model": "codex",
+            "says": "La executări legea face o excepție pentru salarii. Suspendarea proceselor nu are această excepție.",
+            "said": "suspendă suplimentar toate acțiunile judiciare pentru recuperarea creanțelor, fără delimitările și excepția salarială prevăzute pentru executări"
+          }
+        ],
+        "text": "Art. 25 alin. (3) scoate executările pentru salarii din suspendarea automată. Judecătorul le poate suspenda doar la cererea primăriei, dacă aceasta dovedește că poate plăti. Au dreptate Gemini și ChatGPT.",
+        "article": "art. 25 alin. (3)",
+        "quote": "Prin excepție de la prevederile alin.(1), executarea silită a creanțelor salariale nu este suspendată de drept."
+      }
+    ]
+  }
 }

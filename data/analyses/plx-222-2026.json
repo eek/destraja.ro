@@ -33,8 +33,8 @@
   "consensus": {
     "riskScore": 8,
     "riskLevel": "red",
-    "plainTitle": "Legea economiei circulare: obiective bune, dar abrogă legea deșeurilor și a ambalajelor fără să pună ceva în loc",
-    "summaryTlDr": "Intenția e legitimă și utilă, însă mecanica textului e periculoasă. Proiectul abrogă integral OUG 92/2021 și Legea 249/2015 fără să le preia conținutul, lasă Guvernul să stabilească taxe prin HG sau ordin și impune interdicții naționale de produse care se ciocnesc cu regulamentele UE deja aplicabile.",
+    "plainTitle": "Legea economiei circulare: obiective bune, dar abrogă legea deșeurilor și a ambalajelor fără să le înlocuiască pe deplin",
+    "summaryTlDr": "Intenția e legitimă și utilă, însă mecanica textului e periculoasă. Proiectul abrogă integral OUG 92/2021 și Legea 249/2015 fără să le preia tot conținutul, lasă Guvernul să stabilească taxe prin HG sau ordin și impune interdicții naționale de produse care se ciocnesc cu regulamentele UE deja aplicabile.",
     "initiatorClaim": "Inițiatorii vor un cadru unitar care să transforme Strategia națională din 2022 în obligații juridice. Invocă reciclarea municipală sub 14%, depozitarea a peste 75% din deșeuri și riscul de infringement.",
     "realityCheck": "Textul creează multe structuri: Comitet interministerial, o „Platformă” consultativă, o altă platformă digitală cu aproape același nume (PNEC, art. 91), SNTD, SNMAEC și un fond special. Peste ele pune zeci de raportări, interdicții de piață din 2030 și amenzi de până la 20.000 lei pentru persoane fizice. În paralel, art. 111 desființează la 90 de zile tocmai actele care transpun azi directivele UE privind deșeurile și ambalajele. Numeroase obligații de fond (taxe, procente minime, liste de produse, niveluri ale penalităților) sunt delegate Guvernului sau miniștrilor. Unele termene, cum ar fi 1 ianuarie 2026, sunt deja expirate.",
     "affectedGroups": [
@@ -214,5 +214,57 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-11-19T16:48:00.440Z",
+    "checkedAt": "2026-12-30T12:55:47.826Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Legea economiei circulare: obiective bune, dar abrogă legea deșeurilor și a ambalajelor fără să pună ceva în loc",
+        "proofs": [
+          {
+            "wrong": "fără să pună ceva în loc",
+            "why": "Proiectul pune în loc o parte din regimul deșeurilor și ambalajelor (colectare, tratare, REP, SGR), dar nu tot ce abrogă.",
+            "quote": "Prezenta lege transpune parțial dispozițiile următoarelor acte ale Uniunii Europene: a) Directiva 2008/98/CE a Parlamentului European și a Consiliului privind deșeurile",
+            "article": "art. 114 alin. (1)"
+          }
+        ]
+      },
+      {
+        "field": "summaryTlDr",
+        "before": "Intenția e legitimă și utilă, însă mecanica textului e periculoasă. Proiectul abrogă integral OUG 92/2021 și Legea 249/2015 fără să le preia conținutul, lasă Guvernul să stabilească taxe prin HG sau ordin și impune interdicții naționale de produse care se ciocnesc cu regulamentele UE deja aplicabile.",
+        "proofs": [
+          {
+            "wrong": "fără să le preia conținutul",
+            "why": "Proiectul preia o parte din conținutul actelor abrogate, de exemplu țintele de reciclare a deșeurilor municipale, dar nu tot.",
+            "quote": "toate unitățile administrativ-teritoriale trebuie să atingă, cel puțin, următoarele obiective minime de pregătire pentru reutilizare și reciclare a deșeurilor municipale",
+            "article": "art. 47 alin. (3)"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Ce pune proiectul în locul legilor abrogate",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Proiectul abrogă cele două acte fără să le preia conținutul: nici autorizarea, nici licențierea OIREP, nici țintele de reciclare.",
+            "said": "Proiectul nu preia regimul autorizării, licențierea OIREP, regulile de depozitare și nici țintele transpuse."
+          },
+          {
+            "model": "codex",
+            "says": "Proiectul abrogă legislația de bază înainte ca înlocuitorul pe care îl conține, doar parțial, să fie complet.",
+            "said": "abrogă imediat legislația de bază a deșeurilor și ambalajelor, înaintea construirii unui înlocuitor complet"
+          }
+        ],
+        "text": "Proiectul preia o parte din regim: colectare separată, tratare autorizată, scheme REP autorizate prin ordin, SGR, ținte de reciclare. Declară însă că transpune doar parțial directiva deșeurilor. Are dreptate ChatGPT.",
+        "article": "art. 114 alin. (1)",
+        "quote": "Prezenta lege transpune parțial dispozițiile următoarelor acte ale Uniunii Europene: a) Directiva 2008/98/CE a Parlamentului European și a Consiliului privind deșeurile"
+      }
+    ]
+  }
 }

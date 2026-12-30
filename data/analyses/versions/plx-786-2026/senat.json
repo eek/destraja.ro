@@ -180,5 +180,37 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-08T09:44:29.213Z",
+    "checkedAt": "2026-12-30T13:02:55.257Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "Mai poate fi amendat primarul?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Primarii și președinții de consiliu județean ies practic dintre cei care pot fi amendați ca funcționari.",
+            "said": "primarii și președinții CJ sunt scoși practic din sfera subiecților de la alin. 1"
+          },
+          {
+            "model": "claude",
+            "says": "Pentru acte emise ilegal e amendat doar cel care a verificat sau a întocmit actul, nu primarul care l-a emis.",
+            "said": "Lit.d) sancționează doar persoana care «a efectuat verificarea sau a întocmit actul», deci emitentul actului (primarul) rămâne în afara răspunderii."
+          },
+          {
+            "model": "codex",
+            "says": "Din noul articol nu rezultă o imunitate generală a primarilor.",
+            "said": "Nu rezultă o imunitate generală a primarilor, iar răspunderile civilă, disciplinară și penală sunt expres păstrate."
+          }
+        ],
+        "text": "Art. 570 alin. (1) amendează doar personalul de specialitate, iar la emiterea actelor doar pe cel care le-a verificat sau întocmit; primarul nu e numit. Răspunderea civilă și penală rămâne. Au dreptate Gemini și Claude.",
+        "article": "art. I pct. 42, art. 570 alin. (1) lit. d)",
+        "quote": "emiterea ori avizarea actelor de autorizare cu încălcarea reglementărilor legale, atunci când încălcarea este imputabilă persoanei care a efectuat verificarea sau a întocmit actul"
+      }
+    ]
   }
 }

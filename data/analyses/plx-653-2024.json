@@ -34,7 +34,7 @@
     "riskScore": 8,
     "riskLevel": "red",
     "plainTitle": "Cluburile sportive publice (CSM-uri, Steaua, Dinamo, cluburi universitare) scoase din sportul de performanță; COSR scos din lege",
-    "summaryTlDr": "Sub pretextul alinierii la dreptul UE, proiectul scoate cluburile publice din competițiile oficiale, șterge baza legală, finanțarea și obligațiile de transparență ale COSR și taie din lege finanțarea federațiilor și premierea sportivilor. Textul e incomplet (art. 69 rămâne fără conținut) și contrazice dispozițiile care rămân în vigoare.",
+    "summaryTlDr": "Sub pretextul alinierii la dreptul UE, proiectul scoate cluburile publice din competițiile oficiale, șterge baza legală, finanțarea și obligațiile de transparență ale COSR și taie din atribuțiile ministerului finanțarea federațiilor și premierea sportivilor. Textul e incomplet (modificarea art. 69 alin. 1 nu are text) și contrazice dispozițiile care rămân în vigoare.",
     "initiatorClaim": "Inițiatorul spune că vrea să pună Legea 69/2000 de acord cu Constituția revizuită, cu art. 165 TFUE, cu Cartea albă a sportului și cu OG 26/2000. El susține că sportul de performanță trebuie trecut în administrare privată, unde ar fi gestionat mai eficient, după principiile pieței.",
     "realityCheck": "Efectul mecanic al proiectului: doar structurile de drept privat se mai pot afilia la federații (art. 24 alin. 2, art. 35 alin. 1). Cluburile de drept public pierd ca obiect performanța și competițiile (art. 29 alin. 1), deci nu mai pot concura oficial. Sunt abrogate integral art. 20^1–20^2 despre COSR, inclusiv exclusivitatea asupra simbolurilor olimpice, sursele de finanțare (1% din taxele pe jocuri de noroc) și obligațiile de publicare a bugetului. Din art. 18 lit. i dispar repartizarea de fonduri către federații și premierea performanțelor. Lipsesc complet prevederile tranzitorii pentru sportivi, antrenori, personal și baze sportive.",
     "affectedGroups": [
@@ -164,5 +164,74 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-11-20T08:27:51.457Z",
+    "checkedAt": "2026-12-30T13:01:36.474Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Sub pretextul alinierii la dreptul UE, proiectul scoate cluburile publice din competițiile oficiale, șterge baza legală, finanțarea și obligațiile de transparență ale COSR și taie din lege finanțarea federațiilor și premierea sportivilor. Textul e incomplet (art. 69 rămâne fără conținut) și contrazice dispozițiile care rămân în vigoare.",
+        "proofs": [
+          {
+            "wrong": "taie din lege finanțarea federațiilor",
+            "why": "Proiectul scoate federațiile doar din atribuția ministerului de la art. 18 lit. i. Pentru art. 69 alin. (1) nu dă text nou, iar acesta le lasă în continuare eligibile pentru bani de la buget.",
+            "quote": "Structurile sportive fără scop patrimonial și Comitetul Olimpic și Sportiv Român, în condițiile prezentei legi, pot beneficia de sume de la bugetul de stat și de la bugetele locale pentru finanțarea de programe sportive",
+            "article": "art. 69 alin. (1) din Legea nr. 69/2000"
+          },
+          {
+            "wrong": "art. 69 rămâne fără conținut",
+            "why": "Proiectul anunță modificarea doar a alin. 1 al art. 69 și nu dă textul nou. Restul articolului nu este atins.",
+            "quote": "10. Articolul 69 alin. 1 se modifică astfel:",
+            "article": "art. unic pct. 10 din proiect"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Mai pot primi federațiile bani de la buget",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Proiectul taie finanțarea federațiilor și premierile internaționale.",
+            "said": "ar tăia finanțarea federațiilor și premierile internaționale"
+          },
+          {
+            "model": "claude",
+            "says": "Proiectul elimină din lege finanțarea federațiilor și premierea sportivilor.",
+            "said": "taie din lege finanțarea federațiilor și premierea sportivilor"
+          },
+          {
+            "model": "codex",
+            "says": "Dispare doar atribuția ministerului din art. 18 lit. i. Art. 69 rămâne temei de finanțare, deci nu există o interdicție generală.",
+            "said": "art. 69 și alte temeiuri de finanțare nu pot fi considerate eliminate prin simpla schimbare a lit. i); rezultatul este o necorelare, nu o interdicție generală demonstrată de finanțare publică"
+          }
+        ],
+        "text": "Proiectul scoate federațiile doar din art. 18 lit. i. Pentru art. 69 alin. (1) nu dă text nou, iar acesta lasă structurile fără scop patrimonial să primească bani de la buget. Are dreptate ChatGPT.",
+        "article": "art. 69 alin. (1) din Legea nr. 69/2000",
+        "quote": "Structurile sportive fără scop patrimonial și Comitetul Olimpic și Sportiv Român, în condițiile prezentei legi, pot beneficia de sume de la bugetul de stat și de la bugetele locale pentru finanțarea de programe sportive"
+      },
+      {
+        "topic": "Mai controlează statul cluburile sportive private",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Noul art. 49 ia statului supravegherea și controlul asupra structurilor sportive private.",
+            "said": "art. 49 retrage statului supravegherea și controlul asupra structurilor sportive de drept privat"
+          },
+          {
+            "model": "codex",
+            "says": "Art. 18 lit. k rămâne neschimbat, deci ministerul păstrează supravegherea generală. Doar întinderea controlului devine neclară.",
+            "said": "Art. 18 alin. (1) lit. k), nemodificat, păstrează însă atribuția generală de supraveghere a structurilor sportive"
+          }
+        ],
+        "text": "Noul art. 49 numește ministerul doar pentru structurile de drept public. Art. 18 alin. (1) lit. k), pe care proiectul nu îl atinge, îi lasă controlul asupra tuturor structurilor sportive. Are dreptate ChatGPT.",
+        "article": "art. 18 alin. (1) lit. k) din Legea nr. 69/2000",
+        "quote": "supraveghează și controlează respectarea de către structurile sportive a dispozițiilor legale în vigoare și a prevederilor cuprinse în statutele și în actele de constituire a acestora"
+      }
+    ]
   }
 }

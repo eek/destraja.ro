@@ -36,7 +36,7 @@
     "plainTitle": "Adaos comercial de maximum 10% la medicamente, echipamente de protecție și alimente de bază pe durata stării de urgență, cu amenzi de minimum 5 milioane lei",
     "summaryTlDr": "Este o lege de criză scrisă în grabă în martie 2020 și rămasă fără obiect, pentru că starea de urgență a încetat la 14 mai 2020. Dacă ar fi adoptată acum, ar deveni un mecanism permanent, activat la orice stare de urgență. Amenda ar porni de la 5 milioane lei, cu un plafon care o face matematic inaplicabilă pentru majoritatea firmelor.",
     "initiatorClaim": "Inițiatorii spun că vor să oprească specula și creșterile abuzive de prețuri provocate de cererea mare din pandemie. Invocă art. 15 din Decretul nr. 195/2020, care permitea plafonarea prețurilor pe durata stării de urgență.",
-    "realityCheck": "Legea fixează un adaos cumulat de maximum 10% pe tot lanțul, de la producător sau importator până la raft. Se aplică medicamentelor OTC din protocolul COVID, dispozitivelor de protecție, materialelor sanitare, unor suplimente nedefinite și tuturor alimentelor din coșul minim de consum. Spre deosebire de decret, care se raporta la prețul mediu din ultimele 3 luni, un adaos de 10% împărțit între producător, distribuitor și comerciant poate fi sub costul logistic real și poate scoate produsele de pe raft, mai ales pe cele din import. Sancțiunea este o amendă minimă de 5 milioane lei, plafonată la 4% din cifra de afaceri. Pentru orice firmă cu cifra de afaceri sub 125 milioane lei, minimul depășește maximul, deci norma nu poate fi aplicată.",
+    "realityCheck": "Legea fixează un adaos cumulat de maximum 10% pe tot lanțul, de la producător sau importator până la raft. Se aplică medicamentelor OTC din protocolul COVID, dispozitivelor de protecție, materialelor sanitare, unor suplimente nedefinite și tuturor alimentelor din coșul minim de consum. Spre deosebire de decret, care se raporta la prețul mediu din ultimele 3 luni, un adaos de 10% împărțit între distribuitori și comercianți poate fi sub costul logistic real și poate scoate produsele de pe raft, mai ales pe cele din import. Sancțiunea este o amendă minimă de 5 milioane lei, plafonată la 4% din cifra de afaceri. Pentru orice firmă cu cifra de afaceri sub 125 milioane lei, minimul depășește maximul, deci norma nu poate fi aplicată.",
     "affectedGroups": [
       "IMM & Antreprenori",
       "Sănătate & Educație",
@@ -187,5 +187,91 @@
         "reluare"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-11-24T15:32:59.237Z",
+    "checkedAt": "2026-12-30T12:53:54.953Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Legea fixează un adaos cumulat de maximum 10% pe tot lanțul, de la producător sau importator până la raft. Se aplică medicamentelor OTC din protocolul COVID, dispozitivelor de protecție, materialelor sanitare, unor suplimente nedefinite și tuturor alimentelor din coșul minim de consum. Spre deosebire de decret, care se raporta la prețul mediu din ultimele 3 luni, un adaos de 10% împărțit între producător, distribuitor și comerciant poate fi sub costul logistic real și poate scoate produsele de pe raft, mai ales pe cele din import. Sancțiunea este o amendă minimă de 5 milioane lei, plafonată la 4% din cifra de afaceri. Pentru orice firmă cu cifra de afaceri sub 125 milioane lei, minimul depășește maximul, deci norma nu poate fi aplicată.",
+        "proofs": [
+          {
+            "wrong": "împărțit între producător, distribuitor și comerciant",
+            "why": "Prețul producătorului este baza de calcul, iar limita de 10% privește doar lanțul de distribuție și vânzare cu amănuntul, deci producătorul nu împarte acest adaos.",
+            "quote": "la prețurile de livrare ale producătorului, adaosul maxim pe întreg lanțul de distribuție și vânzare cu amănuntul va fi de maximum 10%",
+            "article": "art. 2"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Cine împarte adaosul maxim de 10%",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Adaosul maxim de 10% se împarte între producător, distribuitor și comerciant.",
+            "said": "un adaos de 10% împărțit între producător, distribuitor și comerciant poate fi sub costul logistic real"
+          },
+          {
+            "model": "codex",
+            "says": "Plafonul de 10% privește doar distribuitorii și comercianții, iar prețurile de producție sau de import nu sunt înghețate.",
+            "said": "Art. 1 și 2 limitează adaosul cumulat al distribuitorilor și comercianților la 10%, fără să înghețe prețurile de producție sau de import"
+          },
+          {
+            "model": "agy",
+            "says": "Adaosul de 10% acoperă lanțul de distribuție și comerțul cu amănuntul.",
+            "said": "legea impune un adaos cumulat de maximum 10% pentru întregul lanț (distribuție și comerț cu amănuntul)"
+          }
+        ],
+        "text": "Prețul de livrare al producătorului este baza peste care se calculează adaosul. Limita de 10% acoperă doar lanțul de distribuție și vânzare, iar prețul producătorului nu e plafonat. Are dreptate ChatGPT.",
+        "article": "art. 2",
+        "quote": "la prețurile de livrare ale producătorului, adaosul maxim pe întreg lanțul de distribuție și vânzare cu amănuntul va fi de maximum 10%"
+      },
+      {
+        "topic": "Cât durează plafonarea după încetarea stării de urgență",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Art. 1–2 (90 de zile) și art. 6 (30 de zile) se contrazic direct în privința duratei.",
+            "said": "Contradicție frontală privind durata legii: Art. 1 și Art. 2 impun plafonarea pe durata stării de urgență plus «cel mult 90 de zile» după încetare"
+          },
+          {
+            "model": "claude",
+            "says": "Art. 1–2 și art. 6 se contrazic: 90 de zile față de 30 de zile.",
+            "said": "Contradicție privind durata: art. 1 și 2 aplică plafonarea până la 90 de zile după încetarea stării de urgență"
+          },
+          {
+            "model": "codex",
+            "says": "Cele 30 de zile din art. 6 se încadrează în limita de «cel mult 90 de zile» din art. 1–2.",
+            "said": "Cele 30 de zile se încadrează în maximul de 90, dar formulările trebuie corelate pentru a elimina interpretările divergente."
+          }
+        ],
+        "text": "Art. 1 și 2 dau doar o limită maximă, «cel mult 90 de zile», iar cele 30 de zile din art. 6 intră în această limită. Are dreptate ChatGPT.",
+        "article": "art. 1",
+        "quote": "pe toată perioada stării de urgență și pe o perioadă de cel mult 90 de zile de la data încetării stării de urgență"
+      },
+      {
+        "topic": "Dacă alimentele din import intră sub plafon",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Art. 2 se raportează doar la prețul producătorului și lasă complet pe dinafară alimentele din import.",
+            "said": "Art. 2 raportează plafonul doar la «prețurile de livrare ale producătorului», omițând complet alimentele din import (spre deosebire de Art. 1)"
+          },
+          {
+            "model": "claude",
+            "says": "Plafonul se aplică tuturor alimentelor din coșul minim de consum.",
+            "said": "Se aplică medicamentelor OTC din protocolul COVID, dispozitivelor de protecție, materialelor sanitare, unor suplimente nedefinite și tuturor alimentelor din coșul minim de consum."
+          }
+        ],
+        "text": "Art. 2 plafonează prețurile la raft ale tuturor alimentelor din coșul minim, fără vreo excepție pentru cele din import. Prețul producătorului este doar baza de calcul. Are dreptate Claude.",
+        "article": "art. 2",
+        "quote": "Se plafonează prețurile la raft ale alimentelor care fac parte din coșul minim de consum"
+      }
+    ]
+  }
 }

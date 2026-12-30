@@ -1,10 +1,11 @@
 {
   "slug": "plx-436-2026",
   "billId": "PL-x 436/2026",
-  "updatedAt": "2026-11-30T19:30:56.555Z",
+  "updatedAt": "2026-12-30T10:02:24.174Z",
   "plan": [
     "initiator",
-    "senat"
+    "senat",
+    "camera"
   ],
   "versions": [
     {
@@ -22,7 +23,8 @@
         "codex": 3
       },
       "method": "whole-text-v1",
-      "agyModel": "gemini-4-neon-high"
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
     },
     {
       "key": "senat",
@@ -39,7 +41,26 @@
         "codex": 5
       },
       "method": "whole-text-v1",
-      "agyModel": "gemini-4-neon-high"
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
+    },
+    {
+      "key": "camera",
+      "label": "Forma adoptată de Cameră",
+      "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl436_cd436_26.pdf",
+      "source": "cdep.ro",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "116117, număr gratuit de sfat medical non-stop, dar reguli mai stricte la fizioterapie",
+      "summaryTlDr": "Bolnavii cronici vor avea nevoie de un medic de recuperare pentru fizioterapia decontată, iar neasigurații vor plăti integral teleconsultațiile. În rest, legea creează un serviciu util, numărul 116117, dar îl leagă de personalul disponibil la ambulanță și de banii aprobați anual.",
+      "scores": {
+        "agy": 6,
+        "claude": 4,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
     }
   ],
   "changes": [
@@ -186,6 +207,212 @@
         "prompt": 4
       },
       "updatedAt": "2026-11-26T16:56:45.804Z"
+    },
+    {
+      "from": "senat",
+      "to": "camera",
+      "direction": "mai_riscant",
+      "headline": "Neasigurații vor plăti integral teleconsultațiile la 116117, iar apelurile abuzive devin contravenție",
+      "summary": "Triajul la 116117 rămâne gratuit, dar neasigurații plătesc consultațiile, apelurile se înregistrează fără acord expres, iar abuzul se sancționează. În schimb, deciziile medicale rămân exclusiv la personalul medical.",
+      "changes": [
+        {
+          "title": "Neasigurații plătesc integral teleconsultațiile",
+          "text": "Inițial, serviciul era accesibil fără condiționare de plată. Acum, neasigurații plătesc teleconsultațiile, telemonitorizarea și consilierea privind medicamentele. Triajul rămâne gratuit (art. 30¹⁹).",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 30¹⁹ alin. (2)",
+          "before": "serviciul este accesibil fâră a fi necesară o înregistrare prealabilă și fâră condiționare de plată",
+          "after": "Persoanele care nu beneficiază de servicii medicale în sistemul de asigurări sociale de sănătate suportă integral costul serviciilor prevăzute la alin. (1) lit. b)–d), la tarifele aprobate prin ordin al ministrului sănătății",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Fizioterapie în faza cronică: diagnostic de la recuperare",
+          "text": "Regulă nouă: asigurații cu afecțiuni cronice au nevoie de diagnosticul unui medic de recuperare pentru fizioterapie decontată. Nu există regulă tranzitorie pentru cei cu tratament în curs.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 244 alin. (4)",
+          "before": null,
+          "after": "respectiv de către medicul de specialitate recuperare, medicină fizică și balneologie/medicină fizică și de reabilitare, în faza cronică",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Apelurile se înregistrează fără acord expres",
+          "text": "Inițial, orice înregistrare cerea consimțământ expres. Acum, apelurile la 116117 se înregistrează după un mesaj automat; acordul expres rămâne doar pentru video. Păstrarea e limitată la 3 ani (art. 30²¹).",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 30²¹ alin. (2)",
+          "before": "Înregistrarea audio sau audio-video se poate realiza numai pentru scopuri de siguranță a pacientului, calitate, audit și în scopul conservării probelor, cu informarea prealabilă a pacientului și cu consimțământul său expres distinct, potrivit normelor metodologice",
+          "after": "Apelurile la numărul 116117 se înregistrează, cu informarea prealabilă a apelantului prin mesaj automat, numai în scopul asigurării siguranței pacientului, al evaluării calității și al auditului, al constatării apelării abuzive",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Apelarea abuzivă la 116117 devine contravenție",
+          "text": "În locul unor măsuri proporționale de prevenție, apelantul abuziv riscă sancțiuni după regulile de la 112. Textul nu definește abuzul la 116117 și nu mai garantează expres accesul în caz de nevoie reală.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 30²⁹",
+          "before": "Utilizarea abuzivă a serviciului APS 116117 poate atrage măsuri proporționale de prevenție și management ai resurselor, stabilite prin norme metodologice, fără a afecta accesul la îngrijiri în situații reale de nevoie medicală.",
+          "after": "Apelarea abuzivă a numărului 116117 constituie contravenție și se sancționează potrivit dispozițiilor Ordonanței de urgență a Guvernului nr. 34/2008",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Dispeceratele de ambulanță înlocuiesc centrele regionale",
+          "text": "Apelurile ajung la asistenții din dispeceratele de ambulanță, doar dacă aceștia sunt disponibili și cu prioritate pentru urgențe. Dispar centrele regionale gândite pentru acoperire națională (art. 30¹⁶).",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 30¹⁶ alin. (2)",
+          "before": "APS 116117 se organizează prin centre regionale de telemedicină prespitalicească, stabilite prin ordin al ministrului sănătății, astfel încât să se asigure acoperirea întregului teritoriu național și redundanță operațională.",
+          "after": "Solicitările adresate APS 116117 se preiau numai în măsura disponibilității personalului, cu prioritate pentru apelurile de urgență.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Toate deciziile clinice rămân la personalul medical",
+          "text": "Inițial, interdicția privea doar deciziile automate cu „impact semnificativ”. Acum, orice decizie clinică e luată de personalul medical, iar inteligența artificială e doar instrument de sprijin (art. 30¹).",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 30¹ alin. (2⁵)",
+          "before": "este interzisă luarea deciziilor clinice cu impact semnificativ asupra pacientului exclusiv prin mijloace automatizate, fără implicarea și validarea unui profesionist din domeniul sănătății",
+          "after": "Deciziile clinice privind pacientul se iau exclusiv de către personalul medical.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Neasigurații plătesc integral teleconsultațiile, telemonitorizarea și consilierea privind medicamentele",
+            "major": true,
+            "article": "art. 30¹⁹ alin. (2)"
+          },
+          {
+            "text": "Fizioterapia în faza cronică cere diagnostic de la medicul de recuperare, fără tranziție",
+            "major": true,
+            "article": "art. 244 alin. (4)"
+          },
+          {
+            "text": "Apelarea abuzivă e sancționată, dar abuzul la 116117 nu este definit",
+            "major": true,
+            "article": "art. 30²⁹"
+          },
+          {
+            "text": "Apelurile se înregistrează după un mesaj automat, fără consimțământ expres",
+            "major": true,
+            "article": "art. 30²¹ alin. (2)"
+          },
+          {
+            "text": "Apelurile sunt preluate doar dacă personalul ambulanței este disponibil",
+            "major": true,
+            "article": "art. 30¹⁶ alin. (2)"
+          },
+          {
+            "text": "Finanțarea publică depinde de fondurile aprobate anual, fără nivel minim garantat",
+            "major": true,
+            "article": "art. 30²⁸ alin. (4)"
+          },
+          {
+            "text": "Medicii de gardă din centrele de permanență preiau și solicitările de la 116117",
+            "major": true,
+            "article": "art. 30¹⁷ alin. (2)"
+          },
+          {
+            "text": "Serviciul la nivel național poate întârzia până la 24 de luni",
+            "major": false,
+            "article": "art. II alin. (5)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Apelul și triajul medical la 116117 sunt gratuite pentru toți",
+            "major": true,
+            "article": "art. 30¹⁵ alin. (2), art. 30¹⁹ alin. (2)"
+          },
+          {
+            "text": "Deciziile clinice se iau doar de personalul medical; inteligența artificială doar sprijină",
+            "major": true,
+            "article": "art. 30¹ alin. (2⁵)"
+          },
+          {
+            "text": "Pacientul e îndrumat la consultație fizică dacă telemedicina nu este sigură",
+            "major": true,
+            "article": "art. 30¹ alin. (2¹)"
+          },
+          {
+            "text": "Dosarul electronic se accesează cu acordul pacientului, care poate limita accesul",
+            "major": true,
+            "article": "art. 30²² alin. (1)"
+          },
+          {
+            "text": "Datele stau doar pe infrastructura STS din România, cu acces limitat",
+            "major": true,
+            "article": "art. 30¹⁸ alin. (4)-(5)"
+          },
+          {
+            "text": "Furnizorii de telemedicină trebuie să cripteze datele și să înregistreze accesările",
+            "major": true,
+            "article": "art. 30⁸ alin. (2)"
+          },
+          {
+            "text": "Mesaje text și interpretare în limba semnelor pentru persoanele cu dizabilități",
+            "major": true,
+            "article": "art. 30¹⁵ alin. (1) lit. d)"
+          },
+          {
+            "text": "Farmaciile din mediul rural primesc bani pentru asistarea pacienților asigurați",
+            "major": true,
+            "article": "art. 30²⁴ alin. (2)"
+          },
+          {
+            "text": "Medicii sunt plătiți pentru serviciile din gardă, în plus față de drepturile gărzii",
+            "major": true,
+            "article": "art. 30¹⁷ alin. (4)"
+          },
+          {
+            "text": "Pacientul poate cere un rezumat al consultației, într-un limbaj clar",
+            "major": true,
+            "article": "art. 30⁹ alin. (2) lit. h)"
+          },
+          {
+            "text": "Reclamațiile privind telemedicina primesc răspuns în cel mult 30 de zile",
+            "major": false,
+            "article": "art. 30⁹ alin. (2) lit. i)"
+          },
+          {
+            "text": "Înregistrările se șterg după cel mult 3 ani, cu excepția procedurilor în curs",
+            "major": false,
+            "article": "art. 30²¹ alin. (3)"
+          },
+          {
+            "text": "Etapă-pilot evaluată public înainte de extinderea la nivel național",
+            "major": false,
+            "article": "art. II alin. (5)"
+          },
+          {
+            "text": "Raport anual public despre timpi de preluare, solicitări și evenimente adverse",
+            "major": false,
+            "article": "art. 30²⁶ alin. (2)"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 122,
+        "removed": 71,
+        "same": 0.06
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "5355f0fd69d76247",
+        "b": "75779e3f52ba9d01",
+        "findings": "d5444e4c3e673fb0",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-30T10:02:24.174Z"
     }
   ]
 }

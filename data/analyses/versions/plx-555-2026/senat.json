@@ -33,10 +33,10 @@
   "consensus": {
     "riskScore": 7.7,
     "riskLevel": "red",
-    "plainTitle": "Pensionarii cu pensie de serviciu angajați la stat pierd 85% din pensie, iar detașările și transferurile se opresc",
+    "plainTitle": "Pensionarii cu pensie de serviciu angajați la stat pierd 85% din pensie, iar detașările în curs se opresc",
     "summaryTlDr": "Proiectul amestecă corecturi utile în Codul administrativ (vechime, menținere până la 70 de ani) cu un pachet de austeritate redactat în grabă. Cele mai expuse la CCR sunt tăierea a 85% din toată pensia de serviciu, inclusiv partea contributivă, suspendarea «oricăror dispoziții legale contrarii» și excepțiile aprobate prin memorandum.",
     "initiatorClaim": "Guvernul spune că vrea să acopere lacune din Codul administrativ privind suspendarea, pensionarea și reorganizarea. Mai vrea să oprească folosirea detașării și a transferului pentru ocolirea înghețării angajărilor din 2026 și să nu mai existe oameni care primesc simultan pensie de serviciu întreagă și salariu de la stat.",
-    "realityCheck": "Legea oprește detașările și transferurile în autoritățile și instituțiile publice până la 31.12.2026 și obligă instituțiile să încheie toate detașările în 10 zile lucrătoare. În același timp, lasă fiecărui șef o fereastră de 30 de zile pentru transferuri fără concurs pe posturi declarate de el «prioritare». Pentru toți pensionarii angajați la stat, cu excepția funcționarilor publici, munca depinde de acordul anual, fără criterii, al angajatorului și se oprește la 70 de ani; cei cu pensie de serviciu sau militară pierd 85% din toată pensia. Termenul din 2026 poate expira înainte ca legea să intre în vigoare, dar obligațiile de încetare a detașărilor rămân.",
+    "realityCheck": "Legea oprește detașările și transferurile în autoritățile și instituțiile publice până la 31.12.2026 și obligă instituțiile să încheie detașările, în afară de cele ale șefilor, cele internaționale și cele ale personalului din apărare, în 10 zile lucrătoare. În același timp, lasă fiecărui șef o fereastră de 30 de zile pentru transferuri fără concurs pe posturi declarate de el «prioritare». Pentru toți pensionarii angajați la stat, cu excepția funcționarilor publici, munca depinde de acordul anual, fără criterii, al angajatorului și se oprește la 70 de ani; cei cu pensie de serviciu sau militară pierd 85% din toată pensia. Termenul din 2026 expiră înainte ca legea să intre în vigoare, dar obligațiile de încetare a detașărilor rămân.",
     "affectedGroups": [
       "Angajați & HR",
       "Justiție & Drepturi Civile",
@@ -196,5 +196,56 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-11-19T16:30:32.760Z",
+    "checkedAt": "2026-12-31T11:35:37.764Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Pensionarii cu pensie de serviciu angajați la stat pierd 85% din pensie, iar detașările și transferurile se opresc",
+        "proofs": [
+          {
+            "wrong": "detașările și transferurile se opresc",
+            "why": "Suspendarea detașărilor și a transferurilor ține doar până la 31.12.2026, iar proiectul, aflat azi încă la comisii, intră în vigoare abia la 30 de zile după publicare, așa că suspendarea nu se mai aplică deloc.",
+            "quote": "În termen de 30 zile de la data intrării în vigoare a prezentei legi și până la 31 decembrie 2026 se suspendă aplicarea prevederilor art.505 și 506",
+            "article": "art. II alin. (1)"
+          },
+          {
+            "wrong": "detașările și transferurile se opresc",
+            "why": "Rămâne aplicabilă doar obligația de a pune capăt detașărilor existente în 10 zile lucrătoare de la intrarea în vigoare, care nu depinde de termenul din 2026.",
+            "quote": "au obligația de a dispune, în condițiile legii, prin act administrativ, încetarea detașării funcționarilor publici, cu excepția celor menționați la art.II alin.(2) și (4) din prezenta lege.",
+            "article": "art. III alin. (2)"
+          }
+        ]
+      },
+      {
+        "field": "realityCheck",
+        "before": "Legea oprește detașările și transferurile în autoritățile și instituțiile publice până la 31.12.2026 și obligă instituțiile să încheie toate detașările în 10 zile lucrătoare. În același timp, lasă fiecărui șef o fereastră de 30 de zile pentru transferuri fără concurs pe posturi declarate de el «prioritare». Pentru toți pensionarii angajați la stat, cu excepția funcționarilor publici, munca depinde de acordul anual, fără criterii, al angajatorului și se oprește la 70 de ani; cei cu pensie de serviciu sau militară pierd 85% din toată pensia. Termenul din 2026 poate expira înainte ca legea să intre în vigoare, dar obligațiile de încetare a detașărilor rămân.",
+        "proofs": [
+          {
+            "wrong": "toate detașările",
+            "why": "Obligația de încetare nu privește toate detașările: sunt exceptate cele ale înalților funcționari, conducătorilor și adjuncților lor și cele din organisme internaționale.",
+            "quote": "au obligația de a dispune, în condițiile legii, prin act administrativ, încetarea detașării funcționarilor publici, cu excepția celor menționați la art.II alin.(2) și (4) din prezenta lege.",
+            "article": "art. III alin. (2)"
+          },
+          {
+            "wrong": "toate detașările",
+            "why": "Este exceptat de la încetare și personalul din apărare, ordine publică și securitate națională detașat în autorități, regii și companii de stat.",
+            "quote": "Se exceptează de la dispozițiile alin.(1) și (2) personalul din cadrul instituțiilor publice din sistemul de apărare, ordine publică și securitate națională detașat în autorități/instituțiile publice",
+            "article": "art. V alin. (7)"
+          },
+          {
+            "wrong": "poate expira",
+            "why": "Azi este 31.12.2026, proiectul e încă la comisii, iar legea intră în vigoare abia la 30 de zile după publicare, deci termenul din 2026 expiră sigur înainte de intrarea ei în vigoare.",
+            "quote": "Prevederile prezentei legi intră în vigoare la 30 de zile de la data publicării în Monitorul Oficial al României, Partea I.",
+            "article": "art. X"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
+  }
 }

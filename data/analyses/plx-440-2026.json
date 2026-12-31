@@ -36,7 +36,7 @@
     "plainTitle": "Partidele nu ar mai putea folosi subvenția pentru acțiuni „contrare intereselor României”, fără ca legea să spună ce înseamnă asta",
     "summaryTlDr": "Scopul declarat e legitim: banul public nu trebuie folosit pentru a lucra împotriva statului. Mijlocul e periculos: interdicția se bazează pe noțiuni politice vagi precum „imaginea” și „interesele fundamentale”, iar o autoritate nenumită ar putea sancționa financiar un partid pentru pozițiile lui, mai ales un partid de opoziție care critică guvernul în fața instituțiilor UE sau internaționale.",
     "initiatorClaim": "Inițiatorii PNL spun că unii actori politici au folosit subvenții pentru activități care afectează imaginea României sau pentru influențarea unor decidenți străini ori internaționali împotriva intereselor țării. Ei vor interdicții „clare, preventive și proporționale” și un regim de sancțiuni.",
-    "realityCheck": "Articolul unic adaugă la art. 25 o interdicție generală (finanțarea a orice „aduce atingere” imaginii, ordinii constituționale, valorilor sau intereselor fundamentale ale României), o interdicție specială privind „determinarea” decidenților străini sau internaționali și patru sancțiuni cumulabile: restituire, confiscare, suspendarea subvenției și sesizarea organelor competente. Criteriul nu este natura cheltuielii, ci mesajul politic urmărit. „Orientarea contrară intereselor României” va fi interpretată de cei aflați la putere, deci o simplă campanie de lobby la Bruxelles sau o critică publică susținută cu bani din subvenție ar putea fi calificată drept faptă sancționabilă. Legea în vigoare limitează deja, prin art. 25 alin. (2), subvenția la lista închisă de destinații de la alin. (1), așa că valoarea adăugată reală e mai ales controlul asupra conținutului politic.",
+    "realityCheck": "Articolul unic adaugă la art. 25 o interdicție generală (finanțarea a orice „aduce atingere” imaginii, ordinii constituționale, valorilor sau intereselor fundamentale ale României), o interdicție specială privind „determinarea” decidenților străini sau internaționali și patru sancțiuni cumulabile: restituire, confiscare, suspendarea subvenției și sesizarea organelor competente. Criteriul nu este natura cheltuielii, ci mesajul politic urmărit. „Orientarea contrară intereselor României” poate fi interpretată de cei aflați la putere, deci o simplă campanie de lobby la Bruxelles sau o critică publică susținută cu bani din subvenție ar putea fi calificată drept faptă sancționabilă. Legea în vigoare limitează deja, prin art. 25 alin. (2), subvenția la lista închisă de destinații de la alin. (1), așa că valoarea adăugată reală e mai ales controlul asupra conținutului politic.",
     "affectedGroups": [
       "Justiție & Drepturi Civile",
       "Toți cetățenii",
@@ -173,5 +173,63 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-11-24T15:02:47.611Z",
+    "checkedAt": "2026-12-31T11:31:13.824Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Articolul unic adaugă la art. 25 o interdicție generală (finanțarea a orice „aduce atingere” imaginii, ordinii constituționale, valorilor sau intereselor fundamentale ale României), o interdicție specială privind „determinarea” decidenților străini sau internaționali și patru sancțiuni cumulabile: restituire, confiscare, suspendarea subvenției și sesizarea organelor competente. Criteriul nu este natura cheltuielii, ci mesajul politic urmărit. „Orientarea contrară intereselor României” va fi interpretată de cei aflați la putere, deci o simplă campanie de lobby la Bruxelles sau o critică publică susținută cu bani din subvenție ar putea fi calificată drept faptă sancționabilă. Legea în vigoare limitează deja, prin art. 25 alin. (2), subvenția la lista închisă de destinații de la alin. (1), așa că valoarea adăugată reală e mai ales controlul asupra conținutului politic.",
+        "proofs": [
+          {
+            "wrong": "va fi interpretată de cei aflați la putere",
+            "why": "Textul nu numește cine constată încălcarea și trimite la regulile existente, deci o interpretare dată de cei aflați la putere e posibilă, nu sigură.",
+            "quote": "suspendarea temporară, parțială sau totală, a subvenției acordate partidului politic, potrivit reglementărilor în vigoare",
+            "article": "art. 25 alin. (6) lit. c) propus"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Partidul plătește de două ori aceiași bani?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Restituirea și confiscarea cumulate obligă partidul să plătească de două ori aceeași cheltuială.",
+            "said": "permit aplicarea «inclusiv cumulativă» a restituirii către buget și a confiscării sumelor utilizate nelegal, generând o dublă sancționare (200%) pentru aceeași cheltuială"
+          },
+          {
+            "model": "codex",
+            "says": "Cumulul trebuie doar delimitat ca să nu se recupereze de două ori aceeași sumă; singur, nu dovedește o dublă sancționare.",
+            "said": "cumularea restituirii cu confiscarea necesită delimitarea obiectului și a funcției fiecărei măsuri, pentru a evita recuperarea de două ori a aceleiași sume. Cumulul nu dovedește, singur, încălcarea principiului ne bis in idem."
+          }
+        ],
+        "text": "Textul permite cumularea măsurilor „corespunzătoare”, dar nu spune că aceeași sumă se plătește de două ori. Dubla plată e posibilă, nu sigură. Are dreptate ChatGPT.",
+        "article": "art. 25 alin. (6) propus",
+        "quote": "Încălcarea prevederilor alin. (3) și alin. (4) atrage aplicarea, inclusiv cumulativă, a măsurilor legale corespunzătoare, după cum urmează"
+      },
+      {
+        "topic": "Partidul sancționat poate contesta în instanță?",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Proiectul nu are procedură și nici control judiciar asupra sancțiunilor.",
+            "said": "Art. 44 alin. (9) privind confiscarea și art. 21 privind accesul la justiție: lipsesc procedura și controlul judiciar."
+          },
+          {
+            "model": "codex",
+            "says": "Garanțiile generale de procedură și controlul instanțelor rămân aplicabile.",
+            "said": "Răspunderea presupune îndeplinirea condițiilor unei incriminări ori ale unei norme contravenționale aplicabile; garanțiile generale de procedură și control judecătoresc rămân aplicabile."
+          }
+        ],
+        "text": "Proiectul nu descrie procedura, dar trimite la normele existente și nu înlătură calea de atac. Garanțiile generale rămân valabile. Are dreptate ChatGPT.",
+        "article": "art. 25 alin. (6) lit. b) propus",
+        "quote": "confiscarea sumelor utilizate nelegal, potrivit dispozițiilor legale privind recuperarea și executarea creanțelor bugetare"
+      }
+    ]
+  }
 }

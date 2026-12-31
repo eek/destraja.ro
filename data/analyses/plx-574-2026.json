@@ -33,10 +33,10 @@
   "consensus": {
     "riskScore": 7.7,
     "riskLevel": "red",
-    "plainTitle": "Statul își dă drept de cumpărare prioritară la companiile de stat și la cele privatizate, iar străinii cumpără doar cu aprobarea Guvernului",
+    "plainTitle": "Statul își dă drept de cumpărare prioritară la companiile de stat și la cele privatizate, iar în sectoarele esențiale străinii cumpără doar cu aprobarea Guvernului",
     "summaryTlDr": "Scopul de a proteja activele strategice e legitim, dar textul depășește mult companiile de stat. Dă statului drept de preempțiune nelimitat în timp asupra firmelor deja privatizate și cere acordul discreționar al Guvernului pentru orice cumpărător străin, inclusiv din UE, în sectoare uriașe ca agricultura sau industria alimentară. Forma actuală intră în conflict direct cu libera circulație a capitalurilor și cu dreptul de proprietate.",
     "initiatorClaim": "Inițiatorii spun că vor să apere întreprinderile publice și activele strategice de preluări ostile și să le asigure continuitatea. Mijloacele propuse sunt dreptul de preempțiune al statului și al UAT-urilor, obligația de notificare și acordul Guvernului pentru transferurile către străini în domeniile esențiale.",
-    "realityCheck": "Orice vânzare, schimb, dare în plată sau împrumut convertibil care transferă controlul ori active funcționale ale unei foste întreprinderi publice, privatizate oricând în ultimii 35 de ani, ar fi încheiată sub condiție rezolutorie. Statul ar avea 45 de zile să intre în locul cumpărătorului. Art. 8 condiționează de acordul Guvernului vânzarea către străini în sectoare foarte largi, fără criterii, termen sau cale de atac, și nu spune clar dacă se aplică doar companiilor de stat sau tuturor firmelor din acele sectoare. Bugetul ar putea fi afectat de împrumuturile cu dobândă subvenționată și de prețurile de preempțiune, deși expunerea de motive susține că nu există costuri.",
+    "realityCheck": "Orice vânzare, schimb, dare în plată sau împrumut convertibil care transferă controlul ori active funcționale ale unei foste întreprinderi publice, privatizate oricând în ultimii 35 de ani, ar fi încheiată sub condiție rezolutorie. Statul ar avea 45 de zile să intre în locul cumpărătorului. Companiile de stat pot primi capital nou de la terți sau face fuziuni și divizări care diluează participațiile acționarilor doar pentru restructurare, prevenirea insolvenței sau reorganizare judiciară. Art. 8 condiționează de acordul Guvernului vânzarea către străini în sectoare foarte largi, fără criterii, termen sau cale de atac, și nu spune clar dacă se aplică doar companiilor de stat sau tuturor firmelor din acele sectoare. Bugetul ar putea fi afectat de împrumuturile cu dobândă subvenționată și de prețurile de preempțiune, deși expunerea de motive susține că nu există costuri.",
     "affectedGroups": [
       "IMM & Antreprenori",
       "Agricultură & Mediu",
@@ -190,5 +190,83 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-11-24T14:53:21.149Z",
+    "checkedAt": "2026-12-31T11:37:41.458Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Statul își dă drept de cumpărare prioritară la companiile de stat și la cele privatizate, iar străinii cumpără doar cu aprobarea Guvernului",
+        "proofs": [
+          {
+            "wrong": "iar străinii cumpără doar cu aprobarea Guvernului",
+            "why": "Acordul Guvernului e cerut doar pentru firmele din domeniile declarate esențiale, nu pentru orice cumpărare făcută de străini.",
+            "quote": "În cazul întreprinderilor care funcționează în domenii esențiale ale economiei, transferul către terți cu cetățenie sau naționalitate străină poate fi efectuat doar cu acordul Guvernului",
+            "article": "art. 8 alin. (1)"
+          }
+        ]
+      },
+      {
+        "field": "realityCheck",
+        "before": "Orice vânzare, schimb, dare în plată sau împrumut convertibil care transferă controlul ori active funcționale ale unei foste întreprinderi publice, privatizate oricând în ultimii 35 de ani, ar fi încheiată sub condiție rezolutorie. Statul ar avea 45 de zile să intre în locul cumpărătorului. Art. 8 condiționează de acordul Guvernului vânzarea către străini în sectoare foarte largi, fără criterii, termen sau cale de atac, și nu spune clar dacă se aplică doar companiilor de stat sau tuturor firmelor din acele sectoare. Bugetul ar putea fi afectat de împrumuturile cu dobândă subvenționată și de prețurile de preempțiune, deși expunerea de motive susține că nu există costuri.",
+        "proofs": [
+          {
+            "wrong": null,
+            "why": "Lipsea restricția prin care companiile de stat nu mai pot aduce capital de la noi investitori ori face fuziuni și divizări cu diluare decât în restructurare sau insolvență.",
+            "quote": "majorarea capitalului social prin noi aporturi în numerar sau în natură ale unui terț, precum și fuziunea sau divizarea care determină diluarea participației acționarilor",
+            "article": "art. 3 alin. (5)",
+            "found": "agy"
+          },
+          {
+            "wrong": null,
+            "why": "Aceste operațiuni sunt permise numai ca metode de restructurare, prevenție a insolvenței sau reorganizare judiciară.",
+            "quote": "sunt permise numai dacă sunt utilizate ca metode de restructurare, prevenție a insolvenței sau reorganizare judiciară, menite a asigura continuitatea întreprinderii publice",
+            "article": "art. 3 alin. (5)",
+            "found": "claude"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Lovește legea retroactiv firmele deja privatizate?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Dreptul statului asupra firmelor privatizate în trecut este o extindere retroactivă a legii peste firme private.",
+            "said": "Extindere retroactivă peste firme private (Art. 3 alin. 1-2): dreptul de preempțiune al statului vizează nu doar întreprinderile publice actuale"
+          },
+          {
+            "model": "codex",
+            "says": "Legea se aplică doar vânzărilor viitoare ale firmelor privatizate, așa că nu este retroactivă.",
+            "said": "Aplicarea la transferuri viitoare ale companiilor privatizate nu constituie, prin ea însăși, retroactivitate."
+          }
+        ],
+        "text": "Preempțiunea pornește când proprietarul «intenționează» să cedeze controlul sau activele, deci prinde doar transferurile viitoare, nu privatizările ori vânzările trecute. Are dreptate ChatGPT.",
+        "article": "art. 6 alin. (1)",
+        "quote": "Titularul controlului asupra societăților prevăzute la art. 1, care intenționează să îl cedeze unui terț sau, după caz, societatea care intenționează să transfere unui terț fondul de comerț"
+      },
+      {
+        "topic": "Acordul Guvernului: pentru toate firmele sau doar cele de stat?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Acordul Guvernului e cerut la vânzarea către străini a oricărei firme din cele 12 sectoare.",
+            "said": "Art. 8 supune unui acord discreționar și fără termen al Guvernului transferul oricăror întreprinderi din 12 sectoare largi"
+          },
+          {
+            "model": "claude",
+            "says": "Textul nu spune clar dacă acordul privește doar companiile de stat sau și firmele pur private din acele sectoare.",
+            "said": "sintagma «întreprinderi care funcționează în domenii esențiale» nu e legată explicit de art. 1, deci poate acoperi și firme pur private"
+          }
+        ],
+        "text": "Art. 1 spune că legea se aplică întreprinderilor publice, dar art. 8 vorbește de «întreprinderile» din domenii esențiale fără trimitere la art. 1, așa că aria rămâne neclară. Are dreptate Claude.",
+        "article": "art. 8 alin. (1)",
+        "quote": "În cazul întreprinderilor care funcționează în domenii esențiale ale economiei, transferul către terți cu cetățenie sau naționalitate străină poate fi efectuat doar cu acordul Guvernului"
+      }
+    ]
+  }
 }

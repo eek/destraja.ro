@@ -33,7 +33,7 @@
   "consensus": {
     "riskScore": 7.7,
     "riskLevel": "red",
-    "plainTitle": "Interdicție națională de import pentru cereale din afara UE în sezonul de recoltare",
+    "plainTitle": "Permis național obligatoriu de import pentru cereale din afara UE în sezonul de recoltare",
     "summaryTlDr": "Scopul, protecția fermierilor la recoltare, este legitim. Mijlocul însă nu este: un regim național de licențiere a importurilor din state terțe intră într-o competență exclusivă a UE. Proiectul vine și cu amenzi foarte mari, criterii lăsate la discreția ministerului și o regulă de tranzit care ar putea bloca transbordarea în portul Constanța.",
     "initiatorClaim": "Inițiatorii spun că vor să oprească presiunea pe preț a cerealelor ieftine din afara UE (Ucraina, Mercosur) exact când fermierii români își vând recolta. Vor să evite vânzarea sub cost și falimentele, invocând precedentul OUG 84/2023.",
     "realityCheck": "Proiectul interzice, timp de cel mult 120 de zile pe an stabilite prin HG, orice introducere, depozitare, procesare sau vânzare de cereale din state terțe fără un «acord» emis de MADR. Criteriile de emitere, operatorii eligibili și chiar lista completă a cerealelor sunt lăsate integral pe seama ministerului. Interdicția se aplică «indiferent de regimul vamal», deci poate lovi și mărfurile deja vămuite în alt stat membru. Încălcarea se pedepsește cu amenzi de la 100.000 la 1.000.000 lei, confiscare și suspendarea activității.",
@@ -177,5 +177,26 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-11-24T14:55:08.107Z",
+    "checkedAt": "2026-12-31T11:33:51.294Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Interdicție națională de import pentru cereale din afara UE în sezonul de recoltare",
+        "proofs": [
+          {
+            "wrong": "Interdicție națională",
+            "why": "Importul nu e interzis complet: în sezonul de recoltare e permis pe baza unui acord emis de minister. Interdicția privește doar importurile fără acord.",
+            "quote": "importul pe territoriul României al cerealelor provenite din state terțe se poate realiza numai în baza unui acord de punere în liberă circulație și utilizare",
+            "article": "art. 3 alin. (1)"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
+  }
 }

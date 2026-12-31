@@ -34,9 +34,9 @@
     "riskScore": 7.7,
     "riskLevel": "red",
     "plainTitle": "Stadioane: CNP-ul tuturor spectatorilor la Jandarmerie, amenzi de 10 ori mai mari și interdicții automate",
-    "summaryTlDr": "Proiectul are părți utile: stewarzi calificați, reguli clare pentru focurile de artificii autorizate și pahare sigure. Le amestecă însă cu o colectare în masă a CNP-urilor tuturor spectatorilor, cu amenzi pentru suporteri înmulțite de zece ori, fără alternativa muncii în folosul comunității, și cu interdicții de acces aplicate automat, inclusiv pe baza deciziilor altor state.",
+    "summaryTlDr": "Proiectul are părți utile: stewarzi calificați, reguli clare pentru focurile de artificii autorizate și pahare sigure. Le amestecă însă cu o colectare în masă a CNP-urilor tuturor spectatorilor, cu interzicerea afișării mesajelor politice în arenă, cu amenzi pentru suporteri înmulțite de zece ori, fără alternativa muncii în folosul comunității, și cu interdicții de acces aplicate automat, inclusiv pe baza deciziilor altor state.",
     "initiatorClaim": "Inițiatorii spun că vor să modernizeze Legea nr. 4/2008: stewarzi profesioniști și un registru al agenților, un regim proporțional pentru berea slab alcoolizată, reglementarea lojelor și a artificiilor autorizate și sancțiuni mai disuasive.",
-    "realityCheck": "Berea de până la 5,5% e deja permisă de art. 10 alin. (1) lit. k), în forma dată de Legea nr. 154/2026. Proiectul o restrânge de fapt: consum doar în spații fără vedere spre teren, numai cu scanarea biletului la fiecare cumpărare și cu datele puse la dispoziția autorităților. Totodată obligă organizatorul să colecteze numele și CNP-ul pentru fiecare bilet, inclusiv cele gratuite, și să le trimită Jandarmeriei pentru toți spectatorii. Asta inversează garanția de minimizare a datelor introdusă abia în iulie 2026 la art. 5 alin. (8). Amenzile cresc de 5–10 ori, iar orice amendă dată organizatorului, chiar pentru o obligație minoră, declanșează suspendarea meciurilor cu spectatori pe 30–90 de zile.",
+    "realityCheck": "Berea de până la 5,5% e deja permisă de art. 10 alin. (1) lit. k), în forma dată de Legea nr. 154/2026. Proiectul o restrânge de fapt: consum doar în spații fără vedere spre teren, numai cu scanarea biletului la fiecare cumpărare și cu datele puse la dispoziția autorităților. Totodată obligă organizatorul să colecteze numele și CNP-ul pentru fiecare bilet, inclusiv cele gratuite, și să le trimită Jandarmeriei pentru toți spectatorii. Asta inversează garanția de minimizare a datelor introdusă abia în iulie 2026 la art. 5 alin. (8). Amenzile cresc de 5–10 ori, iar orice amendă dată organizatorului, chiar pentru o obligație minoră, declanșează suspendarea meciurilor cu spectatori sau închiderea unor sectoare de tribună pe 30–90 de zile.",
     "affectedGroups": [
       "Toți cetățenii",
       "Justiție & Drepturi Civile",
@@ -194,5 +194,99 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-11-19T16:48:05.089Z",
+    "checkedAt": "2026-12-31T11:27:02.025Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Proiectul are părți utile: stewarzi calificați, reguli clare pentru focurile de artificii autorizate și pahare sigure. Le amestecă însă cu o colectare în masă a CNP-urilor tuturor spectatorilor, cu amenzi pentru suporteri înmulțite de zece ori, fără alternativa muncii în folosul comunității, și cu interdicții de acces aplicate automat, inclusiv pe baza deciziilor altor state.",
+        "proofs": [
+          {
+            "wrong": null,
+            "why": "Lipsea noua interdicție a oricărui conținut politic afișat în arenă, prin care spectatorii pierd dreptul de a afișa mesaje politice.",
+            "quote": "să interzică afișarea în arena sportivă a simbolurilor, textelor, însemnelor alfanumerice și a oricăror elemente vizuale, cu conținut obscen, politic",
+            "article": "art. I pct. 12 (art. 10 alin. (1) lit. r))",
+            "found": "codex"
+          }
+        ]
+      },
+      {
+        "field": "realityCheck",
+        "before": "Berea de până la 5,5% e deja permisă de art. 10 alin. (1) lit. k), în forma dată de Legea nr. 154/2026. Proiectul o restrânge de fapt: consum doar în spații fără vedere spre teren, numai cu scanarea biletului la fiecare cumpărare și cu datele puse la dispoziția autorităților. Totodată obligă organizatorul să colecteze numele și CNP-ul pentru fiecare bilet, inclusiv cele gratuite, și să le trimită Jandarmeriei pentru toți spectatorii. Asta inversează garanția de minimizare a datelor introdusă abia în iulie 2026 la art. 5 alin. (8). Amenzile cresc de 5–10 ori, iar orice amendă dată organizatorului, chiar pentru o obligație minoră, declanșează suspendarea meciurilor cu spectatori pe 30–90 de zile.",
+        "proofs": [
+          {
+            "wrong": "declanșează suspendarea meciurilor cu spectatori",
+            "why": "Textul permite, după caz, doar interzicerea accesului în anumite sectoare de tribună, nu neapărat suspendarea tuturor meciurilor cu spectatori.",
+            "quote": "suspendării dreptului de a organiza jocuri sportive cu spectatori în arena respectivă sau, după caz, interzicerea accesului spectatorilor în anumite sectoare de tribună",
+            "article": "art. I pct. 27 (art. 26 alin. (2))"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Interdicțiile date în alte state și dreptul de contestare",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Sancțiunile date în alte state se aplică direct în România, fără instanță și fără cale de atac.",
+            "said": "se aplică direct în România pe baza unei simple comunicări către Jandarmerie, fără procedură judiciară, fără verificarea legalității și fără cale de atac"
+          },
+          {
+            "model": "claude",
+            "says": "Sancțiunile străine se aplică pe simpla comunicare, fără procedură de recunoaștere și fără cale de contestare.",
+            "said": "se aplică în România pe simpla comunicare către punctul național de informare. Nu există act intern, procedură de recunoaștere sau cale de contestare"
+          },
+          {
+            "model": "codex",
+            "says": "Proiectul nu prevede o procedură clară, dar nici nu elimină căile generale de contestare.",
+            "said": "Căile generale de contestare nu sunt expres eliminate, dar aplicarea transfrontalieră necesită o procedură clară."
+          }
+        ],
+        "text": "Proiectul spune doar că sancțiunea străină se aplică pe baza comunicării. Nu creează o procedură, dar nici nu exclude contestarea după regulile generale. Are dreptate ChatGPT.",
+        "article": "art. I pct. 35 (art. 58 alin. (3))",
+        "quote": "se aplică și la competițiile și jocurile sportive din România, în baza comunicării din partea autorităților de aplicare a legii din respectivul stat"
+      },
+      {
+        "topic": "Amânarea de un an și amenzile pentru firmele de pază",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Cerința de agenți specializați și sancțiunea din art. 27 alin. (1¹) lit. d) au amândouă un an de tranziție.",
+            "said": "art. 5 alin. (1²) și art. 27 alin. (1¹) lit. d) cer agenți specializați la meciurile cu risc mediu și ridicat, cu un an de tranziție (art. II)"
+          },
+          {
+            "model": "codex",
+            "says": "Amânarea privește doar art. 5. Amenda din art. 27 pentru personal nespecializat nu e inclusă expres.",
+            "said": "Art.II amână cu un an cerințele de specializare din art.5, în timp ce noua contravenție din art.27 alin.(1¹) lit.d) și sancțiunile aferente nu sunt expres incluse în amânare."
+          }
+        ],
+        "text": "Art. II amână cu un an doar art. 5 alin. (1²) și (2). Amenda de 10.000–25.000 lei din art. 27 pentru personal nespecializat nu e pomenită în amânare. Are dreptate ChatGPT.",
+        "article": "art. II",
+        "quote": "Prevederile art.5 alin.(1²) și alin.(2) din Legea nr.4/2008 privind prevenirea și combaterea violenței cu ocazia competițiilor și a jocurilor sportive"
+      },
+      {
+        "topic": "Rămâne obligația de acces pentru persoanele cu nevoi speciale?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Noua literă z), despre controlul mașinilor, dublează sau suprascrie obligația de acces pentru persoanele cu nevoi speciale.",
+            "said": "a introdus art. 10 alin. (1) lit. z) pentru accesul persoanelor cu nevoi speciale — literă pe care PL-x 302/2026 o dublează/suprascrie cu controlul autovehiculelor"
+          },
+          {
+            "model": "codex",
+            "says": "E doar o suprapunere de numerotare, nu o abrogare a obligației de accesibilitate.",
+            "said": "Este o coliziune de numerotare care trebuie corectată înainte de adoptare, nu o abrogare expresă a accesibilității."
+          }
+        ],
+        "text": "Proiectul spune că „se introduce” o nouă literă z), nu că o modifică pe cea existentă. Obligația de acces pentru persoanele cu nevoi speciale nu e abrogată. Are dreptate ChatGPT.",
+        "article": "art. I pct. 13",
+        "quote": "La articolul 10 alineatul (1), după lit.y) se introduce o nouă literă, lit.z), cu următorul cuprins"
+      }
+    ]
+  }
 }

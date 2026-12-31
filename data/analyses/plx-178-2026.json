@@ -187,5 +187,37 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-11-24T15:12:20.308Z",
+    "checkedAt": "2026-12-31T11:24:28.552Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "Trebuie legea anunțată întâi Comisiei Europene?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Proiectul trebuie notificat întâi Comisiei Europene. Altfel regulile nu pot fi aplicate persoanelor și firmelor.",
+            "said": "proiectul necesită notificare prealabilă în sistemul TRIS conform Directivei (UE) 2015/1535, în lipsa căreia normele devin inopozabile particularilor"
+          },
+          {
+            "model": "claude",
+            "says": "Notificarea la Comisie nu pare necesară, pentru că legea nu impune cerințe tehnice pentru produse.",
+            "said": "Nici TRIS 2015/1535 nu pare aplicabilă, întrucât nu sunt cerințe tehnice de produs."
+          },
+          {
+            "model": "codex",
+            "says": "Notificarea poate fi necesară, fiindcă regulile pot acoperi și testarea obligatorie a alimentelor. Trebuie verificat.",
+            "said": "poate acoperi și reguli tehnice pentru produse, inclusiv cerințe obligatorii de testare a alimentelor"
+          }
+        ],
+        "text": "Proiectul impune controlul obligatoriu al fiecărui lot înainte de punerea pe piață, dar nu spune nimic despre o notificare către Comisie. Textul nu lămurește cine are dreptate.",
+        "article": "art. 3 alin. (1)",
+        "quote": "Fiecare lot importat este supus controlului sanitar-veterinar și pentru siguranța alimentelor înainte de introducerea pe piață."
+      }
+    ]
+  }
 }

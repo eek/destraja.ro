@@ -33,8 +33,8 @@
   "consensus": {
     "riskScore": 7.7,
     "riskLevel": "red",
-    "plainTitle": "Persoanele cu handicap care au permis pot pierde drepturile, iar psihiatrii trebuie să-și anunțe pacienții la Poliție",
-    "summaryTlDr": "Proiectul pornește de la o problemă reală, cazul Olt cu 78 de beneficiari de indemnizație pentru nevăzători care aveau permis valabil, dar o rezolvă prost. Orice persoană cu handicap care are permis valid poate pierde măsurile de protecție, psihiatrul pare obligat să anunțe Poliția la orice diagnostic, iar medicii, polițiștii și comisiile riscă amenzi „progresive” de până la 100.000 lei, fără reguli clare de calcul. Textul e redactat haotic și, scris în 2024, ar șterge prevederi adoptate între timp.",
+    "plainTitle": "Persoanele cu handicap care au permis pot pierde drepturile, iar psihiatrii pot fi obligați să-și anunțe pacienții la Poliție",
+    "summaryTlDr": "Proiectul pornește de la o problemă reală, cazul Olt cu 78 de beneficiari de indemnizație pentru nevăzători care aveau permis valabil, dar o rezolvă prost. O persoană cu handicap care are permis valid poate pierde, în funcție de gradul de handicap, măsurile de protecție, psihiatrul pare obligat să anunțe Poliția la orice diagnostic, iar medicii, polițiștii și comisiile riscă amenzi „progresive” de până la 100.000 lei, fără reguli clare de calcul. Textul e redactat haotic și, scris în 2024, ar șterge prevederi adoptate între timp.",
     "initiatorClaim": "Inițiatorii vor să oprească situațiile în care persoane încadrate în grad de handicap sau cu boli psihice incompatibile cu condusul păstrează permisul. Exemplul lor sunt cele 78 de persoane din Olt care încasau indemnizație pentru handicap de vedere și aveau permis valabil. Mai vor ca autoritățile să-și transmită informații și ca medicii, comisiile și poliția să fie obligați să se sesizeze.",
     "realityCheck": "În realitate, legea leagă permisul de certificatul de handicap, nu de aptitudinea concretă de a conduce. Art.87 alin.(1) lit.d) nou permite revocarea măsurilor de protecție pentru adultul care „în funcție de gradul de handicap” are permis valid. Asta poate lovi persoane cu dizabilități locomotorii sau auditive care conduc legal, chiar cu mașini adaptate, pentru care Legea 448/2006 prevede chiar facilități. Psihiatrul devine informator al Poliției, sub amenzi de până la 100.000 lei, deși OUG 195/2002 art.22 alin.(6)-(8^5) are deja o procedură țintită: medicul trimite la examinare, iar poliția retrage permisul. Rescrierea integrală a art.87 alin.(1) și a art.100^1 ar elimina, probabil din neatenție, lit.h)-i) introduse de Legea 233/2025 și sancțiunile legate de art.58^3 introduse de OUG 5/2025.",
     "affectedGroups": [
@@ -178,5 +178,93 @@
         "reluare"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-12-21T08:01:16.530Z",
+    "checkedAt": "2026-12-31T11:26:16.372Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Persoanele cu handicap care au permis pot pierde drepturile, iar psihiatrii trebuie să-și anunțe pacienții la Poliție",
+        "proofs": [
+          {
+            "wrong": "psihiatrii trebuie să-și anunțe pacienții la Poliție",
+            "why": "Informarea Poliției e cerută doar „după caz” și conform alin.(2), adică la cererea expresă, când se verifică dreptul de a deține permis, nu pentru orice pacient.",
+            "quote": "informând, totodată, după caz, reprezentantul legal sau convențional, precum și prin reprezentanții Poliției Române, prin serviciile rutiere județene, conform prevederilor de la alin.(2)",
+            "article": "art. II pct. 1, art. 15 alin. (3) din Legea nr. 487/2002"
+          }
+        ]
+      },
+      {
+        "field": "summaryTlDr",
+        "before": "Proiectul pornește de la o problemă reală, cazul Olt cu 78 de beneficiari de indemnizație pentru nevăzători care aveau permis valabil, dar o rezolvă prost. Orice persoană cu handicap care are permis valid poate pierde măsurile de protecție, psihiatrul pare obligat să anunțe Poliția la orice diagnostic, iar medicii, polițiștii și comisiile riscă amenzi „progresive” de până la 100.000 lei, fără reguli clare de calcul. Textul e redactat haotic și, scris în 2024, ar șterge prevederi adoptate între timp.",
+        "proofs": [
+          {
+            "wrong": "Orice persoană cu handicap care are permis valid poate pierde măsurile de protecție",
+            "why": "Textul nu prinde orice titular de permis: revocarea cere ca împrejurările să se fi schimbat, iar permisul contează doar „în funcție de gradul de handicap”.",
+            "quote": "dacă împrejurările care au determinat stabilirea acesteia s-au modificat, cum ar fi cazul în care în funcție de gradul de handicap al adultului, acesta beneficiază de permis auto valid",
+            "article": "art. I pct. 2, art. 87 alin. (1) lit. d) din Legea nr. 448/2006"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Psihiatrii și anunțarea diagnosticelor la Poliție",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Psihiatrul e obligat să raporteze Poliției orice tulburare psihică, chiar dacă pacientul nu are permis.",
+            "said": "medicul psihiatru este obligat să raporteze Poliției Rutiere diagnosticul oricărei tulburări psihice, nu doar pe cele incompatibile cu condusul și fără a verifica dacă persoana are permis auto"
+          },
+          {
+            "model": "codex",
+            "says": "Informațiile pot ajunge la Poliție, dar textul nu lămurește când e obligație și când e comunicare la cerere.",
+            "said": "art. II pct. 1 nu delimitează suficient diagnosticele relevante pentru condus, datele strict necesare și raportul dintre comunicarea la cerere și obligația de informare."
+          }
+        ],
+        "text": "Alin.(3) cere informarea Poliției „după caz” și „conform” alin.(2), care prevede comunicarea la cererea expresă, când se verifică dacă persoana poate deține permis. Nu e o obligație sigură la orice diagnostic. Are dreptate ChatGPT.",
+        "article": "art. II pct. 1, art. 15 alin. (3) din Legea nr. 487/2002",
+        "quote": "informând, totodată, după caz, reprezentantul legal sau convențional, precum și prin reprezentanții Poliției Române, prin serviciile rutiere județene, conform prevederilor de la alin.(2)"
+      },
+      {
+        "topic": "Pierderea protecției pentru cine are permis",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Persoanele cu handicap pot pierde sprijinul doar pentru că au permis, fără ca permisul să fie incompatibil cu afecțiunea.",
+            "said": "pot pierde sprijinul primit prin certificat doar pentru că au permis. Textul nu cere ca permisul să fie incompatibil cu afecțiunea."
+          },
+          {
+            "model": "codex",
+            "says": "Permisul singur nu dovedește dispariția handicapului; revocarea cere în continuare schimbarea împrejurărilor.",
+            "said": "Un permis, inclusiv pentru vehicule adaptate, nu dovedește singur dispariția handicapului; condiția schimbării împrejurărilor și celelalte condiții legale rămân aplicabile."
+          }
+        ],
+        "text": "Lit.d) păstrează condiția ca împrejurările să se fi schimbat, dar dă chiar permisul valid ca exemplu, „în funcție de gradul de handicap”. Textul nu lămurește pe deplin; permisul nu contează la fel pentru orice grad.",
+        "article": "art. I pct. 2, art. 87 alin. (1) lit. d) din Legea nr. 448/2006",
+        "quote": "dacă împrejurările care au determinat stabilirea acesteia s-au modificat, cum ar fi cazul în care în funcție de gradul de handicap al adultului, acesta beneficiază de permis auto valid"
+      },
+      {
+        "topic": "Rămâne evaluarea psihologică a șoferilor?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Proiectul șterge evaluarea psihologică a șoferilor introdusă în 2024.",
+            "said": "fiind redactat pe forme vechi ale legilor, șterge involuntar evaluarea psihologică a șoferilor (OUG 84/2024)"
+          },
+          {
+            "model": "codex",
+            "says": "Dispare doar mențiunea din alin.(1); procedurile de evaluare psihologică din alineatele următoare rămân.",
+            "said": "Înlocuirea art. 22 alin. (1) elimină din acel alineat mențiunile explicite privind aptitudinile mentale și evaluarea psihologică, dar nu abrogă procedurile psihologice din alineatele următoare."
+          }
+        ],
+        "text": "Proiectul modifică doar alin.(1) și (2) ale art.22; alin.(8)-(8^5), care reglementează evaluarea psihologică a șoferilor, rămân în vigoare. Are dreptate ChatGPT.",
+        "article": "art. 22 alin. (8^2) din OUG nr. 195/2002",
+        "quote": "Evaluarea psihologică prevăzută la alin. (8^1) se realizează de către un psiholog cu drept de liberă practică în specialitatea psihologia transporturilor"
+      }
+    ]
+  }
 }

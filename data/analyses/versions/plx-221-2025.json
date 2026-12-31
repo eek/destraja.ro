@@ -1,10 +1,11 @@
 {
   "slug": "plx-221-2025",
   "billId": "PL-x 221/2025",
-  "updatedAt": "2026-12-07T08:50:16.495Z",
+  "updatedAt": "2026-12-31T08:50:23.024Z",
   "plan": [
     "initiator",
-    "senat"
+    "senat",
+    "camera"
   ],
   "versions": [
     {
@@ -22,7 +23,8 @@
         "codex": 3
       },
       "method": "whole-text-v1",
-      "agyModel": "gemini-4-neon-high"
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
     },
     {
       "key": "senat",
@@ -39,7 +41,26 @@
         "codex": 3
       },
       "method": "whole-text-v1",
-      "agyModel": "gemini-4-neon-high"
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
+    },
+    {
+      "key": "camera",
+      "label": "Forma adoptată de Cameră",
+      "url": "https://www.cdep.ro/ords/pls/proiecte/docs?cd221_25_(rev).pdf",
+      "source": "cdep.ro",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Regula fermoarului devine obligatorie: cine nu lasă mașinile să intre alternativ ia amendă",
+      "summaryTlDr": "Șoferii care nu lasă, alternativ, să intre mașinile de pe banda blocată sau, în coloană, de pe drumul secundar vor fi amendați, dar în cea mai blândă clasă de sancțiuni. Legea este utilă, însă nu clarifică cine răspunde dacă mașinile se ciocnesc la intrarea de pe drumul secundar.",
+      "scores": {
+        "agy": 5,
+        "claude": 3,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
     }
   ],
   "changes": [
@@ -126,6 +147,162 @@
         "prompt": 4
       },
       "updatedAt": "2026-12-07T08:50:16.494Z"
+    },
+    {
+      "from": "senat",
+      "to": "camera",
+      "direction": "mai_riscant",
+      "headline": "Șoferii de pe drumul principal, obligați să lase să intre mașini de pe drumul secundar, altfel iau amendă",
+      "summary": "Regula „fermoarului” se aplică acum și la intersecțiile nesemaforizate din localități, cu amendă pentru cine nu lasă să intre. La benzi blocate, regula vizează doar drumurile cu două benzi pe sens, nu cu mai multe, ca inițial.",
+      "changes": [
+        {
+          "title": "Obligație nouă pentru șoferii de pe drumul principal",
+          "text": "Art. 57 alin. (5): în localități, când coloana stă sau merge lent, trebuie lăsat să intre câte un vehicul de pe drumul secundar. „Mișcare lentă” nu e definită, iar regula se poate ciocni cu prioritatea.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 57 alin. (5)",
+          "before": null,
+          "after": "conducătorii vehiculelor de pe artera principală sunt obligați să permită, alternativ, cu respectarea principiului «fermoarului», pătrunderea în drumul principal a unui vehicul de pe drumul secundar, în condiții de siguranță.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Amendă și pentru blocarea intrării de pe drumul secundar",
+          "text": "Art. 99 alin. (1) pct. 19: amenda din clasa I, prevăzută inițial doar pentru benzile blocate, se aplică acum și șoferilor de pe drumul principal care nu permit intrarea alternativă.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 99 alin. (1) pct. 19",
+          "before": "19. nerespectarea dispozițiilor art.42 alin.(2);",
+          "after": "19. nerespectarea dispozițiilor art. 42 alin. (2) și ale art. 57 alin. (5).",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Regula benzii blocate, doar la două benzi pe sens",
+          "text": "Art. 42 alin. (2): inițial regula acoperea drumurile cu mai multe benzi pe sens; acum le numește doar pe cele cu două. La trei sau mai multe benzi, obligația nu mai este prevăzută clar.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 42 alin. (2)",
+          "before": "Atunci când, pe drumurile cu mai multe benzi de circulație pe sens, circulația pe una dintre benzi nu poate fi continuată",
+          "after": "Atunci când, pe drumurile cu două benzi de circulație pe sens, circulația pe una dintre benzi nu poate fi continuată",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Situațiile în care se aplică regula sunt mai clare",
+          "text": "Art. 42 alin. (2): dispare formula vagă „din orice alte motive”. Rămân obstacolul, îngustarea drumului și, adăugate acum, lucrările.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. 42 alin. (2)",
+          "before": "din cauza unui obstacol, unei îngustări a drumului sau din orice alte motive",
+          "after": "din cauza unui obstacol, unei lucrări ori unei îngustări a drumului",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Principiul „fermoarului” primește o definiție în lege",
+          "text": "Art. 6 pct. 25¹ explică manevra: în trafic aglomerat, vehiculele de pe banda sau drumul prioritar permit intrarea alternativă și ordonată a celorlalte.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. 6 pct. 25¹",
+          "before": null,
+          "after": "principiul «fermoarului» – manevra prin care, în condiții de trafic aglomerat, vehiculele de pe banda sau drumul prioritar permit pătrunderea alternativă și ordonată a vehiculelor provenite de pe banda sau drumul secundar",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Regulamentul rutier trebuie actualizat în 30 de zile",
+          "text": "Art. II cere ca regulamentul de aplicare a codului rutier să fie pus de acord cu noile reguli în 30 de zile de la intrarea în vigoare a legii.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. II",
+          "before": null,
+          "after": "În termen de 30 de zile de la data intrării în vigoare a prezentei legi",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Cine intră greșit de pe drumul secundar riscă suspendarea permisului 60 de zile",
+            "major": true,
+            "article": "art. 57 alin. (5)"
+          },
+          {
+            "text": "Regula benzii blocate nu acoperă clar drumurile cu trei sau mai multe benzi",
+            "major": true,
+            "article": "art. 42 alin. (2)"
+          },
+          {
+            "text": "Șoferii pot fi amendați deși „mișcare lentă” nu este definită",
+            "major": true,
+            "article": "art. 57 alin. (5)"
+          },
+          {
+            "text": "Nu spune când și cum intră șoferii de pe banda blocată",
+            "major": false,
+            "article": "art. 42 alin. (2)"
+          },
+          {
+            "text": "Excepția de la amenda mai mare ar putea fi invocată abuziv",
+            "major": false,
+            "article": "art. 101 alin. (1) pct. 16"
+          },
+          {
+            "text": "Nu spune cine trebuie să actualizeze regulamentul rutier",
+            "major": false,
+            "article": "art. II"
+          }
+        ],
+        "good": [
+          {
+            "text": "Vehiculele de pe banda blocată trebuie lăsate să intre alternativ",
+            "major": true,
+            "article": "art. 42 alin. (2)"
+          },
+          {
+            "text": "Șoferii de pe drumul secundar pot intra mai ușor în coloanele aglomerate",
+            "major": true,
+            "article": "art. 57 alin. (5)"
+          },
+          {
+            "text": "Sancțiune redusă: amendă din clasa I, fără puncte de penalizare",
+            "major": true,
+            "article": "art. 99 alin. (1) pct. 19"
+          },
+          {
+            "text": "Aceeași faptă nu poate fi încadrată la amenda mai mare, clasa a III-a",
+            "major": true,
+            "article": "art. 101 alin. (1) pct. 16"
+          },
+          {
+            "text": "Principiul „fermoarului” este definit în lege",
+            "major": false,
+            "article": "art. 6 pct. 25¹"
+          },
+          {
+            "text": "Termen de 30 de zile pentru actualizarea regulamentului rutier",
+            "major": false,
+            "article": "art. II"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 17,
+        "removed": 9,
+        "same": 0.15
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "4f9c771c68e0e78e",
+        "b": "f9923c6c529cf739",
+        "findings": "88b783a93a831b38",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-31T08:50:23.024Z"
     }
   ]
 }

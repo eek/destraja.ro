@@ -36,7 +36,7 @@
     "plainTitle": "Legea protecției animalelor, rescrisă: poliția intră fără mandat, „rănire” înseamnă și stres, interdicții noi pentru fermieri, crescători și cercetare",
     "summaryTlDr": "Scopul e legitim, iar câteva măsuri sunt utile (hrănirea animalelor fără stăpân, agravanta pentru cruzimea filmată). Totuși, textul adoptat tacit de Senat combină intrarea poliției în locuințe fără acord sau judecător, pierderea definitivă a animalului fără hotărâre judecătorească și infracțiuni definite atât de larg încât oricine poate fi vinovat. Proiectul e expus la CCR și la conflicte cu dreptul UE.",
     "initiatorClaim": "Inițiatorii vor recunoașterea suferinței psihice a animalelor (pornind de la cazul cățelușei Katya, încadrat ca „nerănire”), proceduri mai eficiente pentru polițiștii de la protecția animalelor, inclusiv intrarea pe proprietăți când proprietarul refuză, și pedepse mai mari pentru cruzimea filmată și distribuită online.",
-    "realityCheck": "Pe lângă aceste ținte, proiectul rescrie regimul animalelor sălbatice: le pot deține doar centrele de reabilitare și sanctuarele, după o anexă de zeci de pagini cu un organism (CNSRAS) fără statut juridic și fără finanțare. Interzice vânzarea animalelor de companie de către oricine nu are crescătorie înregistrată, inclusiv online și probabil în pet-shopuri. Restrânge cercetarea pe animale și sancționează cu amendă de până la 20.000 lei separarea puilor de mamă sub 8 săptămâni la toate speciile, inclusiv la animalele de fermă. Nu există dispoziții tranzitorii, iar textul a trecut de Senat fără dezbatere (adoptare tacită, art. 75 alin. 2 teza a III-a din Constituție).",
+    "realityCheck": "Pe lângă aceste ținte, proiectul rescrie regimul animalelor sălbatice: în afara celor reproduse sau deținute legal în captivitate, le pot deține doar centrele de reabilitare și sanctuarele, după o anexă de zeci de pagini cu un organism (CNSRAS) fără statut juridic și fără finanțare. Interzice vânzarea animalelor de companie de către oricine nu are crescătorie înregistrată, inclusiv online și probabil în pet-shopuri. Restrânge cercetarea pe animale și sancționează cu amendă de până la 20.000 lei separarea puilor de mamă sub 8 săptămâni la toate speciile, inclusiv la animalele de fermă. Nu există dispoziții tranzitorii, iar textul a trecut de Senat fără dezbatere (adoptare tacită, art. 75 alin. 2 teza a III-a din Constituție).",
     "affectedGroups": [
       "Toți cetățenii",
       "Justiție & Drepturi Civile",
@@ -202,5 +202,68 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-11-19T16:47:34.929Z",
+    "checkedAt": "2026-12-31T11:27:57.430Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Pe lângă aceste ținte, proiectul rescrie regimul animalelor sălbatice: le pot deține doar centrele de reabilitare și sanctuarele, după o anexă de zeci de pagini cu un organism (CNSRAS) fără statut juridic și fără finanțare. Interzice vânzarea animalelor de companie de către oricine nu are crescătorie înregistrată, inclusiv online și probabil în pet-shopuri. Restrânge cercetarea pe animale și sancționează cu amendă de până la 20.000 lei separarea puilor de mamă sub 8 săptămâni la toate speciile, inclusiv la animalele de fermă. Nu există dispoziții tranzitorii, iar textul a trecut de Senat fără dezbatere (adoptare tacită, art. 75 alin. 2 teza a III-a din Constituție).",
+        "proofs": [
+          {
+            "wrong": "le pot deține doar centrele de reabilitare și sanctuarele",
+            "why": "Definiția nouă scoate din categoria animalelor sălbatice exemplarele reproduse sau deținute legal în captivitate, așa că restricția nu se aplică tuturor animalelor sălbatice.",
+            "quote": "Nu sunt considerate animale sălbatice exemplarele provenite din linii de reproducere în captivitate, identificate și recunoscute prin acte doveditoare sau deținute legal în captivitate.",
+            "article": "art. 11 alin. (2), în forma din art. I"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Cine mai poate ține animale sălbatice, inclusiv grădinile zoologice",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Orice deținere de animale sălbatice în afara centrelor, reabilitatorilor și sanctuarelor devine interzisă, inclusiv la grădinile zoologice.",
+            "said": "art. 11 alin. (1) și (6) interzic orice deținere de animale sălbatice în afara centrelor de reabilitare, reabilitatorilor și sanctuarelor (creând coliziuni cu grădinile zoologice și institutele de cercetare)"
+          },
+          {
+            "model": "claude",
+            "says": "Doar centrele, reabilitatorii afiliați și sanctuarele pot ține animale sălbatice, iar grădinile zoologice nu sunt menționate.",
+            "said": "animale sălbatice pot deține „doar” centrele de reabilitare, reabilitatorii afiliați și sanctuarele, iar alin. (6) interzice orice altă formă de deținere. Grădinile zoologice, fazaneriile, crescătoriile cinegetice și instituțiile de cercetare nu sunt menționate."
+          },
+          {
+            "model": "codex",
+            "says": "Definiția nouă exclude exemplarele deținute legal sau reproduse în captivitate, deci nu există o interdicție pentru toate.",
+            "said": "alin. (2) exclude din definiția animalului sălbatic exemplarele deținute legal în captivitate și anumite exemplare reproduse în captivitate: nu rezultă o interdicție generală pentru toate animalele sălbatice deținute legal."
+          }
+        ],
+        "text": "Definiția nouă scoate din categoria animalelor sălbatice exemplarele reproduse sau deținute legal în captivitate, deci interdicția nu le prinde pe toate. Are dreptate ChatGPT.",
+        "article": "art. 11 alin. (2), în forma din art. I",
+        "quote": "Nu sunt considerate animale sălbatice exemplarele provenite din linii de reproducere în captivitate, identificate și recunoscute prin acte doveditoare sau deținute legal în captivitate."
+      },
+      {
+        "topic": "Pedeapsa pentru încercarea de a filma cruzimea",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Încercarea de a filma sau publica fapte de cruzime se pedepsește cu pedeapsa agravată întreagă.",
+            "said": "sancționează «tentativa de filmare/publicare» cu pedeapsa agravată integrală"
+          },
+          {
+            "model": "claude",
+            "says": "Textul trimite pentru pedeapsă la un alineat care nu stabilește nicio pedeapsă.",
+            "said": "Alin. (3) incriminează „tentativa de filmare”, dar trimite la alin. (1), care nu are pedeapsă."
+          }
+        ],
+        "text": "Alin. (3) trimite la alin. (1), care enumeră doar împrejurările agravante; majorarea pedepsei cu jumătate apare la alin. (2). Are dreptate Claude.",
+        "article": "art. 25³ alin. (3), introdus prin art. I",
+        "quote": "Tentativa de filmare, transmitere sau publicare intenționată a unor fapte de cruzime, chiar dacă actul de violență nu a produs efecte, constituie infracțiune și se sancționează potrivit dispozițiilor alin.(1)."
+      }
+    ]
+  }
 }

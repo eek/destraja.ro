@@ -36,7 +36,7 @@
     "plainTitle": "Control medical anual obligatoriu pentru toți adulții, cu amendă de până la 1.000 lei dacă nu mergi",
     "summaryTlDr": "Orice adult cu domiciliul sau reședința în România care nu face anual controlul la medicul de familie primește un avertisment, apoi o amendă de 500–1.000 lei și poate pierde pentru 6 luni unele servicii medicale publice, deși își plătește contribuția. Scopul, prevenția, e legitim. Mijlocul, constrângerea sub sancțiune la un act medical, e disproporționat și redactat atât de vag încât legea riscă să fie neconstituțională și greu de aplicat.",
     "initiatorClaim": "Inițiatoarea vrea să mute sistemul de sănătate de la tratarea bolilor în stadii avansate la prevenție, prin depistare precoce. Invocă Programul Național de Evaluare a Stării de Sănătate din 2007–2008 și economii viitoare pentru FNUASS. Afirmă că scopul nu e sancționarea, ci responsabilizarea.",
-    "realityCheck": "Legea transformă controlul preventiv dintr-un drept într-o obligație cu sancțiuni. Un adult care nu se prezintă la medicul de familie în 12 luni primește avertisment. După încă 6 luni fără justificare medicală, primește amendă de 500–1.000 lei și/sau suspendarea pe 6 luni a unor „beneficii neesențiale” din sistemul public, pe care le va stabili un ordin de ministru, nu legea. Detectarea neprezentării și declanșarea sancțiunii se fac automat din SIUI. Sunt prinși și cei care nu pot respecta obligația din motive nemedicale: românii cu domiciliul în țară care lucrează în străinătate, oamenii fără medic de familie sau din localități fără cabinet, cei care își fac analizele la clinici private. Angajații care fac deja anual examenul de medicina muncii vor trebui să repete controlul.",
+    "realityCheck": "Legea transformă controlul preventiv dintr-un drept într-o obligație cu sancțiuni. Un adult care nu se prezintă la medicul de familie în 12 luni primește avertisment. După încă 6 luni fără justificare medicală, primește amendă de 500–1.000 lei și/sau suspendarea pe 6 luni a unor „beneficii neesențiale” din sistemul public, pe care le va stabili un ordin de ministru, nu legea. Detectarea neprezentării și declanșarea procedurii de sancționare se fac automat din SIUI. Sunt prinși și cei care nu pot respecta obligația din motive nemedicale: românii cu domiciliul în țară care lucrează în străinătate, oamenii fără medic de familie sau din localități fără cabinet, cei care își fac analizele la clinici private. Angajații care fac deja anual examenul de medicina muncii vor trebui să repete controlul.",
     "affectedGroups": [
       "Toți cetățenii",
       "Sănătate & Educație",
@@ -195,5 +195,50 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-12-14T08:05:24.798Z",
+    "checkedAt": "2026-12-31T11:31:13.138Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Legea transformă controlul preventiv dintr-un drept într-o obligație cu sancțiuni. Un adult care nu se prezintă la medicul de familie în 12 luni primește avertisment. După încă 6 luni fără justificare medicală, primește amendă de 500–1.000 lei și/sau suspendarea pe 6 luni a unor „beneficii neesențiale” din sistemul public, pe care le va stabili un ordin de ministru, nu legea. Detectarea neprezentării și declanșarea sancțiunii se fac automat din SIUI. Sunt prinși și cei care nu pot respecta obligația din motive nemedicale: românii cu domiciliul în țară care lucrează în străinătate, oamenii fără medic de familie sau din localități fără cabinet, cei care își fac analizele la clinici private. Angajații care fac deja anual examenul de medicina muncii vor trebui să repete controlul.",
+        "proofs": [
+          {
+            "wrong": "declanșarea sancțiunii",
+            "why": "Textul prevede doar declanșarea procedurii de sancționare. Nu spune că sancțiunea însăși se aplică automat.",
+            "quote": "identificarea automată a cazurilor de neprezentare în termenul legal și declanșarea procedurii de sancționare",
+            "article": "art. 231¹ alin. (7) lit. c)"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Dacă sistemul informatic aplică automat sancțiunea",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Sistemul informatic SIUI declanșează automat sancțiunile.",
+            "said": "prevede declanșarea automată a sancțiunilor prin SIUI"
+          },
+          {
+            "model": "claude",
+            "says": "Neprezentarea e detectată și sancțiunea e declanșată automat din SIUI, adică o decizie automatizată.",
+            "said": "Detectarea neprezentării și declanșarea sancțiunii se fac automat din SIUI."
+          },
+          {
+            "model": "codex",
+            "says": "Automat se identifică doar neprezentarea și se pornește procedura; legea nu spune că sancțiunea se aplică automat.",
+            "said": "Alin. (7) lit. c) prevede identificarea automată a neprezentării și declanșarea procedurii, nu aplicarea expresă, exclusiv automată, a sancțiunii."
+          }
+        ],
+        "text": "Platforma trebuie să permită identificarea automată a neprezentării și declanșarea procedurii de sancționare. Textul nu spune că sancțiunea însăși se aplică automat. Are dreptate ChatGPT.",
+        "article": "art. 231¹ alin. (7) lit. c)",
+        "quote": "identificarea automată a cazurilor de neprezentare în termenul legal și declanșarea procedurii de sancționare"
+      }
+    ]
+  }
 }

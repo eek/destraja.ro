@@ -1,0 +1,138 @@
+{
+  "slug": "plx-344-2024",
+  "billId": "PL-x 344/2024",
+  "updatedAt": "2026-12-31T08:52:36.270Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L195FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Permis auto de la 17 ani, dar numai cu un însoțitor cu 10 ani vechime la volan",
+      "summaryTlDr": "Tinerii de 17 ani primesc dreptul de a conduce însoțiți, dar părintele sau prietenul din dreapta ajunge să răspundă solidar pentru greșelile lor și riscă 1-3 ani de închisoare dacă refuză prelevarea de mostre biologice. Ideea e permisă de dreptul UE, însă textul e depășit: rescrie art. 38 fără regulile actuale despre recoltarea de probe și reținerea permisului.",
+      "scores": {
+        "agy": 7,
+        "claude": 5,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2024/300/40/4/se388.pdf",
+      "source": "cdep.ro",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Permis auto de la 17 ani, cu șofer însoțitor obligatoriu până la 18 ani",
+      "summaryTlDr": "Ideea e bună și are sprijin european: condus însoțit de la 17 ani, ca în Germania sau Austria. Textul adoptat de Senat a fost însă scris pe o versiune veche a Codului rutier. Votat așa, ar șterge garanții din art. 38 privind testarea alcoolului și drogurilor, ar lăsa categoria Tr1 fără vârstă minimă și ar crea o răspundere „solidară” neclară pentru amenzi.",
+      "scores": {
+        "agy": 7,
+        "claude": 5,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat tacit proiectul, fără schimbări de fond: permis auto de la 17 ani, cu însoțitor",
+      "summary": "Regulile au rămas cele propuse inițial: se poate conduce de la 17 ani, doar în România și cu însoțitor experimentat. Diferă doar formulele de adoptare și câteva litere, deci riscurile semnalate inițial au rămas.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Înlocuirea art. 38 elimină testarea obligatorie, regulile de recoltare și reținerea permisului la refuz",
+            "major": true,
+            "article": "art. I pct. 4 (art. 38)"
+          },
+          {
+            "text": "Însoțitorul răspunde solidar pentru încălcările minorului, fără să fie clar dacă plătește și amenzile",
+            "major": true,
+            "article": "art. I pct. 3 (art. 20¹ alin. (3))"
+          },
+          {
+            "text": "Însoțitorul riscă închisoare pentru refuzul testării, fără o limită de alcoolemie stabilită pentru el",
+            "major": true,
+            "article": "art. II (art. 337 alin. (2) Cod penal)"
+          },
+          {
+            "text": "Nu e clar cine e sancționat când însoțitorul nu are permis de 10 ani",
+            "major": true,
+            "article": "art. I pct. 5 (art. 102 alin. (1) pct. 42)"
+          },
+          {
+            "text": "Categoria Tr1 dispare din listă și rămâne fără vârstă minimă pentru permis",
+            "major": true,
+            "article": "art. I pct. 2 (art. 20 alin. (4) lit. b))"
+          },
+          {
+            "text": "Se introduce un punct 41, deși există deja unul cu alt conținut",
+            "major": false,
+            "article": "art. I pct. 5 (art. 102 alin. (1))"
+          },
+          {
+            "text": "Art. 38 revine la termenul vechi „substanțe stupefiante”, în loc de „substanțe psihoactive”",
+            "major": false,
+            "article": "art. I pct. 4 (art. 38)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Tinerii pot obține permisul auto de la 17 ani, nu de la 18",
+            "major": true,
+            "article": "art. I pct. 1 (art. 20 alin. (4) lit. a¹))"
+          },
+          {
+            "text": "Minorul conduce numai însoțit de un șofer cu permis mai vechi cu 10 ani",
+            "major": true,
+            "article": "art. I pct. 3 (art. 20¹ alin. (1))"
+          },
+          {
+            "text": "Însoțitorul este obligat să se supună testării pentru alcool și droguri, la cererea polițistului",
+            "major": true,
+            "article": "art. I pct. 4 (art. 38)"
+          },
+          {
+            "text": "Conducerea de către minor fără însoțitorul cerut de lege este sancționată expres",
+            "major": true,
+            "article": "art. I pct. 5 (art. 102 alin. (1) pct. 41)"
+          },
+          {
+            "text": "Textul spune clar că, până la 18 ani, minorul conduce numai în România",
+            "major": false,
+            "article": "art. I pct. 3 (art. 20¹ alin. (2))"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 6,
+        "removed": 7,
+        "same": 0.77
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "37b3b17779e10a76",
+        "b": "87997f057998f6da",
+        "findings": "1394b7ce38b2ee51",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-31T08:52:36.270Z"
+    }
+  ]
+}

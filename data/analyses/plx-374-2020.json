@@ -33,7 +33,7 @@
   "consensus": {
     "riskScore": 7.7,
     "riskLevel": "red",
-    "plainTitle": "Impozit de 90% pe partea necontributivă a pensiilor speciale mari",
+    "plainTitle": "Impozit de 90% pe partea necontributivă a pensiilor speciale, peste un prag",
     "summaryTlDr": "Magistrații, militarii, polițiștii, diplomații, parlamentarii și alți beneficiari de pensii speciale ar pierde, de la intrarea în vigoare, 90% din partea pensiei care depășește atât partea contributivă, cât și un prag de cinci pensii sociale minime. Scopul de echitate e legitim, dar o cotă de 90% este aproape confiscatorie, iar textul e scris neglijent: trimiteri greșite, sfera neclară și nicio metodă pentru calculul părții contributive. De aici un risc constituțional ridicat.",
     "initiatorClaim": "Inițiatorii vor să reducă inechitatea dintre pensiile publice contributive și pensiile speciale plătite din bugetul de stat. Banii strânși ar merge într-un cont distinct, pentru investiții în sănătate și sprijinirea economiei după criza COVID-19. Ei estimează venituri de 6-8 miliarde lei pe an.",
     "realityCheck": "Proiectul introduce în Codul fiscal art. 101^1. Pentru cine primește pensii sau indemnizații pentru limită de vârstă stabilite prin legi speciale și plătite de la bugetul de stat, peste pragul special: 0% până la 2.000 lei, 10% până la valoarea cea mai mare dintre prag și pensia contributivă, 90% peste această valoare. La categoriile care nu au contribuit la sistemul public, de exemplu o parte din pensiile militare (Legea nr. 223/2015), partea contributivă poate fi mică sau chiar zero. Atunci aproape tot ce trece de prag (circa 3.520 lei la nivelul anului 2020) se impozitează cu 90%. Legea nu spune cine stabilește, după ce metodă și prin ce act contestabil care parte a pensiei e «contributivă». Măsura se aplică imediat pensiilor aflate deja în plată, fără perioadă de tranziție.",
@@ -180,5 +180,50 @@
         "reluare"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-12-15T08:11:05.445Z",
+    "checkedAt": "2026-12-31T11:29:58.134Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Impozit de 90% pe partea necontributivă a pensiilor speciale mari",
+        "proofs": [
+          {
+            "wrong": "pensiilor speciale mari",
+            "why": "Cota de 90% nu prinde toată partea necontributivă a pensiilor mari. Prinde doar venitul de peste valoarea cea mai mare dintre prag și partea contributivă, iar sub această valoare cota e de 0% sau 10%.",
+            "quote": "Veniturile care depășesc valoarea cea mai mare dintre: (i) pragul special de impunere și (ii) nivelul veniturilor cuvenite în sistemul public de pensii",
+            "article": "art. I pct. 1, art. 101^1 alin. (2) din Codul fiscal"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Lovește legea retroactiv pensiile aflate deja în plată?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Impozitul de 90% afectează retroactiv, în substanță, pensiile deja în plată și ridică o problemă față de art. 15 alin. (2) din Constituție.",
+            "said": "afectând retroactiv în substanță drepturi de pensie aflate deja în plată"
+          },
+          {
+            "model": "claude",
+            "says": "Nu e retroactivitate propriu-zisă: impozitul atinge doar plățile viitoare, chiar dacă lovește drepturi câștigate sub legea veche.",
+            "said": "Nu e retroactivitate în sens strict, fiindcă impozitul vizează doar plățile viitoare."
+          },
+          {
+            "model": "codex",
+            "says": "Impozitarea veniturilor viitoare ale pensionarilor existenți nu este, prin ea însăși, retroactivitate interzisă de Constituție.",
+            "said": "Aplicarea taxei veniturilor viitoare ale pensionarilor existenți nu constituie, prin ea însăși, retroactivitate interzisă de art. 15 alin. (2)."
+          }
+        ],
+        "text": "Legea intră în vigoare la 1 a lunii următoare publicării și impozitează doar pensiile plătite de atunci încolo. Pentru sumele deja plătite nu cere nimic. Formal, au dreptate Claude și ChatGPT.",
+        "article": "art. II din proiect",
+        "quote": "Prezenta lege intră în vigoare la data de 1 a lunii următoare publicării în Monitorul Oficial al României, Partea I."
+      }
+    ]
+  }
 }

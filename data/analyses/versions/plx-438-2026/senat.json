@@ -33,7 +33,7 @@
   "consensus": {
     "riskScore": 7.7,
     "riskLevel": "red",
-    "plainTitle": "Internare forțată la psihiatrie pentru dependenții de droguri care refuză tratamentul",
+    "plainTitle": "Internare forțată la psihiatrie pentru dependenții de droguri sau alte adicții care refuză tratamentul",
     "summaryTlDr": "Scopul e legitim: dependenții abandonați au nevoie de tratament. Textul are însă trei rânduri care privesc privarea de libertate, iar acestea nu spun cine decide internarea, cât durează, după ce procedură se face și cine o controlează. Mai mult, impun internarea ca obligatorie („se instituie”), inclusiv pentru minori, doar pe criteriul vârstei.",
     "initiatorClaim": "Inițiatorii spun că intervenția statului față de consumatorii de droguri a eșuat și că dependenții care refuză repetat tratamentul sunt abandonați. Vor ca aceștia să poată fi internați și tratați fără consimțământ, într-o abordare de sănătate publică, nu penală.",
     "realityCheck": "Articolul unic adaugă art. 22² cu trei condiții generale cumulative: dependență, degradare continuă și refuz repetat al internării. Lor li se adaugă una dintre ipotezele a)-c), iar în aceste cazuri internarea nevoluntară „se instituie” obligatoriu. Textul nu trimite la procedura existentă de internare nevoluntară din aceeași lege (art. 53 și urm.: evaluare psihiatrică, comisie de revizie, control al instanței) și nu fixează durata, reevaluarea sau căile de atac. Lit. a) și b) dublează în bună parte criteriile deja aplicabile tulburărilor psihice, inclusiv celor induse de substanțe. Lit. c) e cea mai problematică: permite internarea minorului sau a persoanei „puse sub interdicție” fără pericol și fără tulburare psihică gravă.",
@@ -175,5 +175,27 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-11-24T15:01:27.359Z",
+    "checkedAt": "2026-12-31T11:30:26.293Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Internare forțată la psihiatrie pentru dependenții de droguri care refuză tratamentul",
+        "proofs": [
+          {
+            "wrong": null,
+            "why": "Textul nu se limitează la droguri: internarea forțată îi privește și pe cei cu alte comportamente adictive, nu doar pe consumatorii de droguri.",
+            "quote": "persoanei care suferă de dependențe de substanțe psihoactive sau alte comportamente addictive",
+            "article": "art. unic, art. 22² partea introductivă",
+            "found": "agy"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
+  }
 }

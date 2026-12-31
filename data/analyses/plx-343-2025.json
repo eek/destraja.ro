@@ -34,7 +34,7 @@
     "riskScore": 7.7,
     "riskLevel": "red",
     "plainTitle": "Subvenții pentru partide legate de „activitate” și plafonate, dar textul șterge din greșeală reguli de control existente",
-    "summaryTlDr": "Scopul declarat, mai puțini bani publici și mai multă transparență pentru partide, e rezonabil. Redactarea însă înlocuiește integral art. 3 și art. 24 din Legea 334/2006 și, pe lângă criterii vagi, ar elimina regulile privind împrumuturile partidelor, obligația de contabilitate și dreptul de a contesta în instanță suspendarea subvenției.",
+    "summaryTlDr": "Scopul declarat, mai puțini bani publici și mai multă transparență pentru partide, e rezonabil. Redactarea însă înlocuiește integral art. 3 și art. 24 din Legea 334/2006 și, pe lângă criterii vagi, ar elimina regulile privind împrumuturile partidelor, obligația de contabilitate și procedura specială de contestare în instanță a suspendării subvenției.",
     "initiatorClaim": "Inițiatorii spun că subvențiile au crescut fără legătură cu activitatea reală a partidelor. Propun finanțare după performanță și transparență, un plafon de 0,01% din PIB, tăierea automată cu 50% la deficit mare și un registru public al cheltuielilor.",
     "realityCheck": "Pentru că art. 3 și art. 24 „se modifică” integral, din lege dispar sursele de finanțare enumerate, regimul împrumuturilor (act notarial sub sancțiunea nulității, termen maxim 3 ani, virament, interdicția de a da împrumuturi), obligația de contabilitate proprie, operarea prin conturi bancare, scutirea fiscală, precum și procedura de suspendare a subvenției cu notificare, termen de remediere și contestație în instanță. Criteriile noi („activitate politică”, „inactivitate semnificativă”, „activități comunitare”) nu au indicatori, autoritate care le aplică sau procedură, deși permit reduceri de până la 100%. Criteriul „participarea la lucrările parlamentare” avantajează partidele deja parlamentare, contrar scopului declarat de echitate.",
     "affectedGroups": [
@@ -179,5 +179,45 @@
         "reluare"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-11-24T15:22:21.562Z",
+    "checkedAt": "2026-12-31T11:27:58.834Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Scopul declarat, mai puțini bani publici și mai multă transparență pentru partide, e rezonabil. Redactarea însă înlocuiește integral art. 3 și art. 24 din Legea 334/2006 și, pe lângă criterii vagi, ar elimina regulile privind împrumuturile partidelor, obligația de contabilitate și dreptul de a contesta în instanță suspendarea subvenției.",
+        "proofs": [
+          {
+            "wrong": "dreptul de a contesta în instanță suspendarea subvenției",
+            "why": "Dispare doar contestația specială din art. 24, cu termene de 15 zile; proiectul nu interzice expres calea instanței, iar contenciosul general rămâne aplicabil.",
+            "quote": "poate fi contestată în termen de 15 zile de la comunicare, la instanța de contencios administrativ competentă, care trebuie să se pronunțe în termen de 15 zile de la sesizare",
+            "article": "art. 24 alin. (4) din Legea nr. 334/2006"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Mai pot partidele contesta în instanță suspendarea subvenției",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Proiectul elimină dreptul partidelor de a contesta în instanță suspendarea subvenției.",
+            "said": "ar elimina regulile privind împrumuturile partidelor, obligația de contabilitate și dreptul de a contesta în instanță suspendarea subvenției"
+          },
+          {
+            "model": "codex",
+            "says": "Dispare doar procedura specială cu termene scurte; accesul general la contenciosul administrativ rămâne.",
+            "said": "Accesul general la contencios administrativ nu este însă exclus prin această înlocuire."
+          }
+        ],
+        "text": "Noul art. 24 păstrează doar fraza despre registru: dispare contestația specială în 15 zile, dar proiectul nu interzice expres calea instanței, deci contenciosul general rămâne. Are dreptate ChatGPT.",
+        "article": "art. unic pct. 4",
+        "quote": "Toate cheltuielile efectuate din fonduri publice sunt înregistrate într-un registru digital public, accesibil în timp real, arhivat electronic pentru o perioadă de 10 ani."
+      }
+    ]
+  }
 }

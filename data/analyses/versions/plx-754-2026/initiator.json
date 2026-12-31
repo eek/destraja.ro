@@ -2,7 +2,7 @@
   "billId": "PL-x 754/2026",
   "slug": "plx-754-2026",
   "version": "initiator",
-  "updatedAt": "2026-12-03T13:15:01.745Z",
+  "updatedAt": "2026-12-31T08:57:02.027Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -12,19 +12,32 @@
     "memoSupplied": 17297,
     "marker": "SF-E8150B15"
   },
+  "promptVersion": "22e2cc3b",
   "baseline": {
     "method": "baseline-v2",
+    "file": "data/baseline/versions/plx-754-2026/initiator.json",
     "form": "initiator",
-    "included": false,
-    "reason": "legislatie.just.ro nu a răspuns: fetch failed"
+    "textHash": "e8150b1507774bdb",
+    "fetchedAt": "2026-12-23T18:59:22.546Z",
+    "acts": 1,
+    "actsFound": 1,
+    "actsRepealed": 0,
+    "articlesFound": 1,
+    "articlesShown": 1,
+    "articleCap": 8000,
+    "articlesCut": 0,
+    "chars": 8522,
+    "truncated": false,
+    "included": true,
+    "key": "21f71003815c4bad"
   },
   "consensus": {
-    "riskScore": 4.3,
+    "riskScore": 4.7,
     "riskLevel": "yellow",
-    "plainTitle": "TollRo: 30 de zile în loc de 72 de ore pentru plata taxei de camion și amânarea plății până la 31 martie 2027",
-    "summaryTlDr": "Textul inițiatorului este, în esență, favorabil transportatorilor: dă mai mult timp de plată și împinge practic sancțiunile după 1 aprilie 2027. Riscul vine din redactare: expunerea de motive promite mult mai mult decât fac articolele. Pe deasupra, forma ajunsă la Cameră (potrivit fișei) conține prevederi noi, cu tarif fix de 500 lei, pe care textul analizat nu le arată.",
-    "initiatorClaim": "Inițiatorii spun că vor să-i protejeze pe transportatori de amenzi și de suma fixă de 2.000 lei cât timp sistemul TollRo este încă în pilotare și are erori. Obligația de plată a taxei pentru distanța dovedită ar rămâne în vigoare.",
-    "realityCheck": "Articolele fac doar trei lucruri. Prelungesc termenul de plată din scrisoarea de informare la 30 de zile (de la 1 martie 2027). Fixează termenul de 31 martie 2027 pentru scrisorile emise între 1 octombrie 2026 și 28 februarie 2027. Împart controlul temporar: vehiculele din UE sunt controlate doar automat, iar cele din afara UE doar prin oprire. Textul NU conține suspendarea expresă a amenzilor de la art. 19 alin. (16), (17), (22), nici neaplicarea sumei fixe de 2.000 lei, nici imobilizarea vehiculului și reținerea certificatului de înmatriculare, deși toate apar în motivare. În plus, nu reglementează soarta amenzilor deja aplicate din 1 octombrie 2026 până la intrarea în vigoare.",
+    "plainTitle": "Mai mult timp de plată a taxei TollRo pentru camioane, dar fără amânarea reală a amenzilor",
+    "summaryTlDr": "Transportatorii cu camioane din România și UE primesc 30 de zile de plată în loc de 72 de ore, iar pentru scrisorile din perioada de început, termen până la 31 martie 2027. Șoferii camioanelor din afara UE plătesc însă tot pe loc, sub sancțiunea amenzii, iar suspendarea amenzilor promisă în expunerea de motive lipsește din textul inițiatorilor.",
+    "initiatorClaim": "Inițiatorii spun că vor să-i protejeze pe transportatori de amenzi și de suma fixă de 2.000 lei cât timp sistemul TollRo are probleme tehnice, fără să anuleze obligația de plată a taxei.",
+    "realityCheck": "Șoferul unui camion din afara UE oprit în trafic poate fi pus în continuare să plătească pe loc 2.000 lei dacă distanța nu poate fi stabilită, iar dacă refuză, riscă o amendă de 5.000 lei. Pentru camioanele din România și UE, textul inițiatorilor amână plata, dar nu suspendă nici amenzile, nici suma fixă: datoriile din mai multe luni pot ajunge scadente în aceeași zi, 31 martie 2027. Forma descrisă în fișa Camerei merge mai departe: sumă fixă de 500 lei la 24 de ore, protecție la defecțiuni de peste 12 ore și încasare prin distribuitori.",
     "affectedGroups": [
       "Șoferi & Auto",
       "IMM & Antreprenori",
@@ -32,117 +45,137 @@
       "Justiție & Drepturi Civile"
     ],
     "senatForm": {
-      "articleRef": "Art. II – completare cu alin. (2)",
-      "proposalContent": "La art. II se introduce alin. (2): „(2) Procesele-verbale de constatare și sancționare întocmite pentru neplata sumelor comunicate prin scrisorile de informare prevăzute la alin. (1), înainte de 31 martie 2027, își încetează efectele de drept, iar amenzile achitate se restituie, la cerere, în termen de 60 de zile.”",
-      "argumentation": "Scrisorile emise din 1 octombrie 2026, cu termen de 72 de ore, pot fi deja urmate de amenzi aplicate înainte de intrarea în vigoare a legii. Asta creează tratament inegal pentru aceeași faptă și litigii. Norma aplică legea contravențională mai favorabilă (art. 15 alin. (2) Constituție) și asigură previzibilitatea (art. 1 alin. (5)).",
-      "otherComments": "Motivarea anunță suspendarea amenzilor (art. 19 alin. 16, 17, 22), renunțarea la suma fixă și imobilizarea vehiculului, dar textul nu le conține. Rog comisia să publice un tabel comparativ cu forma Senatului (distribuitori, 500 lei, disfuncționalități) și să corecteze formula finală: art. 76 alin. (2), nu (1)."
+      "articleRef": "Art. II (termenul scrisorilor de informare)",
+      "proposalContent": "Termenul de plată pentru scrisorile de informare emise între 1 octombrie 2026 și 28 februarie 2027 este 31 martie 2027, dar nu mai puțin de 30 de zile de la primire. Amenzile aplicate pentru neplata în 72 de ore a sumelor din aceste scrisori, neexecutate la data intrării în vigoare a legii, nu se mai execută.",
+      "argumentation": "Termenul fix pornește de la data emiterii, nu a primirii: o scrisoare ajunsă târziu poate lăsa câteva zile sau niciuna pentru plată. Legea trebuie să spună clar și ce se întâmplă cu cei amendați deja după termenul de 72 de ore. Legea contravențională mai favorabilă se poate aplica și pentru trecut, potrivit art. 15 alin. (2) din Constituție.",
+      "otherComments": "Expunerea de motive promite suspendarea amenzilor și a sumei fixe de 2.000 lei, dar articolele inițiatorilor nu o prevăd. Rog comisia să clarifice acest lucru în raport, să păstreze protecția utilizatorilor la defecțiuni ale sistemului și să justifice de ce șoferii vehiculelor din afara UE plătesc pe loc, fără niciun termen."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
       "modelId": "gemini-4-neon-high",
-      "durationMs": 71245,
+      "durationMs": 90017,
       "sourceEndMarker": "SF-E8150B15",
       "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Termene mai lungi pentru plata TollRo, dar fără suspendarea amenzilor promise transportatorilor",
-      "verdictShort": "Intenția de a proteja transportatorii de disfuncționalitățile sistemului TollRo este legitimă, însă textul inițiatorului nu conține aproape nimic din protecțiile promise în Expunerea de motive. Ruptura dintre motivare, articolele efective și fișa Camerei, plus aplicarea retroactivă neclară din 1 octombrie 2026, creează o capcană juridică serioasă.",
-      "initiatorClaim": "Inițiatorii susțin că vor să protejeze transportatorii de amenzi și de tariful fix de 2.000 lei între 1 octombrie 2026 și 31 martie 2027, deoarece sistemul digital TollRo și integrarea aparatelor OBU sunt încă în pilotare și prezintă erori tehnice.",
-      "realityCheck": "În realitate, textul propus de inițiator nu suspendă nici amenzile contravenționale (art. 19 alin. 16, 17, 22), nici suma fixă de 2.000 lei (art. 19 alin. 5 lit. b și alin. 6) și nu introduce reguli privind datele RO e-Transport. El doar mărește termenul de plată al scrisorii de informare la 30 de zile (din 1 martie 2027), amână scadența scrisorilor emise între 1 oct. 2026 și 28 feb. 2027 până la 31 martie 2027 și separă controlul automat (pentru vehicule UE) de oprirea în trafic (pentru vehicule non-UE).",
+      "plainTitle": "Păsuire parțială la plata TollRo, dar fără suspendarea promisă a amenzilor",
+      "verdictShort": "Deși prelungește util plata TollRo de la 72 de ore la 30 de zile, textul legii nu include suspendarea amenzilor și a taxei fixe de 2.000 lei promisă transportatorilor. Șoferii din state non-UE rămân expuși la amenzi pe loc de până la 5.000 lei, iar data retroactivă de 1 octombrie 2026 lasă în aer sancțiunile deja aplicate.",
+      "initiatorClaim": "Inițiatorii susțin că protejează transportatorii de amenzi și de taxa fixă de 2.000 lei între 1 octombrie 2026 și 31 martie 2027, cât timp sistemul STRR este încă în pilotare, aplicația mobilă are erori și intră în conflict cu RO e-Transport, iar aparatele OBU nu sunt integrate. Totodată, afirmă că mențin obligația de plată exclusiv pentru distanța efectiv parcursă și dovedită.",
+      "realityCheck": "În realitate, articolele propuse nu suspendă nici contravențiile din art. 19 alin. (16), (17) și (22), nici tariful fix de 2.000 lei din art. 19 alin. (5) lit. b), ci doar extind termenul de plată din scrisorile de informare (până la 31 martie 2027 tranzitoriu, apoi 30 de zile din 1 martie 2027) și separă controlul în funcție de statul de înmatriculare. Transportatorii din România și UE evită temporar opririle pe drum, dar pot primi în continuare notificări de 2.000 lei la 12 ore când sistemul nu reușește să calculeze distanța, în timp ce vehiculele non-UE sunt controlate exclusiv prin oprire în trafic și sancționate pe loc. În plus, aplicarea pentru o perioadă începută retroactiv la 1 octombrie 2026 nu clarifică soarta amenzilor deja întocmite înainte de intrarea în vigoare a legii.",
+      "blindSpotsCaught": "Există o ruptură majoră între expunerea de motive (care promite suspendarea amenzilor, suspendarea taxei fixe de 2.000 lei și instituirea imobilizării vehiculului cu reținerea certificatului de înmatriculare) și cele patru articole ale propunerii, care nu conțin niciuna dintre aceste măsuri, deși titlul însuși menționează „aplicarea unor sancțiuni”. În plus, Art. II conține o trimitere greșită la alin. (14) în loc de alin. (7) al art. 19, Art. IV alin. (2) are o eroare materială („art. Il”), formula de adoptare invocă art. 76 alin. (1) (lege organică) pentru termene de plată de natură ordinară, iar obiectul de reglementare lărgit în procedura parlamentară (distribuitori privați, facturare bilunară, plafon de 500 lei/24 ore, avarii de peste 12 ore) se îndepărtează radical de propunerea inițială.",
+      "constitutionalityNote": "Proiectul ridică riscuri pe art. 15 alin. (2) din Constituție (neretroactivitatea legii): Art. II și Art. III acoperă intervalul de la 1 octombrie 2026, anterior intrării în vigoare, fără dispoziții tranzitorii privind anularea amenzilor deja aplicate ori restituirea sumelor încasate, iar reglementarea retroactivă a modului de desfășurare a controalelor rutiere este imposibilă. De asemenea, afectează art. 1 alin. (5) (claritatea și previzibilitatea legii) prin discrepanța dintre motivare și norme, trimiterea greșită din Art. II și necorelarea cu Art. IV alin. (2). Diferența de tratament din Art. III între vehiculele UE (control exclusiv automat și termen până la 31 martie 2027) și cele non-UE (control exclusiv prin oprire și sancționare pe loc pentru un sistem cu disfuncționalități) tensionează principiul egalității și proporționalității (art. 16 alin. (1)). Introducerea în dezbaterea parlamentară a unor instituții complet noi (distribuitori privați, regim de avarie) față de cele 4 articole inițiale impune verificarea respectării principiului bicameralismului (art. 61 alin. (2) și art. 75), iar invocarea art. 76 alin. (1) (lege organică) trebuie justificată față de caracterul ordinar al materiei.",
+      "euLawNote": "Se aplică Directiva (UE) 2019/520 (interoperabilitatea sistemelor SETRE/EETS și schimbul transfrontalier de date privind neplata) și Directiva 1999/62/CE (Eurovigneta), modificată prin Directiva (UE) 2022/362, care impun taxe și sancțiuni proporționale și nediscriminatorii. Lipsa integrării funcționale a furnizorilor SETRE și a echipamentelor OBU la lansare contravine scopului Directivei (UE) 2019/520, obligând transportatorii europeni la soluții mobile locale; totodată, menținerea taxei fixe de 2.000 lei și a amenzilor imediate de până la 5.000 lei în perioade de disfuncționalitate tehnică — în special aplicate pe loc vehiculelor din state terțe (inclusiv parteneri cu acorduri UE de transport rutier precum Ucraina și Republica Moldova) — ridică probleme de proporționalitate.",
       "affectedGroups": [
         "Șoferi & Auto",
-        "IMM & Antreprenori",
-        "Contabili & Fiscalitate"
+        "IMM & Antreprenori"
       ],
       "keyFindings": [
-        "Ruptură majoră între Expunerea de motive și text: nota de fundamentare (bazată pe solicitările UNTRR) justifică suspendarea amenzilor și a tarifului fix de 2.000 lei până la 31 martie 2027, dar articolele I-IV din forma inițiatorului nu conțin nicio astfel de suspendare.",
-        "Capcană la dovada plății (Art. I): termenul de plată crește de la 72 de ore la 30 de zile (începând cu 1 martie 2027, conform Art. IV alin. 1), însă plata se consideră efectuată abia «la momentul creditării contului CNAIR», transferând pe transportator riscul întârzierilor de decontare bancară.",
-        "Retroactivitate neclară și eroare de trimitere (Art. II): articolul amână la 31 martie 2027 scadența scrisorilor emise din 1 octombrie 2026, deși proiectul nu este adoptat nici în noiembrie-decembrie 2026, fără a clarifica soarta amenzilor deja aplicate, și trimite eronat la «alin. (14) art. 19» în loc de «alin. (7)».",
-        "Control exclusiv diferențiat (Art. III): până la 31 martie 2027, vehiculele din UE sunt verificate exclusiv automat (art. 19 alin. 1 lit. b), iar cele non-UE exclusiv prin oprire în trafic (lit. a), blocând controalele mixte chiar și în caz de avarie tehnică."
+        "Șoferii vehiculelor înmatriculate în state non-UE (de exemplu Republica Moldova, Ucraina, Turcia, Serbia) sunt controlați exclusiv prin oprire în trafic până la 31 martie 2027 (Art. III alin. (2)) și rămân obligați la plata pe loc, inclusiv a taxei fixe de 2.000 lei și a amenzii imediate de 5.000 lei sau de 10–20 de ori tariful (art. 19 alin. (17)–(22) din Legea nr. 226/2023 nefiind suspendate în text).",
+        "Transportatorii din România și UE primesc păsuire la plată până la 31 martie 2027 (Art. II) și scapă temporar de opririle pe drum (Art. III alin. (1)), beneficiind apoi de 30 de zile în loc de 72 de ore pentru achitarea notificărilor (Art. I, din 1 martie 2027); însă, nefiind suspendat art. 19 alin. (5) lit. b), erorile sistemului STRR pot genera în continuare notificări de 2.000 lei la 12 ore, urmate de amenzi de 5.000 lei la neplată.",
+        "Art. II și Art. III reglementează retroactiv perioada începută la 1 octombrie 2026, deși Art. IV alin. (2) stabilește aplicarea de la intrarea în vigoare a legii, fără nicio normă tranzitorie pentru procesele-verbale de contravenție deja întocmite după expirarea vechiului termen de 72 de ore sau pentru controalele deja efectuate.",
+        "Art. I păstrează regula ca plata să se considere efectuată abia la creditarea contului CNAIR (nu la inițierea transferului bancar), lăsând în sarcina transportatorilor riscul întârzierilor de decontare, iar Art. II face o trimitere legală greșită la alin. (14) în loc de alin. (7) al art. 19."
       ],
-      "blindSpotsCaught": "Există o discrepanță masivă între cele trei piese ale dosarului: Expunerea de motive cere suspendarea amenzilor și a sumei de 2.000 lei; forma inițiatorului are doar 4 articole privind scadențele și controlul; iar fișa Camerei Deputaților descrie o cu totul altă versiune (probabil rezultată la Senat) cu distribuitori privați, facturare bilunară, tarif forfetar de 500 lei/24h și protecție la avarii peste 12 ore. În plus, formula de adoptare invocă eronat legea organică (art. 76 alin. 1 Constituție).",
-      "constitutionalityNote": "Proiectul încalcă exigențele de calitate și previzibilitate a legii (Art. 1 alin. 5) prin contradicția flagrantă dintre Expunerea de motive și dispozitiv și prin trimiterea greșită din Art. II. Aplicarea Art. II și III pentru o perioadă începută la 1 octombrie 2026 (înainte de intrarea în vigoare) ridică probleme privind Art. 15 alin. (2) (neretroactivitatea) în lipsa unor norme tranzitorii pentru sancțiunile deja aplicate. Lipsește și fișa financiară a Guvernului (Art. 111 alin. 1 / Art. 138 alin. 5), deși inițiatorii admit impactul asupra încasărilor.",
-      "euLawNote": "Directivele (UE) 2018/958 (profesii reglementate) și (UE) 2015/1535 (TRIS) nu sunt incidente pentru textul inițiatorului. În raport cu Directiva (UE) 2019/520 (SETRE/EETS) și Directiva Eurovignette, amânarea termenelor de plată păstrează obligația de taxare și tratează nediscriminatoriu toate vehiculele înmatriculate în statele membre UE (Art. III alin. 1). Controlul exclusiv prin oprire pentru vehiculele non-UE (Art. III alin. 2) are o justificare tehnică (lipsa accesului EUCARIS), dar trebuie aplicat proporțional cu acordurile UE de transport rutier.",
       "senatForm": {
-        "articleRef": "Art. I, Art. II și Art. IV",
-        "proposalContent": "La Art. I, teza a II-a devine: «Plata se consideră efectuată la data inițierii transferului bancar.» La Art. II, se corectează trimiterea la «art. 19 alin. (7)» și se adaugă clarificarea soartei amenzilor emise după 1 oct. 2026, plus suspendarea expresă a tarifului fix de 2.000 lei până la 31.03.2027.",
-        "argumentation": "Creditarea contului CNAIR transferă pe șoferi riscul întârzierilor bancare. Art. II trimite greșit la alin. (14) în loc de alin. (7) și se aplică retroactiv din 1 oct. 2026 fără a lămuri amenzile deja date. Textul omite suspendarea amenzilor și a sumei fixe de 2.000 lei promisă în Expunerea de motive (art. 1 alin. 5 Constituție).",
-        "otherComments": "Fișa Camerei descrie măsuri absente din forma inițiatorului (distribuitori privați, tarif 500 lei/24h, avarie peste 12h). Comisia trebuie să coreleze forma consolidată cu Expunerea de motive, să solicite fișa financiară de la Guvern (art. 111 alin. 1 Constituție) și să corecteze formula de adoptare la lege ordinară."
+        "articleRef": "Art. II, Art. III și Art. IV",
+        "proposalContent": "Corectarea trimiterii din Art. II la art. 19 alin. (7), suspendarea expresă a taxei fixe de 2.000 lei și a amenzilor în avariile STRR pentru toate vehiculele (inclusiv non-UE), legarea plății de data inițierii transferului și o normă tranzitorie pentru amenzile deja date după 1 octombrie 2026.",
+        "argumentation": "Textul nu include suspendarea amenzilor și a taxei de 2.000 lei promisă în motivare, lăsând șoferii non-UE expuși la amenzi pe loc de 5.000 lei chiar când sistemul dă erori. Data retroactivă de 1 octombrie 2026 fără norme tranzitorii încalcă art. 15 alin. (2) și art. 1 alin. (5) din Constituție, iar Art. II are trimitere greșită.",
+        "otherComments": "Corelați textul cu regimul de avarie STRR și plafonarea taxei fixe când distanța nu se poate determina; corectați eroarea „art. Il” din Art. IV alin. (2), verificați formula de lege organică (art. 76 alin. 1) și respectarea bicameralismului dacă se introduc distribuitori privați."
       },
       "reachedEnd": true,
       "status": "ok"
     },
     "claude": {
       "model": "claude",
-      "durationMs": 60467,
+      "modelId": "claude-opus-5-6",
+      "durationMs": 38894,
       "sourceEndMarker": "SF-E8150B15",
       "riskScore": 4,
       "riskLevel": "yellow",
-      "plainTitle": "TollRo: 30 de zile în loc de 72 de ore pentru plata taxei de camion și amânarea plății până la 31 martie 2027",
-      "verdictShort": "Textul inițiatorului este, în esență, favorabil transportatorilor: dă mai mult timp de plată și împinge practic sancțiunile după 1 aprilie 2027. Riscul vine din redactare: expunerea de motive promite mult mai mult decât fac articolele. Pe deasupra, forma ajunsă la Cameră (potrivit fișei) conține prevederi noi, cu tarif fix de 500 lei, pe care textul analizat nu le arată.",
-      "initiatorClaim": "Inițiatorii spun că vor să-i protejeze pe transportatori de amenzi și de suma fixă de 2.000 lei cât timp sistemul TollRo este încă în pilotare și are erori. Obligația de plată a taxei pentru distanța dovedită ar rămâne în vigoare.",
-      "realityCheck": "Articolele fac doar trei lucruri. Prelungesc termenul de plată din scrisoarea de informare la 30 de zile (de la 1 martie 2027). Fixează termenul de 31 martie 2027 pentru scrisorile emise între 1 octombrie 2026 și 28 februarie 2027. Împart controlul temporar: vehiculele din UE sunt controlate doar automat, iar cele din afara UE doar prin oprire. Textul NU conține suspendarea expresă a amenzilor de la art. 19 alin. (16), (17), (22), nici neaplicarea sumei fixe de 2.000 lei, nici imobilizarea vehiculului și reținerea certificatului de înmatriculare, deși toate apar în motivare. În plus, nu reglementează soarta amenzilor deja aplicate din 1 octombrie 2026 până la intrarea în vigoare.",
+      "plainTitle": "Mai mult timp de plată a taxei TollRo pentru camioane, dar fără amânarea reală a amenzilor",
+      "verdictShort": "Transportatorii cu camioane din România și UE primesc 30 de zile de plată în loc de 72 de ore, iar pentru scrisorile din perioada de început, termen până la 31 martie 2027. Șoferii camioanelor din afara UE plătesc însă tot pe loc, sub sancțiunea amenzii, iar suspendarea amenzilor promisă în expunerea de motive lipsește din textul inițiatorilor.",
+      "initiatorClaim": "Inițiatorii spun că vor să-i protejeze pe transportatori de amenzi și de suma fixă de 2.000 lei cât timp sistemul TollRo are probleme tehnice, fără să anuleze obligația de plată a taxei.",
+      "realityCheck": "Șoferul unui camion din afara UE oprit în trafic poate fi pus în continuare să plătească pe loc 2.000 lei dacă distanța nu poate fi stabilită, iar dacă refuză, riscă o amendă de 5.000 lei. Pentru camioanele din România și UE, textul inițiatorilor amână plata, dar nu suspendă nici amenzile, nici suma fixă: datoriile din mai multe luni pot ajunge scadente în aceeași zi, 31 martie 2027. Forma descrisă în fișa Camerei merge mai departe: sumă fixă de 500 lei la 24 de ore, protecție la defecțiuni de peste 12 ore și încasare prin distribuitori.",
+      "blindSpotsCaught": "Art. II leagă termenul de data emiterii scrisorii, nu de data primirii. O scrisoare emisă la sfârșitul lui februarie 2027 și primită la mijlocul lui martie lasă mai puțin de 30 de zile, iar una primită după 31 martie ar avea termenul deja expirat. În plus, art. III creează un gol de control: până la 31 martie 2027, camioanele din România și UE nu mai pot fi verificate prin oprire, iar cele din afara UE nu mai pot fi verificate prin camere, deci scapă dacă nu sunt oprite.",
+      "constitutionalityNote": "Principala problemă ține de art. 15 alin. (2) și art. 1 alin. (5) din Constituție. Legea se raportează la fapte și scrisori de după 1 octombrie 2026, deși art. IV alin. (2) spune că art. II și III se aplică de la intrarea în vigoare. Constituția permite aplicarea retroactivă a legii contravenționale mai favorabile, ceea ce poate susține termenul prelungit, dar lipsa unei reguli pentru plățile, amenzile și controalele anterioare face legea neclară. Diferența de tratament față de vehiculele din afara UE are o explicație practică, accesul la datele deținătorului, dar trebuie justificată ca proporțională.",
+      "euLawNote": "Directiva (UE) 2019/520 reglementează schimbul de date între statele membre privind neplata taxelor rutiere și scrisoarea de informare, ceea ce explică procedura separată pentru vehiculele din UE. Directiva 1999/62/CE interzice ca taxele rutiere să discrimineze direct sau indirect, inclusiv după statul de înmatriculare. Taxa rămâne aceeași, însă diferența de control și de termen de plată față de vehiculele din afara UE trebuie să fie justificată obiectiv.",
       "affectedGroups": [
-        "Șoferi & Auto",
         "IMM & Antreprenori",
-        "Justiție & Drepturi Civile"
+        "Șoferi & Auto",
+        "Contabili & Fiscalitate"
       ],
       "keyFindings": [
-        "Art. I (art. 19 alin. (14) modificat): termenul de plată crește de la 72 de ore la maximum 30 de zile de la primirea scrisorii, aplicabil de la 1 martie 2027 (art. IV alin. (1)). Plata se consideră făcută la creditarea contului CNAIR, deci întârzierile bancare sunt riscul plătitorului. Textul nu definește momentul și dovada «primirii».",
-        "Art. II stabilește 31 martie 2027 ca termen unic de plată pentru scrisorile emise între 1 octombrie 2026 și 28 februarie 2027. Efectul este retroactiv, aplicat unor scrisori deja emise. Nu există nicio normă privind procesele-verbale întocmite înainte de intrarea în vigoare, iar acest lucru generează inechitate și litigii.",
-        "Art. III separă regimul de control după statul de înmatriculare. Vehiculele din România și UE sunt controlate exclusiv prin mijloace automate, cu procedura scrisorii de informare. Vehiculele din afara UE sunt controlate exclusiv prin oprire, cu plată pe loc. Paradoxal, poliția/CNAIR nu mai pot opri un camion românesc pentru verificarea TollRo până la 31 martie 2027.",
-        "Discordanță majoră între motivare și text. Suspendarea amenzilor, renunțarea la suma fixă de 2.000 lei și imobilizarea vehiculului apar doar în expunerea de motive. Titlul legii anunță «măsuri privind aplicarea unor sancțiuni», dar niciun articol nu le cuprinde.",
-        "Fișa Camerei descrie o formă mult extinsă față de textul inițiatorului: distribuitori care încasează TollRo și emit tichete, facturare bilunară, tarif fix de 500 lei/24h când distanța nu poate fi stabilită, regim pentru disfuncționalități de peste 12 ore. Aceste prevederi par adăugate la Senat și nu au putut fi verificate textual aici."
+        "Șoferii camioanelor din afara UE nu primesc niciun răgaz: art. III alin. (2) îi lasă doar la controlul prin oprire, unde legea actuală cere plata pe loc. La refuz, amenda se dă pe numele șoferului: de 10-20 de ori taxa datorată sau 5.000 lei dacă distanța nu poate fi stabilită.",
+        "Firmele cu camioane din România și UE câștigă timp: termenul de plată crește de la 72 de ore la 30 de zile (art. I, aplicabil de la 1 martie 2027), iar scrisorile emise între 1 octombrie 2026 și 28 februarie 2027 se pot plăti până la 31 martie 2027 (art. II).",
+        "Amânarea nu șterge datoria: sumele din toate scrisorile emise în cinci luni pot deveni scadente în aceeași zi. Cine nu plătește până la 31 martie 2027 riscă amenda de 10-20 de ori taxa sau de 5.000 lei.",
+        "Expunerea de motive anunță suspendarea amenzilor de la art. 19 alin. (16), (17) și (22) și a sumei fixe de 2.000 lei, dar articolele propuse de inițiatori nu conțin nicio astfel de suspendare. Nici imobilizarea vehiculului și reținerea certificatului de înmatriculare, descrise în expunere, nu apar în articole.",
+        "Art. II și III privesc o perioadă începută la 1 octombrie 2026, înainte de intrarea legii în vigoare. Textul nu spune ce se întâmplă cu cei cărora le-a expirat deja termenul de 72 de ore, cu amenzile deja date sau cu controalele deja făcute prin oprire."
       ],
-      "blindSpotsCaught": "1) Formula finală invocă art. 76 alin. (1) din Constituție, adică legea organică, deși legea e ordinară (art. 76 alin. (2)). E o eroare de redactare. 2) Termenul pentru amendamente (2026-11-25) a expirat la data analizei (2026-12-03). 3) Tariful fix de 500 lei din fișă reduce suma de 2.000 lei, dar o păstrează ca mecanism forfetar. Asta contrazice teza din motivare că «imposibilitatea tehnică de reconstituire nu poate fi transferată transportatorului». 4) Selecția «distribuitorilor» care ar încasa bani publici nu are criterii vizibile, deci există risc de favorizare a unor rețele existente. 5) Motivarea cere chiar ea fișa financiară a Guvernului (art. 111), care nu este atașată. 6) Efectul asupra jalonului PNRR privind taxarea pe distanță nu este evaluat.",
-      "constitutionalityNote": "Art. II se aplică unor scrisori emise înainte de intrarea în vigoare. Ca normă mai favorabilă cu efect asupra răspunderii contravenționale, se poate susține prin art. 15 alin. (2). Lipsa unei norme pentru procesele-verbale deja întocmite afectează însă egalitatea (art. 16) și previzibilitatea (art. 1 alin. (5)). Noțiunea «de la primirea acesteia» din art. I este imprecisă. Diferențierea UE/non-UE din art. III are o justificare tehnică plauzibilă (acces la date prin EUCARIS), deci nu pare arbitrară. Imobilizarea vehiculului și reținerea certificatului, invocate în motivare, ar fi o restrângere a dreptului de proprietate (art. 44, art. 53). Ele nu există în text, iar dacă vor fi introduse prin amendament trebuie să fie clare și proporționale. Inițiativa parlamentară cu impact asupra veniturilor bugetare necesită informarea Guvernului (art. 111 alin. (1)). Neatașarea punctului de vedere poate fi invocată la CCR.",
-      "euLawNote": "Directiva (UE) 2018/958 nu este relevantă, pentru că nu se reglementează o profesie. TRIS (2015/1535) nu este declanșată de textul inițiatorului. Ar putea deveni relevantă dacă forma Senatului impune cerințe tehnice specifice platformelor digitale ale distribuitorilor. Directiva 1999/62/CE (Eurovignetă, modificată prin 2022/362) interzice discriminarea după naționalitatea transportatorului sau țara de înmatriculare. Controlul exclusiv prin oprire și plata pe loc pentru vehiculele non-UE sunt permise față de state terțe. Pentru vehiculele UE, tratamentul este egal cu cel al vehiculelor românești. Directiva (UE) 2019/520 (EETS) și Directiva (UE) 2015/413 (EUCARIS) susțin soluția tehnică. Întârzierea integrării OBU/SETRE e o problemă de conformare la EETS, pe care legea nu o rezolvă. Eventuala atribuire a încasării către distribuitori trebuie făcută transparent și nediscriminatoriu (libera prestare a serviciilor, regulile achizițiilor publice).",
       "senatForm": {
-        "articleRef": "Art. II – completare cu alin. (2)",
-        "proposalContent": "La art. II se introduce alin. (2): „(2) Procesele-verbale de constatare și sancționare întocmite pentru neplata sumelor comunicate prin scrisorile de informare prevăzute la alin. (1), înainte de 31 martie 2027, își încetează efectele de drept, iar amenzile achitate se restituie, la cerere, în termen de 60 de zile.”",
-        "argumentation": "Scrisorile emise din 1 octombrie 2026, cu termen de 72 de ore, pot fi deja urmate de amenzi aplicate înainte de intrarea în vigoare a legii. Asta creează tratament inegal pentru aceeași faptă și litigii. Norma aplică legea contravențională mai favorabilă (art. 15 alin. (2) Constituție) și asigură previzibilitatea (art. 1 alin. (5)).",
-        "otherComments": "Motivarea anunță suspendarea amenzilor (art. 19 alin. 16, 17, 22), renunțarea la suma fixă și imobilizarea vehiculului, dar textul nu le conține. Rog comisia să publice un tabel comparativ cu forma Senatului (distribuitori, 500 lei, disfuncționalități) și să corecteze formula finală: art. 76 alin. (2), nu (1)."
+        "articleRef": "Art. II (termenul scrisorilor de informare)",
+        "proposalContent": "Termenul de plată pentru scrisorile de informare emise între 1 octombrie 2026 și 28 februarie 2027 este 31 martie 2027, dar nu mai puțin de 30 de zile de la primire. Amenzile aplicate pentru neplata în 72 de ore a sumelor din aceste scrisori, neexecutate la data intrării în vigoare a legii, nu se mai execută.",
+        "argumentation": "Termenul fix pornește de la data emiterii, nu a primirii: o scrisoare ajunsă târziu poate lăsa câteva zile sau niciuna pentru plată. Legea trebuie să spună clar și ce se întâmplă cu cei amendați deja după termenul de 72 de ore. Legea contravențională mai favorabilă se poate aplica și pentru trecut, potrivit art. 15 alin. (2) din Constituție.",
+        "otherComments": "Expunerea de motive promite suspendarea amenzilor și a sumei fixe de 2.000 lei, dar articolele inițiatorilor nu o prevăd. Rog comisia să clarifice acest lucru în raport, să păstreze protecția utilizatorilor la defecțiuni ale sistemului și să justifice de ce șoferii vehiculelor din afara UE plătesc pe loc, fără niciun termen."
       },
       "reachedEnd": true,
       "status": "ok"
     },
     "codex": {
       "model": "codex",
-      "durationMs": 96816,
+      "modelId": "gpt-6.1-sol",
+      "durationMs": 87993,
       "sourceEndMarker": "SF-E8150B15",
-      "riskScore": 4,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Mai mult timp pentru plata TollRo, fără suspendarea promisă a amenzilor",
-      "verdictShort": "Textul oferă termene de plată mai favorabile, dar nu instituie perioada fără amenzi descrisă în motivare. Principalele riscuri sunt protecția incompletă a transportatorilor și regulile tranzitorii insuficient clarificate.",
-      "initiatorClaim": "Expunerea de motive urmărește protejarea transportatorilor în perioada de funcționare deficitară a TollRo: suspendarea amenzilor și a tarifului fix de 2.000 lei, cu păstrarea plății pentru distanța dovedită. Invocă și necesitatea prelungirii termenelor de plată.",
-      "realityCheck": "Cele patru articole furnizate modifică termenul de plată, stabilesc o scadență tranzitorie și diferențiază temporar metodele de control după statul înmatriculării. Ele nu suspendă expres amenzile sau tariful fix și nu introduc imobilizarea vehiculului descrisă în motivare. Distribuitorii, facturarea, tariful de 500 lei și protecția pentru defecțiuni de peste 12 ore apar în fișa de prezentare, dar lipsesc din textul normativ furnizat.",
+      "plainTitle": "TollRo: termene mai lungi de plată, dar fără suspendarea promisă a amenzilor",
+      "verdictShort": "Transportatorii rămân expuși amenzilor existente și tarifului fix de 2.000 lei când distanța nu poate fi stabilită. Proiectul acordă termene mai generoase unor utilizatori, dar nu instituie perioada fără sancțiuni promisă în motivare.",
+      "initiatorClaim": "Inițiatorii invocă problemele tehnice ale sistemului TollRo și necesitatea protejării transportatorilor până la 31 martie 2027. Motivarea susține suspendarea temporară a amenzilor și a tarifului fix, cu păstrarea plății pentru distanța dovedită.",
+      "realityCheck": "Articolele I–IV modifică termenul de plată și repartizează temporar metodele de control după statul înmatriculării; nu suspendă amenzile, tariful fix sau obligația plății pe loc la controlul prin oprire. Pentru vehiculele înmatriculate în România și în celelalte state UE, controlul devine exclusiv automat, iar pentru cele din afara UE, exclusiv prin oprire, cu consecințe financiare diferite. Scadența comună de 31 martie 2027 poate preceda primirea unor scrisori, iar tratamentul termenelor deja expirate și al sancțiunilor anterioare rămâne neclar.",
+      "blindSpotsCaught": "Obiectul declarat include distribuitori, facturare, reducerea tarifului fix la 500 lei/24 de ore și protecție pentru avarii de peste 12 ore, dar aceste soluții nu apar în art. I–IV. Nici imobilizarea vehiculului și reținerea certificatului, descrise în motivare, nu sunt instituite prin articolele proiectului. Expunerea de motive nu poate suplini dispozițiile normative lipsă.",
+      "constitutionalityNote": "Art. II–IV necesită corelare pentru respectarea clarității și previzibilității prevăzute de art. 1 alin. (5), mai ales deoarece expirarea termenului declanșează răspunderea contravențională; este relevant și principiul legalității sancțiunilor. Art. II cuprinde scrisori emise de la 1 octombrie 2026, inclusiv anterior intrării legii în vigoare: dacă se modifică efecte juridice deja consumate, apare problema art. 15 alin. (2). Aplicarea la efectele viitoare ale unor obligații încă existente nu este însă automat retroactivitate interzisă, iar legea contravențională mai favorabilă beneficiază de excepția constituțională. Sunt necesare reguli distincte pentru creanțe, contravenții și procese-verbale anterioare, fără promisiunea unei anulări generale.",
+      "euLawNote": "Directiva (UE) 2019/520 este relevantă pentru schimbul transfrontalier de date privind neplata taxelor rutiere și pentru scrisoarea de informare. Directiva 1999/62/CE, modificată prin Directiva (UE) 2022/362, impune nediscriminarea în taxarea rutieră, inclusiv în raport cu înmatricularea vehiculului și stabilirea transportatorului. Dificultățile recuperării transfrontaliere pot justifica proceduri diferite, dar exclusivitatea controlului prin oprire și plata imediată pentru vehiculele non-UE trebuie evaluate pentru necesitate și proporționalitate; încălcarea nu rezultă automat. Nu sunt introduse condiții de acces la o profesie reglementată sau cerințe tehnice pentru produse ori servicii digitale care să activeze, prin ele însele, Directivele 2018/958 sau 2015/1535.",
       "affectedGroups": [
         "IMM & Antreprenori",
         "Șoferi & Auto",
-        "Contabili & Fiscalitate",
         "Justiție & Drepturi Civile"
       ],
       "keyFindings": [
-        "Art. I stabilește plata în maximum 30 de zile de la primirea scrisorii, cu aplicare de la 1 martie 2027 potrivit art. IV. Plata este considerată efectuată numai la creditarea contului CNAIR, astfel încât timpul de procesare bancară rămâne relevant pentru respectarea termenului.",
-        "Art. II stabilește scadența la 31 martie 2027 pentru scrisorile emise între 1 octombrie 2026 și 28 februarie 2027. Nu garantează un termen minim de la comunicare: o scrisoare primită foarte târziu poate lăsa prea puțin timp pentru plată sau poate ajunge după scadență.",
-        "Art. II nu precizează efectul asupra sancțiunilor, procedurilor și plăților deja intervenite pentru scrisorile vizate. Prelungirea termenului nu trebuie prezentată ca anulare automată a amenzilor existente.",
-        "Art. III impune exclusiv mijloacele de control de la art. 19 alin. (1) lit. b) pentru vehiculele înmatriculate în România și celelalte state UE, respectiv lit. a) pentru cele din state terțe. Nu instituie el însuși o nouă obligație de plată pe loc sau o nouă competență de imobilizare.",
-        "Niciun articol nu prevede neaplicarea temporară a dispozițiilor contravenționale sau suspendarea tarifului fix de 2.000 lei invocate în motivare. Amânarea scadenței unor scrisori nu echivalează cu o imunitate generală pentru neplata TollRo.",
-        "Art. IV prevede aplicarea art. II și III de la intrarea în vigoare, deși perioadele indicate încep la 1 octombrie 2026. La data analizei, această dată este deja trecută; trebuie precizat tratamentul situațiilor anterioare, fără rescrierea retroactivă a controalelor efectuate legal.",
-        "Proiectul nu introduce expres o taxă nouă, un monopol comercial sau obligații digitale suplimentare. Poate ajuta lichiditatea transportatorilor, dar decalarea încasărilor CNAIR și administrarea situațiilor tranzitorii necesită o evaluare financiară."
+        "Transportatorii nu primesc suspendarea sancțiunilor descrisă în motivare: art. I–IV nu înlătură art. 19 alin. (16), (17) și (22). Rămân amenzile existente, inclusiv cea de 5.000 lei când distanța nu poate fi stabilită. Nici tariful distinct de 2.000 lei, aplicabil o dată la 12 ore, nu este suspendat sau redus.",
+        "Pentru șoferii vehiculelor înmatriculate în state din afara UE, art. III alin. (2) impune exclusiv controlul prin oprire. Se păstrează plata electronică pe loc și sancționarea refuzului, potrivit art. 19 alin. (21)–(22); aceștia nu beneficiază de termenul acordat prin scrisoarea de informare. Diferența poate dezavantaja operatorii care folosesc asemenea vehicule și trebuie justificată proporțional.",
+        "Art. I extinde termenul de la 72 de ore la 30 de zile, începând cu 1 martie 2027: o îmbunătățire concretă pentru destinatarii scrisorilor. Regula potrivit căreia plata contează la creditarea contului CNAIR este deja în vigoare. Plata în termen continuă să înlăture sancțiunile ulterioare, conform alin. (15), nemodificat.",
+        "Art. II fixează scadența la 31 martie 2027 pentru scrisorile emise între 1 octombrie 2026 și 28 februarie 2027, indiferent de primire. O scrisoare primită târziu poate lăsa mai puțin de 30 de zile sau poate ajunge după scadență. Nu este clarificat nici regimul scrisorilor pentru care termenul de 72 de ore expirase înaintea intrării legii în vigoare.",
+        "Art. IV exclude aplicarea art. II–III înaintea intrării în vigoare, deși acestea indică intervale începute la 1 octombrie 2026. Controalele anterioare nu devin automat nelegale, iar amenzile deja aplicate nu sunt anulate expres. Amânarea plăților poate afecta temporar încasările CNAIR; proiectul nu cuantifică efectul și nu creează un monopol nou de distribuție."
       ],
-      "blindSpotsCaught": "Documentele furnizate descriu soluții legislative diferite. Mai ales, expunerea de motive promite suspendarea sancțiunilor și a tarifului fix, însă dispozițiile finale nu conțin asemenea derogări. În plus, scadența comună din art. II este legată de emiterea scrisorii, nu de primirea ei, spre deosebire de regula permanentă din art. I.",
-      "constitutionalityNote": "Art. 1 alin. (5) din Constituție impune clarificarea scadenței în cazul comunicării tardive și a efectelor asupra situațiilor deja constituite. Art. 15 alin. (2) trebuie respectat: o eventuală lege contravențională mai favorabilă poate privi fapte anterioare, dar această excepție nu justifică retroactivitatea generală a regulilor de control sau a obligațiilor patrimoniale. Art. 23 alin. (12) privește direct pedepsele penale; pentru contravenții, exigența de previzibilitate se examinează în principal prin art. 1 alin. (5). Diferențierea după înmatriculare trebuie justificată obiectiv prin posibilitățile de identificare și recuperare, în raport cu art. 16. Solicitarea informațiilor Guvernului potrivit art. 111 alin. (1) trebuie verificată dacă sunt afectate prevederile bugetare; simpla decalare a veniturilor nu demonstrează automat încălcarea art. 138 alin. (5).",
-      "euLawNote": "Directiva (UE) 2018/958 privește testarea proporționalității restricțiilor privind accesul la profesii reglementate sau exercitarea acestora; textul furnizat nu introduce asemenea restricții, deci nu rezultă obligația unui test în temeiul ei. Folosirea unor sisteme electronice de taxare nu declanșează automat notificarea TRIS: nu sunt identificate aici specificații tehnice ori reguli care vizează în mod specific servicii ale societății informaționale în sensul Directivei (UE) 2015/1535. Diferențierea controlului trebuie evaluată în cadrul european al taxării rutiere și al schimbului de date, inclusiv Directiva 1999/62/CE și Directiva (UE) 2019/520. Ea poate avea o justificare practică, dar necesită verificarea proporționalității și a efectelor discriminatorii. Nu rezultă din aceste articole o restrângere directă a concurenței între distribuitori.",
       "senatForm": {
-        "articleRef": "Art. III – alineat nou (3)",
-        "proposalContent": "(3) Pentru faptele săvârșite în perioada 1 octombrie 2026–31 martie 2027 inclusiv nu se aplică sancțiunile contravenționale pentru neplata TollRo prevăzute la art. 19 alin. (16), (17) și (22) din Legea nr. 226/2023. Obligația de plată a TollRo se menține. Se aplică regulile legii contravenționale mai favorabile.",
-        "argumentation": "Motivarea promite o perioadă fără amenzi, dar articolele furnizate nu o instituie. Amânarea scadenței unor scrisori nu acoperă toate situațiile de sancționare. Completarea transpune explicit protecția anunțată și păstrează obligația de plată. Trimiterile trebuie confruntate cu forma consolidată înainte de adoptare.",
-        "otherComments": "Analiza privește textele furnizate; verificarea online a dosarului și a legii consolidate nu a fost disponibilă. Suspendarea tarifului fix necesită o dispoziție distinctă. Termenul indicat pentru amendamente, 25.11.2026, a trecut; preluarea propunerii de un deputat depinde de procedura parlamentară aplicabilă."
+        "articleRef": "Art. II",
+        "proposalContent": "Art. II. – Pentru scrisorile de informare emise de la intrarea în vigoare a prezentei legi până la 28 februarie 2027 inclusiv, termenul de plată este 31 martie 2027 inclusiv, fără a putea expira înainte de împlinirea a 30 de zile de la primire. Pentru faptele anterioare se aplică legea contravențională mai favorabilă.",
+        "argumentation": "Scadența nu trebuie să preceadă primirea scrisorii sau să reducă termenul de conformare. Creanțele și sancțiunile anterioare necesită reguli distincte: art. 15 alin. (2) permite retroactivitatea legii contravenționale mai favorabile, nu orice modificare retroactivă a obligațiilor de plată.",
+        "otherComments": "Dacă se urmărește o perioadă fără amenzi și fără tariful fix, aceasta trebuie reglementată expres; motivarea nu suspendă art. 19 alin. (5) lit. b), (6), (16), (17) și (22). Trebuie clarificat separat regimul proceselor-verbale deja emise și justificată proporționalitatea diferențelor dintre vehiculele UE și non-UE."
       },
       "reachedEnd": true,
       "status": "ok"
     }
-  }
+  },
+  "history": [
+    {
+      "riskScore": 4.3,
+      "riskLevel": "yellow",
+      "analyzedAt": "2026-12-03T13:15:01.745Z",
+      "method": "whole-text-v1",
+      "textChars": 2231,
+      "form": "initiator",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5",
+      "scores": {
+        "agy": 5,
+        "claude": 4,
+        "codex": 4
+      },
+      "corrections": 0,
+      "replacedAt": "2026-12-31T08:57:02.027Z",
+      "reasons": [
+        "model"
+      ]
+    }
+  ]
 }

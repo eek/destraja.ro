@@ -5,10 +5,10 @@
   "pre_fix_tp": 45,
   "pre_fix_fp": 1,
   "pre_fix_precision": 0.9783,
-  "total_audited": 175,
-  "tp": 166,
+  "total_audited": 184,
+  "tp": 175,
   "fp": 9,
-  "precision": 0.9486,
+  "precision": 0.9511,
   "fixed_false_positives": [
     {
       "conflict_kind": "concurrent_unit_modification",
@@ -5973,6 +5973,312 @@
       "note": "Pentru votul pe baza reședinței, un proiect renunță la orice prag de vechime (Pl-x 302/2024), iar celălalt impune o vechime de peste un an înaintea scrutinului (PL-x 653/2026).",
       "checked_by": "gemini-4-neon-high",
       "checked_on": "2026-12-30",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0176",
+      "natural_key": "concurrent_insert_collision|cod-fiscal-2015|art-2/alin-1/lit-j|plx-136-2022,plx-181-2020",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-2/alin-1/lit-j",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-136-2022",
+          "bill_id": "Pl-x 136/2022",
+          "op": "introduce",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_initiatorului_pl157.pdf",
+          "pdf_page": "1",
+          "summary": "Introduce impozitul de solidaritate la art. 2 alin. (1) lit. j) din Codul fiscal."
+        },
+        {
+          "slug": "plx-181-2020",
+          "bill_id": "PL-x 181/2020",
+          "op": "introduce",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_senat_se263.pdf",
+          "pdf_page": "1",
+          "summary": "Introduce taxa pe veniturile din pensii speciale și indemnizații pentru limită de vârstă la art. 2 alin. (1) lit. j) din Codul fiscal."
+        }
+      ],
+      "note": "Noua literă j) desemnează impozitul de solidaritate (Pl-x 136/2022), respectiv taxa pe veniturile din pensii speciale și indemnizații pentru limită de vârstă (PL-x 181/2020).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-31",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0177",
+      "natural_key": "concurrent_unit_modification|lege-115-2015|art-58/alin-1|plx-555-2024,plx-654-2022",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-115-2015",
+      "target_cite": "Legea nr. 115/2015",
+      "target_unit_id": "art-58/alin-1",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-555-2024",
+          "bill_id": "Pl-x 555/2024",
+          "op": "modifica",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_initiatorului_pl630.pdf",
+          "pdf_page": "1",
+          "summary": "Prevede un buletin de vot dintr-o singură filă, imprimat pe o față cu denumirea și sigla formațiunilor și candidații independenți, cu ștampila de control pe verso."
+        },
+        {
+          "slug": "plx-654-2022",
+          "bill_id": "Pl-x 654/2022",
+          "op": "modifica",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_pl806.pdf",
+          "pdf_page": "1",
+          "summary": "Prevede un buletin de vot din mai multe file numerotate și capsate, cu toți candidații în ordine alfabetică pe paginile interioare și ultima pagină albă pentru ștampila de control."
+        }
+      ],
+      "note": "Buletinul de vot ar avea o singură filă doar cu formațiunile și independenții (Pl-x 555/2024), ori mai multe file capsate cu toți candidații în ordine alfabetică (Pl-x 654/2022).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-31",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0178",
+      "natural_key": "concurrent_unit_modification|lege-115-2015|art-58/alin-2|plx-555-2024,plx-654-2022",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-115-2015",
+      "target_cite": "Legea nr. 115/2015",
+      "target_unit_id": "art-58/alin-2",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-555-2024",
+          "bill_id": "Pl-x 555/2024",
+          "op": "modifica",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_initiatorului_pl630.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică art. 58 alin. (2) stabilind imprimarea paralelă a patrulaterelor și numerotarea lor pornind de la prima coloană din stânga spre următoarea coloană din dreapta."
+        },
+        {
+          "slug": "plx-654-2022",
+          "bill_id": "Pl-x 654/2022",
+          "op": "modifica",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_pl806.pdf",
+          "pdf_page": "2",
+          "summary": "Modifică art. 58 alin. (2) prevăzând alocarea unui patrulater fiecărei formațiuni cu candidații în patrulatere distincte, în ordine alfabetică, numerotate pe paginile interioare conform Anexei 1."
+        }
+      ],
+      "note": "Patrulaterele sunt numerotate pe coloane, de la stânga la dreapta (Pl-x 555/2024), față de patrulatere individuale pentru candidați în ordine alfabetică, numerotate pe pagini interioare (Pl-x 654/2022).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-31",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0179",
+      "natural_key": "concurrent_unit_modification|lege-115-2015|art-58/alin-4|plx-555-2024,plx-654-2022",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-115-2015",
+      "target_cite": "Legea nr. 115/2015",
+      "target_unit_id": "art-58/alin-4",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-555-2024",
+          "bill_id": "Pl-x 555/2024",
+          "op": "modifica",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_initiatorului_pl630.pdf",
+          "pdf_page": "2",
+          "summary": "Stabilește că listele de candidați nu se imprimă în patrulaterele buletinului de vot, ci se afișează separat, la loc vizibil, cu numele și prenumele candidaților în ordinea depusă de formațiune."
+        },
+        {
+          "slug": "plx-654-2022",
+          "bill_id": "Pl-x 654/2022",
+          "op": "modifica",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_pl806.pdf",
+          "pdf_page": "2",
+          "summary": "Elimină art. 58 alin. (4) din Legea nr. 115/2015."
+        }
+      ],
+      "note": "Un proiect păstrează și rescrie alineatul pentru a muta listele de candidați de pe buletin pe afișaje separate (Pl-x 555/2024), în timp ce celălalt elimină complet alineatul (Pl-x 654/2022).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-31",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0180",
+      "natural_key": "concurrent_unit_modification|lege-115-2015|art-7/alin-1|b731-2026,plx-80-2023",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-115-2015",
+      "target_cite": "Legea nr. 115/2015",
+      "target_unit_id": "art-7/alin-1",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b731-2026",
+          "bill_id": "B731/2026",
+          "op": "modifica",
+          "unit_id": "art-ii/pct-1",
+          "pdf_file": "forma_initiatorului_26b731FG.PDF",
+          "pdf_page": "10",
+          "summary": "Restrânge depunerea candidaturilor la partidele înscrise în Registrul partidelor politice, alianțele formate exclusiv din acestea și candidații independenți, păstrând doar cerința generală de reprezentare a ambelor sexe."
+        },
+        {
+          "slug": "plx-80-2023",
+          "bill_id": "PL-x 80/2023",
+          "op": "modifica",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_senat_se65.pdf",
+          "pdf_page": "1",
+          "summary": "Păstrează organizațiile minorităților naționale printre cei care pot depune candidaturi și impune pe listele pentru consiliile locale și județene o cotă minimă de 30% atât pentru femei, cât și pentru bărbați."
+        }
+      ],
+      "note": "Un proiect exclude organizațiile minorităților naționale dintre cei care pot propune candidați (B731/2026), iar celălalt le păstrează și introduce cota minimă de 30% pentru ambele sexe (PL-x 80/2023).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-31",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0181",
+      "natural_key": "concurrent_unit_modification|lege-121-2014|art-10|plx-151-2024,plx-23-2022",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-121-2014",
+      "target_cite": "Legea nr. 121/2014",
+      "target_unit_id": "art-10",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-151-2024",
+          "bill_id": "Pl-x 151/2024",
+          "op": "modifica",
+          "unit_id": "art-unic",
+          "pdf_file": "forma_initiatorului_pl199.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică art. 10 alin. (5) pentru a impune montarea contoarelor până la 31 decembrie 2024 în condominiile cu distribuție orizontală și condiția echilibrării hidraulice pentru montarea repartitoarelor în cele cu distribuție verticală."
+        },
+        {
+          "slug": "plx-23-2022",
+          "bill_id": "Pl-x 23/2022",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-1",
+          "pdf_file": "forma_initiatorului_pl17.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică art. 10 alin. (5) pentru a stabili termenul de 31 decembrie 2022 pentru montarea sistemelor individuale de măsurare sau, după caz, a repartitoarelor de costuri în condominiile racordate la sistemul centralizat."
+        }
+      ],
+      "note": "Proiectele propun termene diferite pentru montarea sistemelor de măsurare: 31 decembrie 2022 (Pl-x 23/2022) față de 31 decembrie 2024, cu distincție orizontal/vertical și condiția echilibrării hidraulice pentru repartitoare (Pl-x 151/2024).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-31",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0182",
+      "natural_key": "concurrent_unit_modification|lege-143-2000|art-12/alin-1|b544-2026,plx-55-2025",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-143-2000",
+      "target_cite": "Legea nr. 143/2000",
+      "target_unit_id": "art-12/alin-1",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b544-2026",
+          "bill_id": "B544/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-5",
+          "pdf_file": "forma_initiatorului_26L643FG.PDF",
+          "pdf_page": "2",
+          "summary": "Modifică art. 12 alin. (1) pentru a pedepsi tentativa la infracțiunile prevăzute la art. 2, art. 3 alin. (1) și (2), art. 6 alin. (2)–(3), art. 7 și art. 9."
+        },
+        {
+          "slug": "plx-55-2025",
+          "bill_id": "PL-x 55/2025",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-3",
+          "pdf_file": "forma_senat_se28.pdf",
+          "pdf_page": "2",
+          "summary": "Modifică art. 12 alin. (1) pentru a pedepsi tentativa la infracțiunile prevăzute la art. 2, art. 3, noul art. 3¹, art. 4 alin. (2), art. 6 alin. (2)–(3), art. 7 și art. 9."
+        }
+      ],
+      "note": "La pedepsirea tentativei, un proiect limitează trimiterea la art. 3 alin. (1)–(2) și exclude art. 4 (B544/2026), iar celălalt include art. 3, art. 3¹ și art. 4 alin. (2) (PL-x 55/2025).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-31",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0183",
+      "natural_key": "concurrent_unit_modification|lege-143-2000|art-2|plx-353-2026,plx-409-2024",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-143-2000",
+      "target_cite": "Legea nr. 143/2000",
+      "target_unit_id": "art-2",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-353-2026",
+          "bill_id": "Pl-x 353/2026",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-1",
+          "pdf_file": "forma_initiatorului_pl393.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică art. 2 stabilind închisoare de la 5 la 15 ani pentru droguri de risc și de la 10 la 20 de ani pentru droguri de mare risc, doar pentru cantități mai mari de 1 gram."
+        },
+        {
+          "slug": "plx-409-2024",
+          "bill_id": "PL-x 409/2024",
+          "op": "modifica",
+          "unit_id": "art-ii/pct-2",
+          "pdf_file": "forma_senat_se456.pdf",
+          "pdf_page": "2",
+          "summary": "Modifică art. 2 stabilind închisoare de la 5 la 15 ani pentru droguri de risc și de la 10 la 20 de ani pentru droguri de mare risc, fără a introduce un prag cantitativ."
+        }
+      ],
+      "note": "Unul restrânge art. 2 la cantități mai mari de 1 gram (Pl-x 353/2026), în timp ce celălalt aplică aceleași pedepse indiferent de cantitate (PL-x 409/2024).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-31",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0184",
+      "natural_key": "concurrent_unit_modification|lege-155-2010|art-22|b803-2026,b804-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-155-2010",
+      "target_cite": "Legea nr. 155/2010",
+      "target_unit_id": "art-22",
+      "verdict": "TP",
+      "divergent_texts": false,
+      "bills": [
+        {
+          "slug": "b803-2026",
+          "bill_id": "B803/2026",
+          "op": "modifica",
+          "unit_id": "art-i",
+          "pdf_file": "forma_initiatorului_26b803FG.PDF",
+          "pdf_page": "1",
+          "summary": "Permite polițiștilor locali să continue o intervenție în afara razei teritoriale de competență, sub coordonarea Poliției Române, când există un pericol actual sau iminent pentru viața, integritatea corporală ori sănătatea unei persoane."
+        },
+        {
+          "slug": "b804-2026",
+          "bill_id": "B804/2026",
+          "op": "modifica",
+          "unit_id": "art-i",
+          "pdf_file": "forma_initiatorului_26b804FG.PDF",
+          "pdf_page": "1",
+          "summary": "Permite polițiștilor locali să continue o intervenție în afara razei teritoriale de competență, sub coordonarea Poliției Române, când există un pericol actual sau iminent pentru viața, integritatea corporală ori sănătatea unei persoane."
+        }
+      ],
+      "note": "Textul propus pentru art. 22 pe paginile vizibile este identic (B803/2026, B804/2026), deși titlul primului proiect (B803/2026) vizează un serviciu pentru raportarea amenințărilor din comunicările electronice.",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-31",
       "method": "gemini_vision_pdf_pages"
     }
   ],

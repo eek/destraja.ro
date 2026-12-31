@@ -182,5 +182,32 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-11-24T15:05:08.589Z",
+    "checkedAt": "2026-12-31T11:33:27.983Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "Sunt anulate contractele vechi de vânzare fără notar?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Proiectul anulează retroactiv contractele obișnuite de vânzare încheiate fără notar.",
+            "said": "proiectul invalidează retroactiv contractele obișnuite de vânzare, impune mersul la notar chiar și pentru un caiac sau un motor electric second-hand"
+          },
+          {
+            "model": "codex",
+            "says": "Contractele private vechi rămân valabile, legea nu e retroactivă, dar cine deține bunul fără act notarial riscă de acum amendă și confiscare.",
+            "said": "art. 22 nu rezolvă situația bunurilor cumpărate anterior prin contracte private valabile: sancționarea deținerii ulterioare nu este automat retroactivă"
+          }
+        ],
+        "text": "Art. 6 alin. (4) doar refuză înscrisurilor private valoarea de dovadă a provenienței „în sensul prezentei legi”, fără să le anuleze, iar art. 22 lasă faptele anterioare sub legea veche. Are dreptate ChatGPT.",
+        "article": "art. 6 alin. (4)",
+        "quote": "Înscrisurile sub semnătură privată neautentificate nu constituie documente de proveniență în sensul prezentei legi."
+      }
+    ]
+  }
 }

@@ -1,10 +1,11 @@
 {
   "slug": "plx-717-2026",
   "billId": "PL-x 717/2026",
-  "updatedAt": "2026-11-27T09:09:25.502Z",
+  "updatedAt": "2026-12-31T08:48:24.535Z",
   "plan": [
     "initiator",
-    "senat"
+    "senat",
+    "camera"
   ],
   "versions": [
     {
@@ -22,7 +23,8 @@
         "codex": 6
       },
       "method": "whole-text-v1",
-      "agyModel": "gemini-4-neon-high"
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
     },
     {
       "key": "senat",
@@ -39,7 +41,26 @@
         "codex": 5
       },
       "method": "whole-text-v1",
-      "agyModel": "gemini-4-neon-high"
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
+    },
+    {
+      "key": "camera",
+      "label": "Forma adoptată de Cameră",
+      "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl717_cd717_26.pdf",
+      "source": "cdep.ro",
+      "riskScore": 6.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Ridesharing: cel mult o mașină închiriată sau în comodat pentru fiecare operator",
+      "summaryTlDr": "Firmele de ridesharing care lucrează cu mai multe mașini închiriate sau împrumutate pierd dreptul de a le folosi la 6 luni după intrarea legii în vigoare, chiar dacă au autorizări plătite pe perioade mai lungi. Odată cu ele, pot rămâne fără mașină de lucru și șoferii lor.",
+      "scores": {
+        "agy": 7,
+        "claude": 6,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
     }
   ],
   "changes": [
@@ -155,6 +176,146 @@
         "prompt": 4
       },
       "updatedAt": "2026-11-27T09:09:25.502Z"
+    },
+    {
+      "from": "senat",
+      "to": "camera",
+      "direction": "mai_riscant",
+      "headline": "Firmele de transport alternativ mai pot folosi o singură mașină închiriată sau în comodat",
+      "summary": "Inițial, doar mașinile în comodat erau limitate la una. Acum limita cuprinde și mașinile închiriate, iar copiile conforme care nu mai respectă regulile rămân valabile doar 6 luni. Actele cerute sunt însă mai clare și mai simple.",
+      "changes": [
+        {
+          "title": "Mașinile închiriate, limitate la una singură",
+          "text": "La art. 13 alin. (2), forma adoptată de senat permitea oricâte mașini închiriate. Acum operatorul poate avea una singură, închiriată sau în comodat. Sunt afectate firmele cu flote închiriate și șoferii lor.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 13 alin. (2)",
+          "before": "numai pentru autoturismele deținute în proprietate, închiriere sau pentru un singur autoturism deținut în baza unui contract de comodat.",
+          "after": "numai pentru autoturismele deținute în proprietate, leasing financiar sau pentru un singur autoturism în cazul în care acesta este utilizat în baza unui contract de comodat sau închiriere.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Copiile conforme vechi mai sunt valabile doar 6 luni",
+          "text": "Art. II îi prinde pe operatorii care au deja copii conforme, dar nu mai îndeplinesc noile condiții: le pierd după 6 luni de la intrarea în vigoare. Inițial, proiectul nu spunea ce se întâmplă cu ele.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. II",
+          "before": null,
+          "after": "Copiile conforme eliberate operatorilor de transport alternativ, care nu mai îndeplinesc condițiile de autorizare potrivit prezentei legi, își mențin valabilitatea 6 luni după momentul intrării în vigoare a prezentei legi.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Doar leasingul financiar mai este menționat",
+          "text": "Alin. (2) și (3) ale art. 13 vorbesc acum doar despre leasing financiar. Inițial, alin. (3) privind leasingul nu era modificat. Mașinile în leasing operațional pot fi excluse sau tratate ca închiriate.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 13 alin. (2) și (3)",
+          "before": null,
+          "after": "Pentru autoturismele deținute în temeiul unui contract de leasing financiar de către operatorul de transport alternativ autorizat, copia conformă a autorizației pentru transportul alternativ se eliberează indiferent unde sunt înmatriculate acestea.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Comodatul nu mai trebuie autentificat",
+          "text": "La art. 13 alin. (1) lit. d), contractul de comodat nu mai este cerut în formă autentificată. Operatorul depune contractul în copie, fără această obligație.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 13 alin. (1) lit. d)",
+          "before": "d) contractul de comodat în formă autentificată.",
+          "after": "d) contractul de închiriere a autoturismului sau contractul de comodat, după caz.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Contractul de închiriere revine printre actele cerute",
+          "text": "Inițial, lit. d) cerea doar contractul de comodat, deși închirierea era permisă. Acum se depune contractul de închiriere sau cel de comodat, după caz, iar neclaritatea dispare.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. 13 alin. (1) lit. d)",
+          "before": "d) contractul de comodat în formă autentificată.",
+          "after": "d) contractul de închiriere a autoturismului sau contractul de comodat, după caz.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Operatorul poate folosi o singură mașină închiriată sau în comodat",
+            "major": true,
+            "article": "art. 13 alin. (2)"
+          },
+          {
+            "text": "Șoferii de pe celelalte mașini închiriate sau în comodat își pot pierde venitul",
+            "major": true,
+            "article": "art. 13 alin. (2)"
+          },
+          {
+            "text": "Copiile conforme deja eliberate, neconforme cu noile reguli, expiră după 6 luni",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Nu se prevede restituirea tarifului plătit pentru perioada de valabilitate pierdută",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Mașinile în leasing operațional pot fi excluse sau limitate la una",
+            "major": true,
+            "article": "art. 13 alin. (2) și (3)"
+          },
+          {
+            "text": "Limitarea închirierii nu este justificată în expunerea de motive",
+            "major": false,
+            "article": "art. 13 alin. (2)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Mașinile în proprietate sau leasing financiar nu sunt limitate ca număr",
+            "major": true,
+            "article": "art. 13 alin. (2)"
+          },
+          {
+            "text": "Contractul de comodat nu mai este cerut în formă autentificată",
+            "major": true,
+            "article": "art. 13 alin. (1) lit. d)"
+          },
+          {
+            "text": "Actele cerute sunt clare: contract de închiriere sau de comodat, după caz",
+            "major": false,
+            "article": "art. 13 alin. (1) lit. d)"
+          },
+          {
+            "text": "Operatorii afectați au 6 luni să se adapteze noilor condiții",
+            "major": false,
+            "article": "art. II"
+          },
+          {
+            "text": "Mașinile în leasing financiar primesc copie conformă indiferent unde sunt înmatriculate",
+            "major": false,
+            "article": "art. 13 alin. (3)"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 8,
+        "removed": 5,
+        "same": 0.11
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "9e219cb6d8f9e5ac",
+        "b": "1b042d2b60667823",
+        "findings": "fc114b12ae885301",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-31T08:48:24.535Z"
     }
   ]
 }

@@ -15,7 +15,7 @@
     "inForce": "2025-12-31",
     "portalId": 306203
   },
-  "updatedAt": "2026-12-21T14:37:08.232Z",
+  "updatedAt": "2026-12-31T07:39:58.051Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "ordonanta",
@@ -25,18 +25,33 @@
     "memoSupplied": 57454,
     "marker": "SF-56227EC3"
   },
+  "promptVersion": "634ff22e",
   "baseline": {
     "method": "baseline-v2",
+    "file": "data/baseline/oug-90-2025.json",
     "form": "ordonanta",
-    "included": false,
-    "reason": "legislatie.just.ro nu a răspuns: fără răspuns în 45 s"
+    "textHash": "56227ec38ee24894",
+    "fetchedAt": "2026-12-23T18:59:22.109Z",
+    "acts": 9,
+    "actsFound": 9,
+    "actsRepealed": 0,
+    "articlesFound": 12,
+    "articlesShown": 12,
+    "before": "2025-12-31",
+    "articlesChanged": 0,
+    "articleCap": 8000,
+    "articlesCut": 0,
+    "chars": 33024,
+    "truncated": false,
+    "included": true,
+    "key": "a1bcde82548ae818"
   },
   "consensus": {
-    "riskScore": 5.7,
+    "riskScore": 6,
     "riskLevel": "yellow",
-    "plainTitle": "Bani pentru ieșirea persoanelor cu dizabilități din centre, plus mașini de stat mai scumpe, salarii înghețate la TVR și Radio și chirii MAE fără licitație",
-    "summaryTlDr": "Partea despre dizabilitate e în mare favorabilă oamenilor, dar repunerea prestațiilor suspendate rămâne la latitudinea DGASPC («pot fi revocate») și e posibilă doar dacă noul certificat nu a fost emis. Ordonanța e un «tren» legislativ: îngheață salariile de la TVR și Radio, deschide ușa mașinilor de stat scumpe și închirierilor MAE fără licitație, sub pretextul urgenței PNRR.",
-    "citizenOneLiner": "Finanțează ieșirea persoanelor cu dizabilități din centre până la 30.06.2026, permite repunerea prestațiilor suspendate și strecoară schimbări la mașini de stat, MAE, TVR și Radio.",
+    "plainTitle": "Ajutoare condiționate pentru adulții cu dizabilități, plus nouă legi fără legătură",
+    "summaryTlDr": "Adulții cu handicap grav sau accentuat aflați la un asistent personal profesionist pierd alocația lunară dacă au venituri peste salariul minim brut. Ordonanța aduce și sprijin real pentru ieșirea din centre, dar îl amestecă cu modificări la nouă legi din alte domenii.",
+    "citizenOneLiner": "Taie alocația de îngrijire adulților cu dizabilități cu venituri peste salariul minim, dă bani celor care ies din centre și schimbă nouă legi din alte domenii.",
     "unrelated": {
       "flaggedBy": [
         "agy",
@@ -48,17 +63,17 @@
         "claude",
         "codex"
       ],
-      "mainSubject": "Dezinstituționalizarea și drepturile persoanelor adulte cu dizabilități (Legea 448/2006, Legea 292/2011, ținta PNRR 383)",
+      "mainSubject": "Dezinstituționalizarea și protecția persoanelor adulte cu dizabilități (ținta 383 din PNRR)",
       "items": [
         {
-          "key": "lege-141-2025",
-          "act": "Legea nr. 141/2025 privind unele măsuri fiscal-bugetare",
-          "actSlug": "lege-141-2025",
-          "article": "Art. XIV",
-          "what": "În 2026, salariile angajaților SRR și SRTV nu se compensează și nu se indexează nici cu indicele prețurilor de consum, nici cu rata medie anuală a inflației.",
-          "why": "Măsură de austeritate salarială pentru radioul și televiziunea publică, fără legătură cu persoanele cu dizabilități.",
+          "key": "lege-126-1995",
+          "act": "Legea nr. 126/1995 privind regimul materiilor explozive",
+          "actSlug": "lege-126-1995",
+          "article": "Art. V",
+          "what": "Permite persoanelor fizice să dețină și să utilizeze mijloace de stingere a incendiilor care conțin articole pirotehnice din categoria P1, fără să fie pirotehnicieni autorizați.",
+          "why": "Ține de regimul articolelor pirotehnice și de apărarea împotriva incendiilor, nu de protecția persoanelor cu dizabilități.",
           "inTitle": false,
-          "quote": "În anul 2026, salariile angajaților Societății Române de Radiodifuziune și ai Societății Române de Televiziune nu se compensează și nu se indexează",
+          "quote": "mijloacele tehnice de apărare împotriva incendiilor care conțin articolele pirotehnice din categoria P1 necesare declanșării acestora în mod automat",
           "models": [
             "claude",
             "agy",
@@ -67,58 +82,13 @@
         },
         {
           "key": "og-80-2001",
-          "act": "Ordonanța Guvernului nr. 80/2001 privind stabilirea unor normative de cheltuieli pentru autoritățile administrației publice și instituțiile publice",
+          "act": "Ordonanța Guvernului nr. 80/2001 privind unele normative de cheltuieli pentru autorități și instituții publice",
           "actSlug": "og-80-2001",
           "article": "Art. VI",
-          "what": "Guvernul poate aproba prin memorandum, la cererea ordonatorilor principali de credite, autoturisme de serviciu cu peste 1.600 cm³ și/sau mai scumpe de 23.000 euro cu TVA, fără un plafon nou.",
-          "why": "Normativele de cheltuieli pentru mașinile instituțiilor nu au legătură cu dezinstituționalizarea.",
+          "what": "Guvernul poate aproba prin memorandum cumpărarea de autoturisme peste 1.600 cm³ și/sau peste 23.000 de euro cu TVA, la cererea fundamentată a ordonatorilor principali de credite. Textul nu fixează un nou plafon.",
+          "why": "Privește mașinile cumpărate de instituțiile publice, nu serviciile pentru adulții cu dizabilități.",
           "inTitle": false,
           "quote": "Guvernul poate aproba, prin memorandum, achiziția de autoturisme cu o capacitate cilindrică mai mare de 1.600 cm^3",
-          "models": [
-            "claude",
-            "agy",
-            "codex"
-          ]
-        },
-        {
-          "key": "oug-57-2019",
-          "act": "Ordonanța de urgență a Guvernului nr. 57/2019 privind Codul administrativ",
-          "actSlug": "oug-57-2019",
-          "article": "Art. XI și Art. XII",
-          "what": "MAE încasează 50% din chiriile imobilelor statului din străinătate pentru reparații. Le poate închiria integral sau parțial după norme aprobate prin ordin comun MAE–MF, prin derogare de la art. 334–346 (procedura de licitație).",
-          "why": "Administrarea patrimoniului diplomatic din străinătate nu ține de protecția persoanelor cu dizabilități.",
-          "inTitle": false,
-          "quote": "Prin excepție de la prevederile alin. (3) și (4), Ministerul Afacerilor Externe are dreptul să încaseze 50% din cuantumul chiriei stabilite prin contractul de închiriere.",
-          "models": [
-            "claude",
-            "agy",
-            "codex"
-          ]
-        },
-        {
-          "key": "legea-serviciului-public-de-alimentare-cu-energie-termica-nr-325-2006",
-          "act": "Legea serviciului public de alimentare cu energie termică nr. 325/2006",
-          "actSlug": null,
-          "article": "Art. VIII",
-          "what": "Suspendă până la 31.12.2026 amenda pentru nemontarea repartitoarelor de costuri pentru căldură (art. 47 alin. 3).",
-          "why": "Termoficarea și sancțiunile pentru consumatori nu au legătură cu persoanele cu dizabilități.",
-          "inTitle": false,
-          "quote": "Se suspendă aplicarea prevederilor art. 47 alin. (3) din Legea serviciului public de alimentare cu energie termică nr. 325/2006",
-          "models": [
-            "claude",
-            "agy",
-            "codex"
-          ]
-        },
-        {
-          "key": "lege-126-1995",
-          "act": "Legea nr. 126/1995 privind regimul materiilor explozive",
-          "actSlug": "lege-126-1995",
-          "article": "Art. V",
-          "what": "Persoanele fizice pot deține și folosi dispozitive automate de stingere a incendiilor care conțin articole pirotehnice P1, conform instrucțiunilor producătorului.",
-          "why": "Regimul pirotehnic și apărarea împotriva incendiilor nu țin de subiectul dizabilității.",
-          "inTitle": false,
-          "quote": "mijloacele tehnice de apărare împotriva incendiilor care conțin articolele pirotehnice din categoria P1 necesare declanșării acestora în mod automat, pot fi deținute și utilizate de persoane fizice",
           "models": [
             "claude",
             "agy",
@@ -130,10 +100,40 @@
           "act": "Legea nr. 146/2021 privind monitorizarea electronică în cadrul unor proceduri judiciare și execuțional penale",
           "actSlug": "lege-146-2021",
           "article": "Art. VII",
-          "what": "Prelungește până la 31.12.2026 sistemul-pilot de brățări electronice. Se aplică ordinelor de protecție (din 1.10.2022), controlului judiciar și arestului la domiciliu (din 1.10.2024).",
-          "why": "Procedura penală și monitorizarea electronică nu au legătură cu protecția persoanelor cu dizabilități.",
+          "what": "Prelungește sistemul-pilot de monitorizare electronică până cel mai târziu la 31 decembrie 2026, pentru toate cele patru categorii de cazuri de la art. 1 alin. (2) lit. a)-d).",
+          "why": "Ține de justiția penală și de ordinea publică, nu de asistența socială.",
           "inTitle": false,
-          "quote": "Monitorizarea electronică se aplică, în sistem-pilot, cazurilor prevăzute la art. 1 alin. (2) lit. a) și b), începând cu data de 1 octombrie 2024 până cel mai târziu la data de 31 decembrie 2026.",
+          "quote": "Monitorizarea electronică se aplică, în sistem-pilot, cazurilor prevăzute la art. 1 alin. (2) lit. a) și b)",
+          "models": [
+            "claude",
+            "agy",
+            "codex"
+          ]
+        },
+        {
+          "key": "legea-serviciului-public-de-alimentare-cu-energie-termica-nr-325-2006",
+          "act": "Legea serviciului public de alimentare cu energie termică nr. 325/2006",
+          "actSlug": null,
+          "article": "Art. VIII",
+          "what": "Suspendă până la 31 decembrie 2026 art. 47 alin. (3), adică amenda pentru lipsa sistemelor de repartizare a costurilor cu energia termică.",
+          "why": "Privește consumatorii de energie termică și o amendă contravențională, nu dezinstituționalizarea.",
+          "inTitle": false,
+          "quote": "Se suspendă aplicarea prevederilor art. 47 alin. (3) din Legea serviciului public de alimentare cu energie termică nr. 325/2006",
+          "models": [
+            "claude",
+            "agy",
+            "codex"
+          ]
+        },
+        {
+          "key": "legea-societatii-nationale-de-cruce-rosie-din-romania-nr-139-1995",
+          "act": "Legea Societății Naționale de Cruce Roșie din România nr. 139/1995",
+          "actSlug": null,
+          "article": "Art. IX (și art. XV)",
+          "what": "Timbrul Crucii Roșii de 1% rămâne datorat numai pentru biletele la evenimente sportive. Concertele, festivalurile, spectacolele și filmele la cinema ies de sub obligație, cu excepția biletelor puse în vânzare anterior.",
+          "why": "Este o măsură despre prețul biletelor și finanțarea Crucii Roșii, fără legătură cu centrele pentru persoane cu dizabilități.",
+          "inTitle": false,
+          "quote": "sunt obligate să perceapă un timbru al Crucii Roșii pentru fiecare bilet vândut pentru evenimente sportive",
           "models": [
             "claude",
             "agy",
@@ -142,13 +142,28 @@
         },
         {
           "key": "lege-495-2004",
-          "act": "Legea nr. 495/2004 privind salarizarea și alte drepturi bănești ale personalului din administrația centrală a Ministerului Afacerilor Externe",
+          "act": "Legea nr. 495/2004 privind salarizarea personalului Ministerului Afacerilor Externe și al misiunilor din străinătate",
           "actSlug": "lege-495-2004",
           "article": "Art. X",
-          "what": "Abrogă integral art. 44, privind indemnizația de concediu și transportul internațional al diplomaților trimiși în misiune permanentă, fără să spună ce regulă o înlocuiește.",
-          "why": "Drepturile bănești ale diplomaților nu țin de dezinstituționalizarea persoanelor cu dizabilități.",
+          "what": "Abrogă art. 44, care permitea plecarea la post de regulă numai după efectuarea concediului pe anul în curs și cerea ca, în anul încheierii misiunii, concediul să fie efectuat după misiune, cu plata în lei, în țară.",
+          "why": "Privește concediile și rotația personalului diplomatic, nu asistența socială.",
           "inTitle": false,
           "quote": "Articolul 44 din Legea nr. 495/2004 privind salarizarea și alte drepturi bănești ale personalului din administrația centrală a Ministerului Afacerilor Externe",
+          "models": [
+            "claude",
+            "agy",
+            "codex"
+          ]
+        },
+        {
+          "key": "oug-57-2019",
+          "act": "Ordonanța de urgență a Guvernului nr. 57/2019 privind Codul administrativ",
+          "actSlug": "oug-57-2019",
+          "article": "Art. XI și XII",
+          "what": "Ministerul Afacerilor Externe păstrează 50% din chiriile imobilelor statului din străinătate, pentru reparații. Regulile de închiriere se fac prin ordin comun cu Ministerul Finanțelor, prin derogare de la art. 334-346.",
+          "why": "Privește administrarea clădirilor statului din străinătate, nu persoanele cu dizabilități.",
+          "inTitle": false,
+          "quote": "Ministerul Afacerilor Externe are dreptul să încaseze 50% din cuantumul chiriei stabilite prin contractul de închiriere",
           "models": [
             "claude",
             "agy",
@@ -160,10 +175,10 @@
           "act": "Legea-cadru nr. 153/2017 privind salarizarea personalului plătit din fonduri publice",
           "actSlug": null,
           "article": "Art. XIII",
-          "what": "Misiunile diplomatice, consulatele și institutele culturale pot contracta personal local, cetățeni români sau străini, în limita bugetului. Plata netă nu poate depăși salariile în valută ale membrilor misiunii.",
-          "why": "Angajarea personalului local la ambasade nu are legătură cu persoanele cu dizabilități.",
+          "what": "Rescrie regulile prin care misiunile diplomatice, consulatele și institutele culturale contractează personal local: cu respectarea legii țării gazdă, în limita bugetului și cu plata netă plafonată la nivelul salariilor în valută ale personalului.",
+          "why": "Privește personalul contractat local în străinătate, nu serviciile sociale din România.",
           "inTitle": false,
-          "quote": "Ministerul Afacerilor Externe poate să aprobe ca misiunile diplomatice, oficiile consulare și institutele culturale românești din străinătate să contracteze, în limita bugetului aprobat",
+          "quote": "cu respectarea legislației din țara respectivă. Sumele acordate pentru activitatea prestată se stabilesc în raport cu nivelul studiilor",
           "models": [
             "claude",
             "agy",
@@ -171,74 +186,86 @@
           ]
         },
         {
-          "key": "legea-societatii-nationale-de-cruce-rosie-din-romania-nr-139-1995",
-          "act": "Legea Societății Naționale de Cruce Roșie din România nr. 139/1995",
-          "actSlug": null,
-          "article": "Art. IX și Art. XV",
-          "what": "Elimină obligația perceperii timbrului de 1% al Crucii Roșii pe biletele la evenimente culturale, concerte, festivaluri și cinema (păstrându-l doar la biletele deja puse în vânzare) și o menține exclusiv pentru manifestări sportive.",
-          "why": "Taxa pe biletele la spectacole, cinema și evenimente sportive pentru finanțarea Crucii Roșii nu are legătură cu dezinstituționalizarea persoanelor cu dizabilități.",
+          "key": "lege-141-2025",
+          "act": "Legea nr. 141/2025 privind unele măsuri fiscal-bugetare",
+          "actSlug": "lege-141-2025",
+          "article": "Art. XIV",
+          "what": "Interzice în anul 2026 compensarea și indexarea salariilor angajaților Radioului și Televiziunii publice cu indicele prețurilor de consum sau cu rata medie anuală a inflației.",
+          "why": "Este o măsură bugetară pentru angajații media publice, fără legătură cu dezinstituționalizarea.",
           "inTitle": false,
-          "quote": "Toate entitățile organizatoare ale unor programe sportive, federațiile și organizațiile sportive-asociații, cluburile sportive și fundațiile care organizează manifestări sportive sunt obligate să perceapă un timbru al Crucii Roșii pentru fiecare bilet vândut",
+          "quote": "salariile angajaților Societății Române de Radiodifuziune și ai Societății Române de Televiziune nu se compensează și nu se indexează",
           "models": [
+            "claude",
             "agy",
             "codex"
           ]
         }
       ],
-      "mentions": [
-        {
-          "key": "lege-139-1995",
-          "act": "Legea nr. 139/1995 a Societății Naționale de Cruce Roșie din România",
-          "actSlug": "lege-139-1995",
-          "article": "Art. IX și Art. XV",
-          "what": "Timbrul de 1% al Crucii Roșii se mai percepe doar la biletele pentru evenimente sportive. Biletele la concerte, spectacole, festivaluri și cinema puse în vânzare după 31.12.2025 nu mai plătesc timbrul.",
-          "why": "Taxa parafiscală pe bilete și finanțarea Crucii Roșii nu țin de dezinstituționalizare.",
-          "inTitle": false,
-          "quote": "sunt obligate să perceapă un timbru al Crucii Roșii pentru fiecare bilet vândut pentru evenimente sportive, întreceri sportive de orice fel",
-          "models": [
-            "claude"
-          ]
-        }
-      ]
+      "mentions": []
     },
-    "initiatorClaim": "Guvernul spune că trebuie atinsă urgent ținta PNRR 383 (scăderea numărului de persoane instituționalizate spre 11.500 până la 30 iunie 2026), altfel România pierde circa 1,2 miliarde euro. Mai invocă întărirea Comisiei superioare, terminologia «limba semnelor române» și o serie de nevoi administrative din alte ministere.",
-    "realityCheck": "Persoanele care ies din centre până la 30.06.2026 aduc DGASPC-ului standardul de cost al centrului de origine pentru 24 de luni (6 luni pentru vârstnicii mutați în cămine). Locuințele protejate și centrele pentru viață independentă nu mai figurează printre «centre rezidențiale», ci ca «locuire asistată în comunitate», ceea ce poate scădea statistic numărul de instituționalizați fără o schimbare reală de viață. În același act, angajații SRR/SRTV rămân în 2026 fără indexare, Crucea Roșie pierde timbrul de pe biletele culturale, iar Guvernul își acordă derogări la mașini prin memorandum și MAE la închirieri prin ordin.",
+    "initiatorClaim": "Guvernul spune că accelerează ieșirea adulților cu dizabilități din centrele rezidențiale, pentru a atinge până la 30 iunie 2026 ținta 383 din PNRR și a nu pierde circa 1,2 miliarde de euro. Celelalte măsuri sunt justificate prin eficiență administrativă, acces la cultură și disciplină bugetară.",
+    "realityCheck": "Alocația de îngrijire, acordată înainte fiecărui adult aflat la un asistent personal profesionist, depinde acum de un prag de venit, deși nota de fundamentare susține că s-a eliminat doar expresia despre cheltuielile de locuit. Adulții cu handicap grav pierd indemnizația lunară și dacă stau peste o lună într-un centru rezidențial privat sau într-o instituție rezidențială medicală unde autoritățile le asigură întreținerea, chiar parțial. Cei care ies din centre pot primi sprijin, iar plata prestațiilor nu se mai suspendă la reevaluare; banii opriți anterior se restituie însă numai în anumite condiții. Locuințele protejate și centrele pentru viață independentă nu mai figurează printre centrele rezidențiale, ceea ce poate îmbunătăți statistica fără ca oamenii de acolo să se fi mutat.",
     "affectedGroups": [
-      "Angajați & HR",
       "Justiție & Drepturi Civile",
-      "IMM & Antreprenori",
+      "Angajați & HR",
       "Proprietari & Imobiliare",
+      "IMM & Antreprenori",
       "Toți cetățenii",
-      "Sănătate & Educație",
-      "Șoferi & Auto"
+      "Sănătate & Educație"
     ],
     "senatForm": {
-      "articleRef": "Art. XVIII și Art. IV din OUG nr. 90/2025",
-      "proposalContent": "La data intrării în vigoare, deciziile/dispozițiile de suspendare a drepturilor prevăzute la art. 58 alin. (3) și (4) din Legea nr. 448/2006, emise pentru dosarele supuse reevaluării, se revocă din oficiu de emitent, iar sumele suspendate se restituie integral în luna următoare, indiferent dacă noul certificat a fost emis.",
-      "argumentation": "Textul actual spune că deciziile «pot fi» revocate și lasă restituirea banilor la discreția fiecărei DGASPC, ceea ce creează tratament inegal între persoane aflate în aceeași situație. Persoanele cu handicap nu trebuie să depindă de bunăvoința emitentului sau de o cerere pentru a-și recupera prestațiile suspendate pe durata reevaluării.",
-      "otherComments": "Solicităm și eliminarea Art. VI (mașini peste 1.600 cm³ sau 23.000 euro aprobate prin memorandum nepublicat) și a Art. XII (închirieri MAE fără licitație, prin ordin), fără legătură cu dezinstituționalizarea, precum și o fișă financiară reală pentru Art. III (nota spune 12 luni, textul 24)."
+      "articleRef": "Art. I pct. 9 – art. 46 alin. (1) Legea 448/2006",
+      "proposalContent": "(1) Pentru fiecare adult cu handicap care beneficiază de serviciul asistent personal profesionist se acordă o alocație lunară de îngrijire reprezentând cheltuieli lunare de hrană și echipament, astfel: [lit. a) și b) rămân neschimbate]. Se elimină condiția privind veniturile de până la salariul minim brut.",
+      "argumentation": "Înainte de ordonanță, alocația se acorda fiecărui adult aflat la un asistent personal profesionist. Pragul de venit o ia celor care câștigă puțin peste salariul minim și descurajează munca. Nota de fundamentare nu îl explică: susține că s-a eliminat doar expresia despre cheltuielile de locuit.",
+      "otherComments": "Propun și: restituirea prestațiilor suspendate la reevaluare inclusiv celor cu certificat nou deja emis (art. IV); publicarea memorandumurilor pentru mașini peste plafon (art. VI); mutarea în legi separate a prevederilor fără legătură cu persoanele cu dizabilități (art. V-XIV)."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
       "modelId": "gemini-4-neon-high",
-      "durationMs": 120641,
+      "durationMs": 159600,
       "sourceEndMarker": "SF-56227EC3",
-      "riskScore": 6,
-      "riskLevel": "yellow",
-      "plainTitle": "Ordonanța-omnibus de Revelion: salarii înghețate la TVR și Radio, mașini scumpe prin memorandum și reformă pe dizabilități",
-      "ceFace": "Îngheață pe 2026 indexarea salariilor la TVR și Radio, deblochează indemnizațiile de handicap suspendate, amână amenzile la repartitoare și lasă Guvernul să cumpere mașini scumpe.",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Salarii înghețate la TVR/Radio, ajutoare restrânse la dizabilități și mașini fără plafon",
+      "verdictShort": "Angajații TVR și Radio România pierd indexarea salariilor cu inflația în 2026, iar o parte dintre adulții cu dizabilități pierd alocația de îngrijire sau accesul la beneficiul de locuire, în timp ce aceeași ordonanță dă liber ministerelor să cumpere mașini peste 23.000 euro prin memorandumuri nepublicate și scoate închirierea imobilelor statului din străinătate de sub regulile licitației publice. Sub paravanul unor măsuri utile (dezinstituționalizare PNRR, restituirea prestațiilor suspendate, amânarea amenzilor la repartitoare), Guvernul înghesuie 11 acte normative din 7 domenii diferite într-o OUG adoptată pe 30 decembrie.",
+      "initiatorClaim": "Guvernul invocă urgența atingerii Țintei 383 din PNRR până la 30 iunie 2026 pentru a nu pierde circa 1,2 miliarde euro, repararea blocajelor la prestațiile persoanelor cu dizabilități și la dispozitivele antiincendiu P1, protejarea consumatorilor de termoficare și a sectorului cultural, eficientizarea activității MAE și disciplina bugetară.",
+      "realityCheck": "În realitate, ordonanța taie tăcut drepturi pentru adulții cu dizabilități: introduce plafonul salariului minim brut pentru alocația lunară la asistent personal profesionist (deși Nota de fundamentare susține fals că modificarea nu aduce alte schimbări decât eliminarea cheltuielilor de locuit), restrânge beneficiul de locuire doar la cei care ies din centre publice și extinde pierderea indemnizației de însoțitor și la centre private ori instituții medicale cu internare peste o lună. Totodată, îngheață prin OUG salariile de la SRR și SRTV în numele austerității, dar deschide o portiță fără plafon pentru achiziții auto de lux prin simple memorandumuri nepublicate și lasă MAE și Finanțele să stabilească prin ordin de ministru închirierea clădirilor statului din străinătate, derogând în bloc de la licitația publică din Codul administrativ.",
+      "blindSpotsCaught": "Trebuie semnalate patru capcane și erori grave de redactare: (1) Nota de fundamentare dezinformează la Art. I pct. 9, afirmând că s-a eliminat doar sintagma „cheltuieli lunare de locuit”, când textul introduce de fapt plafonul de venit la nivelul salariului minim brut pentru alocația de îngrijire la APP; (2) preambulul invocă urgența alinierii alocației zilnice de hrană pentru 30.000 de persoane, dar în ordonanță nu există niciun articol care să reglementeze alocația de hrană; (3) la Art. III, OUG acordă standardul de cost pe 24 de luni, deși Nota de fundamentare menționează 12 luni și conține un paragraf copiat eronat despre „institutele naționale de cercetare-dezvoltare”; (4) deși tabelul de impact indică cheltuieli de 356–372 mil. lei/an, rubrica privind fișa financiară obligatorie (art. 15 Legea nr. 500/2002) este completată cu „Nu e cazul”, iar pentru tăierea timbrului Crucii Roșii și mașinile de peste 23.000 euro nu există niciun calcul.",
+      "constitutionalityNote": "Vulnerabilități constituționale majore: (1) Art. 115 alin. (4) — lipsa unei situații extraordinare reale și a urgenței pentru cel puțin o parte din cele 11 acte normative înghesuite într-o OUG „omnibus” (mașinile scumpe prin memorandum, regulile MAE de închiriere, eliminarea timbrului Crucii Roșii); (2) Art. 136 alin. (4) și Art. 73 alin. (3) lit. m) — Art. XII derogă de la art. 334–346 din Codul administrativ și transferă regimul închirierii bunurilor proprietate publică a statului din străinătate în competența unui ordin de ministru, ocolind cerința legii organice și garanțiile licitației publice; (3) Art. 1 alin. (5) — lipsă de claritate și previzibilitate la Art. VI (derogări auto fără plafon și fără criterii, prin memorandumuri nepublicate), dublare normativă între alin. (4^2) și (7) ale art. 333 din Codul administrativ, contradicție între art. 20^2 alin. (1) și art. 20^3 alin. (4) din Legea nr. 448/2006 și lipsa fișei financiare prevăzute de art. 15 din Legea nr. 500/2002 (jurisprudența CCR pe art. 138 alin. 5); (4) Art. 115 alin. (6) și Art. 41 — afectarea prin OUG a drepturilor salariale și a negocierii colective ale angajaților SRR și SRTV.",
+      "euLawNote": "Sunt incidente direct două acte ale Uniunii Europene: (1) Regulamentul (UE) 2021/241 privind Mecanismul de redresare și reziliență (PNRR — Ținta 383 privind dezinstituționalizarea adulților cu dizabilități până la 30 iunie 2026), unde reclasificarea administrativă a locuințelor protejate și a centrelor pentru viață independentă riscă să fie evaluată de Comisia Europeană ca îndeplinire formală, nu reală, în raport și cu art. 19 din Convenția ONU (ratificată de UE prin Decizia 2010/48/CE); (2) Directiva 2013/29/UE privind punerea la dispoziție pe piață a articolelor pirotehnice, față de care Art. V corectează o restricție națională excesivă privind dispozitivele automate de stingere a incendiilor cu capse P1.",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "Angajați & HR",
+        "Proprietari & Imobiliare",
+        "IMM & Antreprenori",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Înghețare salarială țintită la TVR și Radio România (Art. XIV): salariile angajaților SRR și SRTV nu se mai compensează și nu se mai indexează cu inflația sau IPC în 2026, o intervenție directă prin OUG asupra a două servicii publice autonome, adoptată fără consultare sindicală.",
+        "Tăieri ascunse de drepturi pentru adulții cu dizabilități (Art. I pct. 2, 7, 9, 13 și Art. III alin. 3): adulții îngrijiți de un asistent personal profesionist cu venituri peste salariul minim brut pierd alocația lunară de îngrijire (1,2–1,5 ISR), deși Nota de fundamentare ascunde introducerea acestui prag; beneficiul de locuire se restrânge doar la cei care părăsesc centrele rezidențiale publice; iar indemnizația de însoțitor/prestațiile se pierd acum și în centre private sau instituții medicale unde statul asigură întreținere (chiar parțială) peste o lună.",
+        "Cec în alb pentru mașini scumpe la stat (Art. VI): prin excepție de la OG nr. 80/2001, Guvernul aprobă prin memorandum — act intern nepublicat în Monitorul Oficial — achiziția de autoturisme peste 1.600 cm³ și peste 23.000 euro, fără niciun plafon superior și fără criterii obiective.",
+        "Ocolirea licitației publice la imobilele statului din străinătate (Art. XI–XII): MAE păstrează 50% din chirii, iar prin derogare în bloc de la art. 334–346 din Codul administrativ, regulile de închiriere a proprietății publice din străinătate trec din lege organică într-un simplu ordin comun MAE–MF.",
+        "Măsuri reparatorii reale amestecate cu reclasificări contabile (Art. I pct. 5, 10–15, Art. IV–V, VIII–IX, XVIII): ordonanța repară abuzul OUG nr. 5/2025 (restituie prestațiile suspendate persoanelor cu dizabilități care au permis auto), introduce bonuri electronice de carburant, permite deținerea dispozitivelor automate antiincendiu P1, amână amenzile pentru repartitoare până la 31 decembrie 2026 și elimină timbrul Crucii Roșii de 1% de pe biletele culturale (dar scade neevaluat veniturile Crucii Roșii și lasă taxa pe biletele sportive); totodată, scoate centrele pentru viață independentă din categoria centrelor rezidențiale pentru a reduce pe hârtie numărul instituționalizaților la Ținta 383 PNRR."
+      ],
+      "senatForm": {
+        "articleRef": "Art. I pct. 9, Art. VI, Art. XII și Art. XIV",
+        "proposalContent": "Eliminarea Art. VI (achiziții de autoturisme peste 23.000 euro prin memorandum), Art. XII (derogarea de la licitația publică pentru imobilele MAE) și Art. XIV (înghețarea salariilor la SRR și SRTV), precum și eliminarea plafonului de venit al salariului minim din Art. I pct. 9 (art. 46 alin. 1 din Legea nr. 448/2006).",
+        "argumentation": "Art. VI permite achiziții auto fără plafon prin memorandumuri nepublicate (încalcă art. 1 alin. 5 Constituție). Art. XII ocolește licitația publică prin ordin de ministru (contrar art. 136 alin. 4). Art. XIV îngheață salariile SRR/SRTV fără consultare, iar Art. I pct. 9 taie alocația la APP pentru venituri peste salariul minim.",
+        "otherComments": "Cerem păstrarea măsurilor reparatorii din ordonanță (restituirea prestațiilor suspendate persoanelor cu dizabilități, bonurile electronice, dispozitivele antiincendiu P1, amânarea amenzilor la repartitoare) și solicitarea fișei financiare conform art. 15 din Legea nr. 500/2002, inclusiv impactul pentru Crucea Roșie."
+      },
+      "ceFace": "Îngheață indexarea salariilor la TVR și Radio în 2026, restrânge unele ajutoare pentru adulții cu dizabilități, dă liber instituțiilor la mașini peste 23.000 euro și amână amenzile la repartitoare.",
       "unrelatedChanges": {
-        "mainSubject": "Dezinstituționalizarea și protecția persoanelor adulte cu dizabilități (PNRR Ținta 383)",
+        "mainSubject": "Dezinstituționalizarea și protecția persoanelor adulte cu dizabilități (Ținta 383 PNRR)",
         "items": [
           {
             "key": "lege-126-1995",
             "act": "Legea nr. 126/1995 privind regimul materiilor explozive",
             "actSlug": "lege-126-1995",
             "article": "Art. V",
-            "what": "Permite persoanelor fizice să dețină și să utilizeze mijloace automate de stingere a incendiilor cu articole pirotehnice categoria P1, conform instrucțiunilor producătorului; omite însă persoanele juridice, lăsând firmele sub interdicție.",
-            "why": "Regimul articolelor pirotehnice și al stingătoarelor automate de incendiu nu are nicio legătură cu dezinstituționalizarea persoanelor adulte cu dizabilități.",
+            "what": "Permite persoanelor fizice să dețină și să utilizeze mijloace tehnice de stingere automată a incendiilor care conțin articole pirotehnice din categoria P1, corectând interdicția introdusă de Legea nr. 92/2025.",
+            "why": "Regimul materiilor explozive și al echipamentelor de stingere a incendiilor nu are nicio legătură cu protecția persoanelor cu dizabilități.",
             "inTitle": false,
             "quote": "mijloacele tehnice de apărare împotriva incendiilor care conțin articolele pirotehnice din categoria P1 necesare declanșării acestora în mod automat, pot fi deținute și utilizate de persoane fizice"
           },
@@ -247,8 +274,8 @@
             "act": "Ordonanța Guvernului nr. 80/2001 privind stabilirea unor normative de cheltuieli pentru autoritățile administrației publice și instituțiile publice",
             "actSlug": "og-80-2001",
             "article": "Art. VI",
-            "what": "Permite Guvernului să aprobe prin memorandum achiziția de autoturisme de instituții publice cu cilindree peste 1.600 cm³ și/sau preț peste 23.000 euro cu TVA, fără plafon maxim ori criterii legale.",
-            "why": "Derogările pentru achiziția de autoturisme scumpe de către instituțiile publice nu țin de reforma protecției persoanelor cu dizabilități.",
+            "what": "Permite Guvernului să aprobe prin memorandum, fără plafon maxim, achiziția de autoturisme pentru instituții publice cu motor peste 1.600 cm³ și/sau preț peste 23.000 euro cu TVA.",
+            "why": "Normativele de cheltuieli auto ale instituțiilor publice sunt complet străine de reforma dezinstituționalizării persoanelor cu dizabilități.",
             "inTitle": false,
             "quote": "Guvernul poate aproba, prin memorandum, achiziția de autoturisme cu o capacitate cilindrică mai mare de 1.600 cm^3 și/sau al căror preț poate depăși contravaloarea în lei a sumei de 23.000 de euro inclusiv T.V.A."
           },
@@ -257,8 +284,8 @@
             "act": "Legea nr. 146/2021 privind monitorizarea electronică în cadrul unor proceduri judiciare și execuțional penale",
             "actSlug": "lege-146-2021",
             "article": "Art. VII",
-            "what": "Prelungește până cel mai târziu la 31 decembrie 2026 aplicarea în sistem-pilot a monitorizării electronice cu brățări atât pentru ordinele de protecție, cât și pentru controlul judiciar și arestul la domiciliu.",
-            "why": "Sistemul informatic de monitorizare electronică judiciară și penală este un domeniu de ordine publică și justiție, străin de dezinstituționalizarea persoanelor cu dizabilități.",
+            "what": "Prelungește până cel mai târziu la 31 decembrie 2026 aplicarea în sistem-pilot a monitorizării cu brățări electronice pentru ordinele de protecție, controlul judiciar și arestul la domiciliu.",
+            "why": "Monitorizarea electronică în proceduri judiciare și execuțional penale ține de ordine publică și justiție, nu de asistența persoanelor cu dizabilități.",
             "inTitle": false,
             "quote": "Monitorizarea electronică se aplică, în primă fază, în sistem-pilot, cazurilor prevăzute la art. 1 alin. (2) lit. c) și d), începând cu data de 1 octombrie 2022 până cel mai târziu la data de 31 decembrie 2026."
           },
@@ -267,8 +294,8 @@
             "act": "Legea serviciului public de alimentare cu energie termică nr. 325/2006",
             "actSlug": null,
             "article": "Art. VIII",
-            "what": "Suspendă până la 31 decembrie 2026 aplicarea sancțiunii contravenționale (art. 47 alin. 3) pentru nemontarea sistemelor de repartizare a costurilor cu energia termică.",
-            "why": "Amânarea amenzilor pentru repartitoarele de căldură ține de serviciile publice de energie termică, fără legătură cu asistența socială pentru dizabilități.",
+            "what": "Suspendă până la 31 decembrie 2026 aplicarea amenzii contravenționale prevăzute la art. 47 alin. (3) pentru nemontarea repartitoarelor de costuri cu energia termică.",
+            "why": "Regimul termoficării și amenzile pentru repartitoarele din blocuri nu au legătură cu dezinstituționalizarea adulților cu dizabilități.",
             "inTitle": false,
             "quote": "Se suspendă aplicarea prevederilor art. 47 alin. (3) din Legea serviciului public de alimentare cu energie termică nr. 325/2006"
           },
@@ -277,18 +304,18 @@
             "act": "Legea Societății Naționale de Cruce Roșie din România nr. 139/1995",
             "actSlug": null,
             "article": "Art. IX și Art. XV",
-            "what": "Elimină obligația perceperii timbrului de 1% al Crucii Roșii pe biletele la evenimente culturale, concerte, festivaluri și cinema (păstrându-l doar la biletele deja puse în vânzare) și o menține exclusiv pentru manifestări sportive.",
-            "why": "Taxa pe biletele la spectacole, cinema și evenimente sportive pentru finanțarea Crucii Roșii nu are legătură cu dezinstituționalizarea persoanelor cu dizabilități.",
+            "what": "Elimină timbrul Crucii Roșii de 1% de pe biletele la evenimente culturale, concerte, festivaluri, spectacole și cinematografe, păstrând obligația exclusiv pentru biletele la evenimente sportive.",
+            "why": "Taxarea biletelor culturale și finanțarea Crucii Roșii țin de cultură și fiscalitate, nu de reforma protecției persoanelor cu dizabilități.",
             "inTitle": false,
-            "quote": "Toate entitățile organizatoare ale unor programe sportive, federațiile și organizațiile sportive-asociații, cluburile sportive și fundațiile care organizează manifestări sportive sunt obligate să perceapă un timbru al Crucii Roșii pentru fiecare bilet vândut"
+            "quote": "sunt obligate să perceapă un timbru al Crucii Roșii pentru fiecare bilet vândut pentru evenimente sportive, întreceri sportive de orice fel"
           },
           {
             "key": "lege-495-2004",
             "act": "Legea nr. 495/2004 privind salarizarea și alte drepturi bănești ale personalului din administrația centrală a Ministerului Afacerilor Externe și de la misiunile diplomatice, oficiile consulare și institutele culturale românești din străinătate",
             "actSlug": "lege-495-2004",
             "article": "Art. X",
-            "what": "Abrogă art. 44 privind salarizarea și concediul personalului Ministerului Afacerilor Externe din aparatul central, misiuni diplomatice, consulate și institute culturale din străinătate.",
-            "why": "Regulile de salarizare și rotație ale personalului diplomatic al MAE nu țin de protecția și dezinstituționalizarea persoanelor cu dizabilități.",
+            "what": "Abrogă art. 44, eliminând obligația ca diplomații și personalul MAE să își efectueze concediul de odihnă înainte de plecarea la post și regula efectuării concediului în țară, plătit în lei, la încheierea misiunii.",
+            "why": "Regimul concediilor și rotației personalului diplomatic al MAE nu are nicio legătură cu persoanele cu dizabilități.",
             "inTitle": false,
             "quote": "Articolul 44 din Legea nr. 495/2004 privind salarizarea și alte drepturi bănești ale personalului din administrația centrală a Ministerului Afacerilor Externe"
           },
@@ -297,228 +324,95 @@
             "act": "Ordonanța de urgență a Guvernului nr. 57/2019 privind Codul administrativ",
             "actSlug": "oug-57-2019",
             "article": "Art. XI și Art. XII",
-            "what": "Permite MAE să închirieze imobilele statului din străinătate și să păstreze 50% din chirii din 1 ianuarie 2026 pentru reparații, derogând de la regulile de licitație din art. 334-346 în favoarea unui ordin comun MAE-Finanțe.",
-            "why": "Administrarea și închirierea patrimoniului imobiliar al statului român în străinătate de către MAE nu au nicio legătură cu serviciile pentru persoanele cu dizabilități.",
+            "what": "Lasă la dispoziția MAE 50% din chiriile imobilelor statului din străinătate de la 1 ianuarie 2026 și derogă de la art. 334–346 (licitația publică), stabilind regulile de închiriere prin ordin comun MAE–MF în 90 de zile.",
+            "why": "Închirierea patrimoniului imobiliar al statului din străinătate și ocolirea Codului administrativ nu au legătură cu protecția dizabilității.",
             "inTitle": false,
-            "quote": "Prin excepție de la prevederile alin. (3) și (4), Ministerul Afacerilor Externe are dreptul să încaseze 50% din cuantumul chiriei stabilite prin contractul de închiriere."
+            "quote": "Prin derogare de la prevederile art. 334 - 346 din Ordonanța de urgență a Guvernului nr. 57/2019 privind Codul administrativ"
           },
           {
             "key": "legea-cadru-nr-153-2017-privind-salarizarea-personalului-platit-din-fonduri-publice",
             "act": "Legea-cadru nr. 153/2017 privind salarizarea personalului plătit din fonduri publice",
             "actSlug": null,
             "article": "Art. XIII",
-            "what": "Permite MAE să aprobe contractarea de personal local la misiuni diplomatice, consulate și institute culturale din străinătate, fără afectarea schemei de personal, cu remunerație netă plafonată la salariile în valută ale diplomaților.",
-            "why": "Angajarea și remunerarea personalului local la ambasadele și consulatele României nu țin de dezinstituționalizarea persoanelor cu dizabilități.",
+            "what": "Permite MAE să aprobe misiunilor diplomatice, consulatelor și ICR angajarea de personal pe plan local fără afectarea schemei de personal și a fondului de salarii, cu plafon net la nivelul salariilor în valută ale diplomaților.",
+            "why": "Contractarea personalului local la ambasade, consulate și institute culturale este o chestiune de administrare a MAE, străină de domeniul dizabilității.",
             "inTitle": false,
-            "quote": "Ministerul Afacerilor Externe poate să aprobe ca misiunile diplomatice, oficiile consulare și institutele culturale românești din străinătate să contracteze, în limita bugetului aprobat, fără afectarea schemei de personal aprobate activității de bază"
+            "quote": "Ministerul Afacerilor Externe poate să aprobe ca misiunile diplomatice, oficiile consulare și institutele culturale românești din străinătate să contracteze, în limita bugetului aprobat, fără afectarea schemei de personal"
           },
           {
             "key": "lege-141-2025",
             "act": "Legea nr. 141/2025 privind unele măsuri fiscal-bugetare",
             "actSlug": "lege-141-2025",
             "article": "Art. XIV",
-            "what": "Îngheață pe tot anul 2026 salariile angajaților Societății Române de Radiodifuziune și ai Societății Române de Televiziune, interzicând compensarea sau indexarea cu inflația și indicele prețurilor de consum.",
-            "why": "Înghețarea salarială a angajaților televiziunii și radioului public nu are nicio legătură cu reforma protecției persoanelor adulte cu dizabilități.",
+            "what": "Interzice în anul 2026 compensarea sau indexarea salariilor angajaților Societății Române de Radiodifuziune și ai Societății Române de Televiziune cu inflația ori cu indicele prețurilor de consum.",
+            "why": "Înghețarea salariilor din radioul și televiziunea publică este o măsură fiscal-bugetară fără nicio legătură cu dizabilitățile.",
             "inTitle": false,
             "quote": "În anul 2026, salariile angajaților Societății Române de Radiodifuziune și ai Societății Române de Televiziune nu se compensează și nu se indexează cu indicele de creștere a prețurilor de consum și nici cu rata medie anuală a inflației."
           }
         ]
-      },
-      "verdictShort": "Angajații TVR și Radio România pierd pe tot anul 2026 indexarea salariilor cu inflația, iar Guvernul își deschide prin memorandum portița pentru cumpărarea de mașini de stat fără plafon de preț și ocolește regulile de licitație ale Codului administrativ la închirierea imobilelor MAE din străinătate. Deși conține și măsuri utile — deblocarea indemnizațiilor de handicap suspendate și amânarea amenzilor pe repartitoare —, ordonanța înghesuie 10 legi fără legătură pe 30 decembrie, cu omisiuni grave de redactare.",
-      "initiatorClaim": "Guvernul justifică ordonanța prin urgența atingerii Țintei 383 din PNRR privind dezinstituționalizarea persoanelor cu dizabilități până la 30 iunie 2026 (cu riscul pierderii a circa 1,2 miliarde euro), alături de măsuri punctuale de sprijin cultural, eficientizare la MAE, disciplină bugetară și deblocarea unor blocaje tehnice.",
-      "realityCheck": "Pe lângă măsurile reale de sprijin (restituirea prestațiilor suspendate la reevaluarea handicapului, suspendarea amenzii la repartitoare, scoaterea timbrului Crucii Roșii de pe biletele culturale), ordonanța taie indexarea cu inflația pentru angajații SRR și SRTv, lasă instituțiile să cumpere mașini peste 23.000 euro și 1.600 cm³ prin simplu memorandum nepublic și scoate chiriile MAE din străinătate de sub licitația prevăzută de Codul administrativ. În plus, pentru a bifa statistic PNRR, reclasifică locuințele protejate și centrele de viață independentă în afara centrelor rezidențiale, iar la stingătoarele automate P1 uită să scutească persoanele juridice.",
-      "affectedGroups": [
-        "Angajați & HR",
-        "Justiție & Drepturi Civile",
-        "IMM & Antreprenori",
-        "Proprietari & Imobiliare",
-        "Toți cetățenii"
-      ],
-      "keyFindings": [
-        "Angajații TVR și Radio România își pierd pe tot anul 2026 dreptul la indexarea sau compensarea salariilor cu inflația (Art. XIV), printr-o OUG guvernamentală care intervine în autonomia financiară a unor servicii publice aflate sub control parlamentar.",
-        "Persoanele cu handicap cărora li s-au suspendat prestațiile sociale în timpul reevaluării își recapătă drepturile și primesc sumele reținute în luna următoare revocării deciziei (Art. I pct. 14, Art. IV și Art. XVIII), dar mutarea locuințelor protejate și a centrelor de viață independentă în afara „centrelor rezidențiale” (Art. I pct. 10-11) scoate beneficiarii din statistica instituționalizării PNRR și îi exclude de la beneficiile directe de locuire și tranziție.",
-        "Instituțiile publice pot cumpăra autoturisme peste 1.600 cm³ și peste 23.000 euro cu TVA printr-un simplu memorandum al Guvernului, fără plafon maxim sau criterii legale (Art. VI), în timp ce MAE ocolește regulile de licitație publică din Codul administrativ (art. 334-346) pentru închirierea imobilelor statului din străinătate, înlocuindu-le cu un ordin de ministru (Art. XI-XII).",
-        "Firmele, asociațiile și instituțiile rămân interzise să dețină sau să folosească dispozitive automate de stingere a incendiilor cu capse P1: deși preambulul vizează „orice persoană fizică sau juridică”, Art. V scutește exclusiv „persoane fizice”."
-      ],
-      "blindSpotsCaught": "În preambul apare un întreg paragraf despre urgența majorării alocației zilnice de hrană pentru circa 30.000 de persoane cu dizabilități și vârstnici, însă în articolele ordonanței nu există nicio prevedere pe acest subiect. De asemenea, Nota de fundamentare conține un fragment copiat dintr-un alt proiect despre „institutele naționale de cercetare-dezvoltare”, indică 12 luni pentru menținerea standardului de cost deși Art. III acordă 24 de luni, iar Art. XI introduce două alineate (4^2 și 7) care dublează aceeași regulă privind reținerea a 50% din chiriile MAE.",
-      "constitutionalityNote": "Ordonanța încalcă art. 115 alin. (4) din Constituție prin lipsa situației extraordinare pentru mai multe modificări fără legătură (achiziția de mașini peste plafon, timbrul Crucii Roșii, chiriile MAE) și prin tehnica „ordonanței-omnibus” adoptate pe 30 decembrie după o consultare formală de Crăciun (24-28 decembrie). Ridică probleme serioase pe art. 115 alin. (6) și art. 31 alin. (5) (afectarea autonomiei și drepturilor salariale ale angajaților SRR și SRTv, servicii sub control parlamentar), art. 136 alin. (4) (scoaterea închirierii bunurilor proprietate publică de sub regulile legale de licitație din Codul administrativ printr-un ordin de ministru) și art. 1 alin. (5) privind calitatea și previzibilitatea legii (absența oricărui plafon la Art. VI, omisiunea persoanelor juridice la Art. V și dublarea alineatelor la Art. XI).",
-      "euLawNote": "Pe componenta principală, ordonanța urmărește atingerea Țintei 383 din PNRR (reducerea numărului de persoane instituționalizate până la 30 iunie 2026) și alinierea la art. 19 din Convenția ONU privind drepturile persoanelor cu dizabilități, însă reclasificarea formală a locuințelor protejate poate fi contestată la evaluarea Comisiei Europene dacă nu produce viață independentă reală. Excluderea persoanelor juridice de la Art. V menține o restricție disproporționată față de Directiva 2013/29/UE privind punerea la dispoziție pe piață a articolelor pirotehnice P1 cu rol de siguranță la incendiu. Derogarea de la licitația publică pentru imobilele MAE (Art. XII) trebuie să respecte principiile TFUE de transparență și nediscriminare; Directivele (UE) 2018/958 și 2015/1535 (TRIS) nu sunt incidente pe reglementarea profesiilor sau serviciilor digitale.",
-      "senatForm": {
-        "articleRef": "Art. V, Art. VI, Art. XII și Art. XIV",
-        "proposalContent": "1) Eliminarea Art. VI (achiziții auto peste plafon prin memorandum) și Art. XIV (înghețarea salariilor SRR/SRTv). 2) La Art. V, includerea expresă și a persoanelor juridice pentru stingătoarele automate P1. 3) La Art. XII, menținerea regulilor de transparență și licitație din Codul administrativ pentru închirierea imobilelor MAE.",
-        "argumentation": "Art. VI permite cumpărarea de mașini de lux prin memorandum nepublic, fără plafon, în timp ce Art. XIV taie indexarea cu inflația la TVR/Radio, afectând autonomia lor (art. 31 alin. 5 Constituție). Art. XII ocolește licitația publică pentru bunurile statului (art. 136 alin. 4), iar Art. V uită firmele din scutirea pentru stingătoare automate.",
-        "otherComments": "Solicit menținerea măsurilor utile din OUG (restituirea prestațiilor de handicap suspendate la Art. IV/XVIII și suspendarea amenzilor pe repartitoare la Art. VIII) și corectarea omisiunii privind alocația zilnică de hrană pentru cei 30.000 de beneficiari, promisă în preambul dar absentă din text."
       },
       "reachedEnd": true,
       "status": "ok"
     },
     "claude": {
       "model": "claude",
-      "durationMs": 117081,
+      "modelId": "claude-opus-5-6",
+      "durationMs": 69428,
       "sourceEndMarker": "SF-56227EC3",
       "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Bani pentru ieșirea persoanelor cu dizabilități din centre, plus mașini de stat mai scumpe, salarii înghețate la TVR și Radio și chirii MAE fără licitație",
-      "ceFace": "Finanțează ieșirea persoanelor cu dizabilități din centre până la 30.06.2026, permite repunerea prestațiilor suspendate și strecoară schimbări la mașini de stat, MAE, TVR și Radio.",
-      "unrelatedChanges": {
-        "mainSubject": "Dezinstituționalizarea și drepturile persoanelor adulte cu dizabilități (Legea 448/2006, Legea 292/2011, ținta PNRR 383)",
-        "items": [
-          {
-            "key": "lege-141-2025",
-            "act": "Legea nr. 141/2025 privind unele măsuri fiscal-bugetare",
-            "actSlug": "lege-141-2025",
-            "article": "Art. XIV",
-            "what": "În 2026, salariile angajaților SRR și SRTV nu se compensează și nu se indexează nici cu indicele prețurilor de consum, nici cu rata medie anuală a inflației.",
-            "why": "Măsură de austeritate salarială pentru radioul și televiziunea publică, fără legătură cu persoanele cu dizabilități.",
-            "inTitle": false,
-            "quote": "În anul 2026, salariile angajaților Societății Române de Radiodifuziune și ai Societății Române de Televiziune nu se compensează și nu se indexează"
-          },
-          {
-            "key": "og-80-2001",
-            "act": "Ordonanța Guvernului nr. 80/2001 privind stabilirea unor normative de cheltuieli pentru autoritățile administrației publice și instituțiile publice",
-            "actSlug": "og-80-2001",
-            "article": "Art. VI",
-            "what": "Guvernul poate aproba prin memorandum, la cererea ordonatorilor principali de credite, autoturisme de serviciu cu peste 1.600 cm³ și/sau mai scumpe de 23.000 euro cu TVA, fără un plafon nou.",
-            "why": "Normativele de cheltuieli pentru mașinile instituțiilor nu au legătură cu dezinstituționalizarea.",
-            "inTitle": false,
-            "quote": "Guvernul poate aproba, prin memorandum, achiziția de autoturisme cu o capacitate cilindrică mai mare de 1.600 cm^3"
-          },
-          {
-            "key": "oug-57-2019",
-            "act": "Ordonanța de urgență a Guvernului nr. 57/2019 privind Codul administrativ",
-            "actSlug": "oug-57-2019",
-            "article": "Art. XI și Art. XII",
-            "what": "MAE încasează 50% din chiriile imobilelor statului din străinătate pentru reparații. Le poate închiria integral sau parțial după norme aprobate prin ordin comun MAE–MF, prin derogare de la art. 334–346 (procedura de licitație).",
-            "why": "Administrarea patrimoniului diplomatic din străinătate nu ține de protecția persoanelor cu dizabilități.",
-            "inTitle": false,
-            "quote": "Prin excepție de la prevederile alin. (3) și (4), Ministerul Afacerilor Externe are dreptul să încaseze 50% din cuantumul chiriei stabilite prin contractul de închiriere."
-          },
-          {
-            "key": "lege-139-1995",
-            "act": "Legea nr. 139/1995 a Societății Naționale de Cruce Roșie din România",
-            "actSlug": "lege-139-1995",
-            "article": "Art. IX și Art. XV",
-            "what": "Timbrul de 1% al Crucii Roșii se mai percepe doar la biletele pentru evenimente sportive. Biletele la concerte, spectacole, festivaluri și cinema puse în vânzare după 31.12.2025 nu mai plătesc timbrul.",
-            "why": "Taxa parafiscală pe bilete și finanțarea Crucii Roșii nu țin de dezinstituționalizare.",
-            "inTitle": false,
-            "quote": "sunt obligate să perceapă un timbru al Crucii Roșii pentru fiecare bilet vândut pentru evenimente sportive, întreceri sportive de orice fel"
-          },
-          {
-            "key": "legea-serviciului-public-de-alimentare-cu-energie-termica-nr-325-2006",
-            "act": "Legea serviciului public de alimentare cu energie termică nr. 325/2006",
-            "actSlug": null,
-            "article": "Art. VIII",
-            "what": "Suspendă până la 31.12.2026 amenda pentru nemontarea repartitoarelor de costuri pentru căldură (art. 47 alin. 3).",
-            "why": "Termoficarea și sancțiunile pentru consumatori nu au legătură cu persoanele cu dizabilități.",
-            "inTitle": false,
-            "quote": "Se suspendă aplicarea prevederilor art. 47 alin. (3) din Legea serviciului public de alimentare cu energie termică nr. 325/2006"
-          },
-          {
-            "key": "lege-126-1995",
-            "act": "Legea nr. 126/1995 privind regimul materiilor explozive",
-            "actSlug": "lege-126-1995",
-            "article": "Art. V",
-            "what": "Persoanele fizice pot deține și folosi dispozitive automate de stingere a incendiilor care conțin articole pirotehnice P1, conform instrucțiunilor producătorului.",
-            "why": "Regimul pirotehnic și apărarea împotriva incendiilor nu țin de subiectul dizabilității.",
-            "inTitle": false,
-            "quote": "mijloacele tehnice de apărare împotriva incendiilor care conțin articolele pirotehnice din categoria P1 necesare declanșării acestora în mod automat, pot fi deținute și utilizate de persoane fizice"
-          },
-          {
-            "key": "lege-146-2021",
-            "act": "Legea nr. 146/2021 privind monitorizarea electronică în cadrul unor proceduri judiciare și execuțional penale",
-            "actSlug": "lege-146-2021",
-            "article": "Art. VII",
-            "what": "Prelungește până la 31.12.2026 sistemul-pilot de brățări electronice. Se aplică ordinelor de protecție (din 1.10.2022), controlului judiciar și arestului la domiciliu (din 1.10.2024).",
-            "why": "Procedura penală și monitorizarea electronică nu au legătură cu protecția persoanelor cu dizabilități.",
-            "inTitle": false,
-            "quote": "Monitorizarea electronică se aplică, în sistem-pilot, cazurilor prevăzute la art. 1 alin. (2) lit. a) și b), începând cu data de 1 octombrie 2024 până cel mai târziu la data de 31 decembrie 2026."
-          },
-          {
-            "key": "lege-495-2004",
-            "act": "Legea nr. 495/2004 privind salarizarea și alte drepturi bănești ale personalului din administrația centrală a Ministerului Afacerilor Externe",
-            "actSlug": "lege-495-2004",
-            "article": "Art. X",
-            "what": "Abrogă integral art. 44, privind indemnizația de concediu și transportul internațional al diplomaților trimiși în misiune permanentă, fără să spună ce regulă o înlocuiește.",
-            "why": "Drepturile bănești ale diplomaților nu țin de dezinstituționalizarea persoanelor cu dizabilități.",
-            "inTitle": false,
-            "quote": "Articolul 44 din Legea nr. 495/2004 privind salarizarea și alte drepturi bănești ale personalului din administrația centrală a Ministerului Afacerilor Externe"
-          },
-          {
-            "key": "legea-cadru-nr-153-2017-privind-salarizarea-personalului-platit-din-fonduri-publice",
-            "act": "Legea-cadru nr. 153/2017 privind salarizarea personalului plătit din fonduri publice",
-            "actSlug": null,
-            "article": "Art. XIII",
-            "what": "Misiunile diplomatice, consulatele și institutele culturale pot contracta personal local, cetățeni români sau străini, în limita bugetului. Plata netă nu poate depăși salariile în valută ale membrilor misiunii.",
-            "why": "Angajarea personalului local la ambasade nu are legătură cu persoanele cu dizabilități.",
-            "inTitle": false,
-            "quote": "Ministerul Afacerilor Externe poate să aprobe ca misiunile diplomatice, oficiile consulare și institutele culturale românești din străinătate să contracteze, în limita bugetului aprobat"
-          }
-        ]
-      },
-      "verdictShort": "Partea despre dizabilitate e în mare favorabilă oamenilor, dar repunerea prestațiilor suspendate rămâne la latitudinea DGASPC («pot fi revocate»). Ordonanța e un «tren» legislativ: îngheață salariile de la TVR și Radio, deschide ușa mașinilor de stat scumpe și închirierilor MAE fără licitație, sub pretextul urgenței PNRR.",
-      "initiatorClaim": "Guvernul spune că trebuie atinsă urgent ținta PNRR 383 (scăderea numărului de persoane instituționalizate spre 11.500 până la 30 iunie 2026), altfel România pierde circa 1,2 miliarde euro. Mai invocă întărirea Comisiei superioare, terminologia «limba semnelor române» și o serie de nevoi administrative din alte ministere.",
-      "realityCheck": "Persoanele care ies din centre până la 30.06.2026 aduc DGASPC-ului standardul de cost al centrului de origine pentru 24 de luni (6 luni pentru vârstnicii mutați în cămine). Locuințele protejate și centrele pentru viață independentă nu mai figurează printre «centre rezidențiale», ci ca «locuire asistată în comunitate», ceea ce poate scădea statistic numărul de instituționalizați fără o schimbare reală de viață. În același act, angajații SRR/SRTV rămân în 2026 fără indexare, Crucea Roșie pierde timbrul de pe biletele culturale, iar Guvernul își acordă derogări la mașini prin memorandum și MAE la închirieri prin ordin.",
+      "plainTitle": "Ajutoare condiționate pentru adulții cu dizabilități, plus nouă legi fără legătură",
+      "verdictShort": "Adulții cu handicap grav sau accentuat aflați la un asistent personal profesionist pierd alocația lunară dacă au venituri peste salariul minim brut. Ordonanța aduce și sprijin real pentru ieșirea din centre, dar îl amestecă cu modificări la nouă legi din alte domenii.",
+      "initiatorClaim": "Guvernul spune că accelerează ieșirea adulților cu dizabilități din centrele rezidențiale, pentru a atinge până la 30 iunie 2026 ținta 383 din PNRR și a nu pierde circa 1,2 miliarde de euro. Celelalte măsuri sunt justificate prin eficiență administrativă, acces la cultură și disciplină bugetară.",
+      "realityCheck": "Alocația de îngrijire, acordată înainte fiecărui adult aflat la un asistent personal profesionist, depinde acum de un prag de venit, deși nota de fundamentare susține că s-a eliminat doar expresia despre cheltuielile de locuit. Cei care ies din centre primesc sprijin, iar plata prestațiilor nu se mai suspendă la reevaluare; banii opriți anterior se restituie însă numai în anumite condiții. Locuințele protejate și centrele pentru viață independentă nu mai figurează printre centrele rezidențiale, ceea ce poate îmbunătăți statistica fără ca oamenii de acolo să se fi mutat.",
+      "blindSpotsCaught": "Art. XII derogă de la art. 334-346 din Codul administrativ, dar nu și de la art. 333 alin. (5), care cere licitație publică la închirierea bunurilor proprietate publică; rămâne neclar dacă ministerul poate închiria fără licitație. Preambulul invocă urgența alocației de hrană pentru circa 30.000 de persoane, însă niciun articol nu o reglementează. Nota de fundamentare vorbește într-un loc de 12 luni de finanțare după ieșirea din centru, iar art. III prevede 24. Proiectul a fost publicat între 24 și 28 decembrie 2025, trimis asociațiilor autorităților locale pe 29 decembrie și adoptat pe 30 decembrie.",
+      "constitutionalityNote": "Urgența este explicată concret pentru ținta PNRR, dar mult mai slab pentru mașinile instituțiilor, chiriile din străinătate sau concediile diplomaților, ceea ce ridică probleme față de art. 115 alin. (4). Condiționarea alocației de îngrijire de venit poate fi contestată prin art. 115 alin. (6), care interzice ordonanțelor de urgență să afecteze drepturi constituționale, raportat la protecția specială a persoanelor cu handicap din art. 50. Pragul se aplică plăților viitoare, deci nu este retroactiv în sens strict, dar îi lovește fără tranziție pe beneficiarii existenți. Trimiterile neclare și necorelarea de la art. XII ating cerința de claritate din art. 1 alin. (5), iar amestecul de domenii ridică o problemă de unitate a reglementării.",
+      "euLawNote": "Pentru art. V este relevantă Directiva 2013/29/UE privind articolele pirotehnice, care nu permite punerea la dispoziție a articolelor din categoria P1 persoanelor sub 18 ani. Noua excepție vorbește despre „persoane fizice” fără să menționeze vârsta, deci trebuie aplicată împreună cu această limită. Ținta 383 ține de angajamentele României din Mecanismul de redresare și reziliență: contează reducerea reală a numărului de persoane instituționalizate, nu doar reclasificarea serviciilor.",
       "affectedGroups": [
         "Justiție & Drepturi Civile",
         "Sănătate & Educație",
         "Angajați & HR",
         "Proprietari & Imobiliare",
-        "Șoferi & Auto",
-        "IMM & Antreprenori",
         "Toți cetățenii"
       ],
       "keyFindings": [
-        "Art. IV și XVIII: persoanelor cu handicap cărora li s-au suspendat indemnizația și bugetul complementar pe durata reevaluării li se restituie banii doar dacă DGASPC revocă decizia («pot fi revocate») sau dacă persoana o cere, și numai dacă noul certificat nu a fost emis. Cine are deja certificat nou rămâne fără o regulă clară.",
-        "Art. XIV: toți angajații Societății Române de Radiodifuziune și ai Societății Române de Televiziune au în 2026 salarii neindexate și necompensate cu inflația, deci pierd putere de cumpărare.",
-        "Art. III: pentru persoanele cu dizabilități care părăsesc centrele până la 30.06.2026 se plătește standardul de cost al centrului de origine timp de 24 de luni. Nota de fundamentare spune 12 luni, iar la alin. (2), pentru persoanele mutate în comunitate fără servicii, nu e clar cine primește banii și pe ce cheltuiește.",
-        "Art. I pct. 2–3 (art. 20^2 și 20^3): beneficiul de locuire (un salariu minim brut lunar) și cel de tranziție (maximum două salarii minime) «pot» fi acordate, deci nu sunt drepturi garantate. Sunt excluși explicit cei care intră în serviciile de locuire asistată în comunitate.",
-        "Art. I pct. 15: la certificatele permanente reevaluate, dacă gradul scade, drepturile se reduc de la data noului certificat. Se abrogă art. 58^3 alin. (5).",
-        "Art. I pct. 5: persoanele cu handicap grav sau accentuat pot alege bonuri electronice de carburant sau de încărcare electrică (1.500 lei/an pentru grav, 750 lei/an pentru accentuat), inclusiv pentru mașina asistentului personal profesionist.",
-        "Art. I pct. 7 și 13: șederea într-un centru respiro peste o lună nu mai duce la pierderea prestațiilor, o corecție favorabilă.",
-        "Art. VI: autoturismele de serviciu peste 1.600 cm³ sau 23.000 euro se aprobă prin memorandum, fără plafon maxim nou și fără obligație de publicare.",
-        "Art. XI–XII: imobilele statului din străinătate se închiriază după norme aprobate prin ordin, prin derogare de la licitația publică din Codul administrativ.",
-        "Art. IX și XV: timbrul Crucii Roșii de 1% rămâne doar pe biletele sportive. Biletele culturale se ieftinesc, dar Crucea Roșie pierde venituri, fără nicio compensare."
+        "Art. I pct. 9: adulții cu handicap grav sau accentuat aflați la un asistent personal profesionist pierd alocația lunară (1,5, respectiv 1,2 din indicatorul social de referință) dacă au venituri peste salariul minim brut. Înainte, art. 46 o acorda fiecărui adult aflat în această îngrijire. Nu există o perioadă de tranziție pentru beneficiarii existenți.",
+        "Art. I pct. 7: adulții cu handicap grav din centre rezidențiale pierd indemnizația lunară și când centrul nu este public sau întreținerea plătită de autorități nu este completă. Cuvintele „publice” și „completă” au dispărut din art. 43 alin. (4) lit. b), iar excluderea cuprinde și instituțiile rezidențiale medicale, pentru șederi mai lungi de o lună.",
+        "Art. I pct. 14, art. IV și XVIII: prestațiile nu se mai suspendă în timpul reevaluării persoanelor cu handicap care au permis de conducere. Sumele oprite anterior se restituie numai dacă decizia de suspendare este revocată și noul certificat nu a fost emis; cei cu certificat nou deja emis rămân în afara acestei reguli de restituire.",
+        "Art. XIV: angajații Radioului și Televiziunii publice nu primesc în 2026 nicio compensare sau indexare a salariilor cu inflația, deci puterea lor de cumpărare scade odată cu creșterea prețurilor.",
+        "Art. I pct. 2 și 3: cine părăsește un centru public și nu merge în locuire asistată poate primi lunar un salariu minim brut pentru locuire și un beneficiu de tranziție de cel mult două salarii minime. Formularea este „pot primi”, deci textul nu garantează acordarea. Beneficiul pentru locuire era deschis înainte, în condițiile legii, tuturor persoanelor încadrate în grad grav, accentuat sau mediu.",
+        "Art. III: pentru persoanele care ies din centre până la 30 iunie 2026 se acordă 24 de luni standardul de cost al centrului de proveniență. Vârstnicii cu dizabilități mutați în cămine pentru vârstnici îl primesc numai 6 luni, iar suma intră în calculul veniturilor lor.",
+        "Art. I pct. 16: medicii de medicină generală nu mai apar printre cei care pot fi președinte, vicepreședinte sau membru propus de direcția de sănătate publică în comisiile de evaluare. Ordonanța nu spune ce se întâmplă cu cei aflați deja în comisiile județene.",
+        "Art. VI: Guvernul poate aproba prin memorandum mașini peste limitele de 1.600 cm³ și 23.000 de euro cu TVA, fără un nou plafon și fără obligația de a publica aprobarea.",
+        "Art. IX și XV: biletele la concerte, festivaluri, spectacole și filme nu mai poartă timbrul Crucii Roșii, dacă au fost puse în vânzare după intrarea în vigoare. Crucea Roșie pierde acest venit, iar nota de fundamentare nu estimează pierderea."
       ],
-      "blindSpotsCaught": "Preambulul invocă urgența alinierii alocației de hrană pentru adulți și vârstnici (circa 30.000 de persoane), dar niciun articol nu o reglementează: e lăsată unei HG viitoare, deci motivul de urgență nu are acoperire în text. Nota de fundamentare conține pasaje copiate dintr-un alt act, despre «institute naționale de cercetare-dezvoltare», și declară «Nu e cazul» pentru fișa financiară, deși estimează 356–372 milioane lei pe an. Art. 20^3 alin. (4) trimite la «beneficiul pentru locuire» în articolul despre beneficiul de tranziție, iar art. 90^1 alin. (2^1) trimite la lit. e), nemodificată. Termene de reținut: suspendarea amenzii pentru repartitoare (Art. VIII) și sistemul-pilot de monitorizare electronică (Art. VII) expiră la 31.12.2026. Consultarea publică a durat 24–28.12.2025, în perioada sărbătorilor, iar structurile asociative ale autorităților locale au fost sesizate pe 29.12, cu o zi înainte de adoptare.",
-      "constitutionalityNote": "Art. 115 alin. (4): CCR cere ca situația extraordinară să fie motivată pentru fiecare măsură. Pentru dezinstituționalizare (termen PNRR 30.06.2026) urgența e plauzibilă, dar pentru mașinile de stat, chiriile MAE sau abrogarea art. 44 din Legea 495/2004 nu e demonstrată. Art. 1 alin. (5): previzibilitatea are de suferit din cauza trimiterilor greșite, a contradicției 12/24 luni dintre notă și text și a formulării «pot fi revocate» din Art. XVIII, care lasă drepturile sociale la discreția administrației. Art. 138 alin. (5): cheltuieli de sute de milioane de lei pe an fără fișă financiară și sursă de acoperire. Art. 31 alin. (5): înghețarea salariilor la SRR/SRTV printr-o OUG are tensiuni cu autonomia serviciilor publice de radio și televiziune. Art. 136 alin. (4): derogarea de la procedura de închiriere a bunurilor proprietate publică, lăsată unui ordin de ministru, e discutabilă. Retroactivitate (art. 15 alin. 2): nu apare problematică. Art. XV păstrează regimul vechi pentru biletele deja puse în vânzare, iar Art. IV și XVIII sunt măsuri favorabile pentru situații anterioare.",
-      "euLawNote": "Directiva 2018/958 nu se aplică direct: ordonanța nu reglementează accesul la o profesie, ci compunerea unor comisii publice. Directiva 2015/1535 (TRIS): nu sunt vizate servicii digitale sau AI. Art. V schimbă însă regulile de deținere și utilizare a unor produse pirotehnice P1 armonizate prin Directiva 2013/29/UE; fiind o relaxare, riscul e mic, dar notificarea TRIS merită verificată. Ajutor de stat: standardul de cost plătit furnizorilor privați acreditați intră, de regulă, în regimul serviciilor de interes economic general, cu risc redus. PNRR: Comisia Europeană și Comitetul ONU (art. 19 CDPD, Comentariul general nr. 5) pot contesta ca dezinstituționalizare reală mutarea persoanelor în locuințe protejate reclasificate ca «locuire asistată», ceea ce poate pune în pericol chiar ținta 383 invocată.",
       "senatForm": {
-        "articleRef": "Art. XVIII și Art. IV din OUG nr. 90/2025",
-        "proposalContent": "La data intrării în vigoare, deciziile/dispozițiile de suspendare a drepturilor prevăzute la art. 58 alin. (3) și (4) din Legea nr. 448/2006, emise pentru dosarele supuse reevaluării, se revocă din oficiu de emitent, iar sumele suspendate se restituie integral în luna următoare, indiferent dacă noul certificat a fost emis.",
-        "argumentation": "Textul actual spune că deciziile «pot fi» revocate și lasă restituirea banilor la discreția fiecărei DGASPC, ceea ce creează tratament inegal între persoane aflate în aceeași situație. Persoanele cu handicap nu trebuie să depindă de bunăvoința emitentului sau de o cerere pentru a-și recupera prestațiile suspendate pe durata reevaluării.",
-        "otherComments": "Solicităm și eliminarea Art. VI (mașini peste 1.600 cm³ sau 23.000 euro aprobate prin memorandum nepublicat) și a Art. XII (închirieri MAE fără licitație, prin ordin), fără legătură cu dezinstituționalizarea, precum și o fișă financiară reală pentru Art. III (nota spune 12 luni, textul 24)."
+        "articleRef": "Art. I pct. 9 – art. 46 alin. (1) Legea 448/2006",
+        "proposalContent": "(1) Pentru fiecare adult cu handicap care beneficiază de serviciul asistent personal profesionist se acordă o alocație lunară de îngrijire reprezentând cheltuieli lunare de hrană și echipament, astfel: [lit. a) și b) rămân neschimbate]. Se elimină condiția privind veniturile de până la salariul minim brut.",
+        "argumentation": "Înainte de ordonanță, alocația se acorda fiecărui adult aflat la un asistent personal profesionist. Pragul de venit o ia celor care câștigă puțin peste salariul minim și descurajează munca. Nota de fundamentare nu îl explică: susține că s-a eliminat doar expresia despre cheltuielile de locuit.",
+        "otherComments": "Propun și: restituirea prestațiilor suspendate la reevaluare inclusiv celor cu certificat nou deja emis (art. IV); publicarea memorandumurilor pentru mașini peste plafon (art. VI); mutarea în legi separate a prevederilor fără legătură cu persoanele cu dizabilități (art. V-XIV)."
       },
-      "reachedEnd": true,
-      "status": "ok"
-    },
-    "codex": {
-      "model": "codex",
-      "durationMs": 210248,
-      "sourceEndMarker": "SF-56227EC3",
-      "riskScore": 6,
-      "riskLevel": "yellow",
-      "plainTitle": "Ajutoare pentru dizabilități, salarii fără indexare și excepții pentru cheltuielile statului",
-      "ceFace": "Schimbă ajutoarele pentru persoanele cu dizabilități, permite recuperarea unor prestații suspendate și blochează indexarea salariilor SRR/SRTV în 2026.",
+      "ceFace": "Taie alocația de îngrijire adulților cu dizabilități cu venituri peste salariul minim, dă bani celor care ies din centre și schimbă nouă legi din alte domenii.",
       "unrelatedChanges": {
-        "mainSubject": "Dezinstituționalizarea și protecția persoanelor adulte cu dizabilități",
+        "mainSubject": "Dezinstituționalizarea și protecția persoanelor adulte cu dizabilități (ținta 383 din PNRR)",
         "items": [
           {
             "key": "lege-126-1995",
             "act": "Legea nr. 126/1995 privind regimul materiilor explozive",
             "actSlug": "lege-126-1995",
             "article": "Art. V",
-            "what": "Permite persoanelor fizice să dețină și să utilizeze mijloace antiincendiu cu articole P1 pentru declanșare automată, respectând reglementările tehnice și instrucțiunile producătorului.",
-            "why": "Regimul dispozitivelor antiincendiu nu ține de dezinstituționalizare sau de protecția socială a persoanelor cu dizabilități.",
+            "what": "Permite persoanelor fizice să dețină și să utilizeze mijloace de stingere a incendiilor care conțin articole pirotehnice din categoria P1, fără să fie pirotehnicieni autorizați.",
+            "why": "Ține de regimul articolelor pirotehnice și de apărarea împotriva incendiilor, nu de protecția persoanelor cu dizabilități.",
             "inTitle": false,
             "quote": "mijloacele tehnice de apărare împotriva incendiilor care conțin articolele pirotehnice din categoria P1 necesare declanșării acestora în mod automat"
           },
           {
             "key": "og-80-2001",
-            "act": "Ordonanța Guvernului nr. 80/2001 privind stabilirea unor normative de cheltuieli pentru autoritățile administrației publice și instituțiile publice",
+            "act": "Ordonanța Guvernului nr. 80/2001 privind unele normative de cheltuieli pentru autorități și instituții publice",
             "actSlug": "og-80-2001",
             "article": "Art. VI",
-            "what": "Permite Guvernului să aprobe prin memorandum, la solicitare fundamentată, autoturisme peste 1.600 cm³ și/sau peste 23.000 euro cu TVA, fără un plafon alternativ înscris aici.",
-            "why": "Excepția privește achizițiile auto ale instituțiilor publice în general, fără legătură obligatorie cu serviciile pentru persoanele cu dizabilități.",
+            "what": "Guvernul poate aproba prin memorandum cumpărarea de autoturisme peste 1.600 cm³ și/sau peste 23.000 de euro cu TVA, la cererea fundamentată a ordonatorilor principali de credite. Textul nu fixează un nou plafon.",
+            "why": "Privește mașinile cumpărate de instituțiile publice, nu serviciile pentru adulții cu dizabilități.",
             "inTitle": false,
             "quote": "Guvernul poate aproba, prin memorandum, achiziția de autoturisme cu o capacitate cilindrică mai mare de 1.600 cm^3"
           },
@@ -527,18 +421,18 @@
             "act": "Legea nr. 146/2021 privind monitorizarea electronică în cadrul unor proceduri judiciare și execuțional penale",
             "actSlug": "lege-146-2021",
             "article": "Art. VII",
-            "what": "Prelungește până cel mai târziu la 31 decembrie 2026 sistemul-pilot pentru cazurile de la art. 1 alin. (2) lit. a)-d).",
-            "why": "Monitorizarea electronică judiciară privește ordinea publică și justiția, nu reforma serviciilor sociale.",
+            "what": "Prelungește sistemul-pilot de monitorizare electronică până cel mai târziu la 31 decembrie 2026, pentru toate cele patru categorii de cazuri de la art. 1 alin. (2) lit. a)-d).",
+            "why": "Ține de justiția penală și de ordinea publică, nu de asistența socială.",
             "inTitle": false,
-            "quote": "începând cu data de 1 octombrie 2022 până cel mai târziu la data de 31 decembrie 2026."
+            "quote": "Monitorizarea electronică se aplică, în sistem-pilot, cazurilor prevăzute la art. 1 alin. (2) lit. a) și b)"
           },
           {
             "key": "legea-serviciului-public-de-alimentare-cu-energie-termica-nr-325-2006",
             "act": "Legea serviciului public de alimentare cu energie termică nr. 325/2006",
             "actSlug": null,
             "article": "Art. VIII",
-            "what": "Suspendă până la 31 decembrie 2026 aplicarea art. 47 alin. (3), privind sancțiunea pentru nerespectarea obligației de montare a repartitoarelor.",
-            "why": "Regimul sancțiunilor din termoficare privește consumatorii de energie termică, independent de dezinstituționalizare.",
+            "what": "Suspendă până la 31 decembrie 2026 art. 47 alin. (3), adică amenda pentru lipsa sistemelor de repartizare a costurilor cu energia termică.",
+            "why": "Privește consumatorii de energie termică și o amendă contravențională, nu dezinstituționalizarea.",
             "inTitle": false,
             "quote": "Se suspendă aplicarea prevederilor art. 47 alin. (3) din Legea serviciului public de alimentare cu energie termică nr. 325/2006"
           },
@@ -546,19 +440,19 @@
             "key": "legea-societatii-nationale-de-cruce-rosie-din-romania-nr-139-1995",
             "act": "Legea Societății Naționale de Cruce Roșie din România nr. 139/1995",
             "actSlug": null,
-            "article": "Art. IX și XV",
-            "what": "Restrânge timbrul de 1% la biletele pentru evenimente sportive. Pentru biletele culturale și de divertisment puse în vânzare anterior intrării în vigoare păstrează regulile existente la punerea în vânzare.",
-            "why": "Finanțarea Crucii Roșii prin biletele la evenimente sportive și culturale este distinctă de reforma serviciilor pentru persoanele cu dizabilități.",
+            "article": "Art. IX (și art. XV)",
+            "what": "Timbrul Crucii Roșii de 1% rămâne datorat numai pentru biletele la evenimente sportive. Concertele, festivalurile, spectacolele și filmele la cinema ies de sub obligație, cu excepția biletelor puse în vânzare anterior.",
+            "why": "Este o măsură despre prețul biletelor și finanțarea Crucii Roșii, fără legătură cu centrele pentru persoane cu dizabilități.",
             "inTitle": false,
-            "quote": "reprezentând un procent de 1%, care se va adăuga la prețul de vânzare."
+            "quote": "sunt obligate să perceapă un timbru al Crucii Roșii pentru fiecare bilet vândut pentru evenimente sportive"
           },
           {
             "key": "lege-495-2004",
-            "act": "Legea nr. 495/2004 privind salarizarea și alte drepturi bănești ale personalului din administrația centrală a Ministerului Afacerilor Externe și de la misiunile diplomatice, oficiile consulare și institutele culturale românești din străinătate",
+            "act": "Legea nr. 495/2004 privind salarizarea personalului Ministerului Afacerilor Externe și al misiunilor din străinătate",
             "actSlug": "lege-495-2004",
             "article": "Art. X",
-            "what": "Abrogă integral art. 44. Conținutul anterior al articolului nu este reprodus în documente; efectul exact asupra rotației personalului necesită consultarea lui.",
-            "why": "Regimul personalului diplomatic nu ține de dezinstituționalizare.",
+            "what": "Abrogă art. 44, care permitea plecarea la post de regulă numai după efectuarea concediului pe anul în curs și cerea ca, în anul încheierii misiunii, concediul să fie efectuat după misiune, cu plata în lei, în țară.",
+            "why": "Privește concediile și rotația personalului diplomatic, nu asistența socială.",
             "inTitle": false,
             "quote": "Articolul 44 din Legea nr. 495/2004 privind salarizarea și alte drepturi bănești ale personalului din administrația centrală a Ministerului Afacerilor Externe"
           },
@@ -567,117 +461,257 @@
             "act": "Ordonanța de urgență a Guvernului nr. 57/2019 privind Codul administrativ",
             "actSlug": "oug-57-2019",
             "article": "Art. XI și XII",
-            "what": "Permite închirierea integrală sau parțială a imobilelor statului administrate de MAE în străinătate, reține 50% din chirii pentru reparații și cere norme speciale în 90 de zile, prin derogare de la art. 334-346.",
-            "why": "Administrarea patrimoniului diplomatic din străinătate este distinctă de protecția persoanelor cu dizabilități.",
+            "what": "Ministerul Afacerilor Externe păstrează 50% din chiriile imobilelor statului din străinătate, pentru reparații. Regulile de închiriere se fac prin ordin comun cu Ministerul Finanțelor, prin derogare de la art. 334-346.",
+            "why": "Privește administrarea clădirilor statului din străinătate, nu persoanele cu dizabilități.",
             "inTitle": false,
-            "quote": "Începând cu 1 ianuarie 2026, 50% din sumele încasate din chirii rămân la dispoziția Ministerului Afacerilor Externe."
+            "quote": "Ministerul Afacerilor Externe are dreptul să încaseze 50% din cuantumul chiriei stabilite prin contractul de închiriere"
           },
           {
             "key": "legea-cadru-nr-153-2017-privind-salarizarea-personalului-platit-din-fonduri-publice",
             "act": "Legea-cadru nr. 153/2017 privind salarizarea personalului plătit din fonduri publice",
             "actSlug": null,
             "article": "Art. XIII",
-            "what": "Reglementează contractarea personalului local al reprezentanțelor externe, în bugetul aprobat și potrivit legislației locale; remunerația netă este plafonată prin raportare la salariile în valută ale membrilor reprezentanțelor.",
-            "why": "Contractarea personalului reprezentanțelor externe nu servește direct reforma serviciilor sociale.",
+            "what": "Rescrie regulile prin care misiunile diplomatice, consulatele și institutele culturale contractează personal local: cu respectarea legii țării gazdă, în limita bugetului și cu plata netă plafonată la nivelul salariilor în valută ale personalului.",
+            "why": "Privește personalul contractat local în străinătate, nu serviciile sociale din România.",
             "inTitle": false,
-            "quote": "persoane fizice, cetățeni români sau străini, de pe plan local ori persoane nesalariate din cadrul acestor reprezentanțe, cu respectarea legislației din țara respectivă."
+            "quote": "cu respectarea legislației din țara respectivă. Sumele acordate pentru activitatea prestată se stabilesc în raport cu nivelul studiilor"
           },
           {
             "key": "lege-141-2025",
             "act": "Legea nr. 141/2025 privind unele măsuri fiscal-bugetare",
             "actSlug": "lege-141-2025",
             "article": "Art. XIV",
-            "what": "Interzice în 2026 compensarea și indexarea salariilor angajaților radioului și televiziunii publice cu indicele prețurilor de consum sau cu rata medie anuală a inflației.",
-            "why": "Politica salarială a radioului și televiziunii publice nu ține de dezinstituționalizare.",
+            "what": "Interzice în anul 2026 compensarea și indexarea salariilor angajaților Radioului și Televiziunii publice cu indicele prețurilor de consum sau cu rata medie anuală a inflației.",
+            "why": "Este o măsură bugetară pentru angajații media publice, fără legătură cu dezinstituționalizarea.",
+            "inTitle": false,
+            "quote": "salariile angajaților Societății Române de Radiodifuziune și ai Societății Române de Televiziune nu se compensează și nu se indexează"
+          }
+        ]
+      },
+      "reachedEnd": true,
+      "status": "ok"
+    },
+    "codex": {
+      "model": "codex",
+      "modelId": "gpt-6.1-sol",
+      "durationMs": 352834,
+      "sourceEndMarker": "SF-56227EC3",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Ajutoare sociale restrânse, sprijin în comunitate și excepții pentru cheltuieli",
+      "verdictShort": "Pentru adulții cu dizabilități asistați de un profesionist și cu venituri peste salariul minim brut nu se mai acordă alocația de îngrijire, iar angajații radioului și televiziunii publice pierd indexarea salarială cu inflația în 2026. Ordonanța susține viața în comunitate și repararea unor suspendări de prestații, dar restrânge alte beneficii și permite depășirea plafoanelor pentru mașinile instituțiilor publice.",
+      "initiatorClaim": "Guvernul invocă accelerarea dezinstituționalizării, atingerea țintei PNRR și evitarea pierderilor de finanțare, împreună cu îmbunătățirea evaluării persoanelor cu dizabilități. Pentru celelalte măsuri invocă siguranța antiincendiu, funcționarea administrației și a MAE, accesul la cultură și disciplina bugetară.",
+      "realityCheck": "Față de regulile anterioare, noul prag de venit exclude unii adulți de la alocația de îngrijire, iar beneficiul de locuire este restrâns expres la ieșirea din centre publice, cu excluderea locuirii asistate. Sprijinul pentru mutarea în comunitate este concretizat prin cuantumuri și finanțare temporară, însă restituirea prestațiilor suspendate presupune revocarea deciziei și inexistența unui certificat nou. Excepțiile pentru achiziții auto, patrimoniul și personalul MAE, timbrul cultural și neindexarea salariilor sunt măsuri autonome, care necesită justificări proprii ale urgenței.",
+      "blindSpotsCaught": "Nota susține că art. 46 se schimbă numai prin eliminarea cheltuielii de locuit, dar textul introduce și condiția de venit care exclude beneficiari. Pentru finanțarea art. III, norma obligatorie stabilește 24 de luni, deși o parte a notei vorbește despre 12 luni. Art. XV menține timbrul pentru biletele culturale deja puse în vânzare, inclusiv cele încă nevândute. Art. XII derogă de la procedurile art. 334-346, fără să elimine expres licitația din art. 333 alin. (5).",
+      "constitutionalityNote": "Riscul principal privește art. 115 alin. (6), raportat la protecția socială și protecția persoanelor cu handicap din art. 47 și 50: noul prag pentru alocația de îngrijire, restrângerea beneficiului de locuire și extinderea excluderilor au efecte defavorabile concrete. Diferențierea după venit nu este interzisă în sine, dar necesită justificare și examinarea limitelor speciale ale legiferării prin OUG. Art. 115 alin. (4) cere o situație extraordinară și imposibilitatea amânării pentru măsurile adoptate; obiectivele PNRR nu justifică automat derogările auto ori toate măsurile MAE și salariale. Eterogenitatea actului nu determină singură neconstituționalitatea. Sub art. 1 alin. (5), sunt problematice corelarea beneficiului pentru persoanele în risc de instituționalizare, tranziția dintre formele de finanțare și delimitarea procedurilor speciale de închiriere. Art. 23 alin. (12) nu este temeiul central, deoarece OUG nu introduce pedepse; excepția P1 trebuie totuși delimitată precis față de interdicțiile legale. Sub art. 15 alin. (2), revocarea suspendărilor anterioare și restituirea sumelor sunt mecanisme reparatorii expres prevăzute, nu o sancționare retroactivă. Noile excluderi nu autorizează recuperarea unor drepturi legal datorate pentru perioade anterioare. Art. XV păstrează regimul biletelor anterior puse în vânzare, iar interdicția salarială privește anul 2026. Acestea sunt riscuri și delimitări juridice, nu o constatare a neconstituționalității. Legea de aprobare sau respingere trebuie să reglementeze, dacă este cazul, efectele deja produse, conform art. 115 alin. (8).",
+      "euLawNote": "Directiva 2013/29/UE privind articolele pirotehnice este relevantă pentru componentele P1: permisiunea națională de deținere și utilizare a mijloacelor antiincendiu nu înlătură cerințele europene de conformitate și siguranță sau limita de vârstă pentru punerea articolelor P1 la dispoziție pe piață, prevăzută de art. 7. Modificarea nu echivalează cu scoaterea tuturor produselor P1 din regimul directivei. Directiva (UE) 2015/1535 impune examinarea notificabilității unei eventuale reguli tehnice privind produsele; simpla relaxare a unei interdicții nu dovedește automat existența unei obligații TRIS încălcate. Schimbarea condițiilor de numire în comisiile de evaluare nu demonstrează singură aplicabilitatea Directivei (UE) 2018/958: trebuie identificată o restricție asupra accesului la o profesie reglementată sau exercitării acesteia. Regulamentul (UE) 2021/241, art. 24, condiționează plățile PNRR de îndeplinirea satisfăcătoare a jaloanelor și țintelor; reclasificarea serviciilor sau transferul persoanelor în centre pentru vârstnici nu certifică automat atingerea țintei 383. Contractarea serviciilor sociale rămâne supusă regulilor de achiziții aplicabile și principiilor concurenței, egalității de tratament și transparenței.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Angajați & HR",
+        "Șoferi & Auto",
+        "Proprietari & Imobiliare",
+        "Justiție & Drepturi Civile",
+        "Sănătate & Educație"
+      ],
+      "keyFindings": [
+        "Adulții cu dizabilități care beneficiază de asistent personal profesionist și au venituri peste salariul minim brut pierd eligibilitatea pentru alocația lunară de îngrijire: 1,2 ISR pentru handicap accentuat și 1,5 ISR pentru handicap grav. Anterior, art. 46 nu impunea această condiție de venit. Separat, art. 45 elimină plafonul salariului mediu pentru accesul la serviciul de asistență personală profesionistă. Accesul la serviciu se lărgește, dar accesul la alocație se restrânge — art. I pct. 8-9.",
+        "Persoanele cu handicap grav, accentuat sau mediu care nu părăsesc un centru rezidențial public nu mai intră în formularea generală a beneficiului de locuire. Anterior, art. 20^2 menționa aceste grade fără condiția legală expresă a ieșirii din centru, eligibilitatea fiind detaliată prin HG. Noua regulă stabilește o indemnizație lunară de un salariu minim brut, pe baza evaluării, și exclude beneficiarii locuirii asistate. Alin. (4) introdus la art. 20^3 trimite totuși la beneficiul de locuire pentru persoane în risc de instituționalizare, fără să clarifice coerent eligibilitatea lor — art. I pct. 2 și 4.",
+        "Mai mulți adulți întreținuți din fonduri publice în instituții rezidențiale intră în excluderea de la indemnizația alternativă asistentului personal: art. 43 nu mai limitează centrele și instituțiile la cele publice, adaugă instituțiile medicale și elimină cerința întreținerii «complete». Sunt relevante condiția întreținerii din partea autorității publice, durata de peste o lună și excepția centrului respiro. Art. 58 alin. (6) lit. a) stabilește, de asemenea, excluderi de la prestațiile sale pentru întreținerea rezidențială — art. I pct. 7 și 13.",
+        "Angajații Societății Române de Radiodifuziune și ai Societății Române de Televiziune nu beneficiază în 2026 de compensarea sau indexarea salariilor cu indicatorii inflației. Interdicția privește aceste mecanisme; formularea nu instituie singură o interdicție asupra oricărei promovări sau modificări salariale — art. XIV.",
+        "Persoanele cu handicap și permis de conducere supuse reevaluării nu mai au prestațiile art. 58 alin. (3)-(4) suspendate în temeiul alineatului abrogat. Reevaluarea continuă. Pentru suspendările deja dispuse, reluarea și restituirea presupun revocarea deciziei, din oficiu sau la cerere, dacă nu este emis noul certificat; restituirea intervine în luna următoare revocării. Pentru certificatele permanente, modificarea gradului determină recalcularea drepturilor de la intrarea în vigoare a noului certificat — art. I pct. 14-15, IV și XVIII.",
+        "Persoanele care ies din centre până la 30 iunie 2026 și accesează locuirea asistată beneficiază de finanțarea corespunzătoare standardului de cost al centrului de origine timp de 24 de luni. Același interval este prevăzut pentru categoria distinctă care se mută în comunitate fără locuire asistată și fără beneficiile art. 20^2 alin. (1) și 20^3 alin. (1). Aceste sume reprezintă un mecanism de finanțare; textul nu le transformă într-o indemnizație disponibilă necondiționat — art. III alin. (1)-(2).",
+        "Persoanele vârstnice cu dizabilități transferate până la 30 iunie 2026 într-un centru pentru vârstnici beneficiază de standardul centrului de origine timp de șase luni. Suma este luată în calcul la stabilirea veniturilor pentru îngrijirea în cămin, deci influențează calculul contribuției. Transferul într-un alt centru rezidențial nu demonstrează, prin el însuși, dobândirea unei vieți independente — art. III alin. (3).",
+        "Beneficiul de tranziție exista deja; ordonanța îi stabilește plafonul la două salarii minime brute și destinația pentru servicii de pregătire și transfer, inclusiv urgențe sau crize din primele 12 luni după dezinstituționalizare. Beneficiarii locuirii asistate sunt excluși. Cele două salarii nu reprezintă o plată lunară. Articolele privind beneficiile de locuire și tranziție nu conțin o încetare generală la 30 iunie 2026 sau în 2030 — art. I pct. 2-3.",
+        "Locuințele protejate și centrele pentru viață independentă sunt încadrate la locuire asistată în comunitate. Lista centrelor rezidențiale din art. 51 alin. (3) cuprinde abilitare/reabilitare, îngrijire/asistență și respiro/criză. Schimbarea clasificării trebuie însoțită de alegerea și controlul real al persoanei asupra vieții sale; denumirea serviciului nu dovedește singură îndeplinirea țintei PNRR — art. I pct. 1 și 10-12.",
+        "Persoanele cu handicap grav sau accentuat pot alege între gratuitatea transportului interurban și bonuri electronice pentru carburant ori energie electrică, în limitele de 1.500 lei anual, respectiv 750 lei anual. Pentru opțiunea bonurilor, facilitățile art. 24 alin. (2) și (4) nu se aplică. Textul nu prezintă aceste plafoane drept o majorare — art. I pct. 5.",
+        "Autoritățile locale contractează servicii expres licențiate de la furnizori privați acreditați, potrivit achizițiilor publice și instrucțiunilor ANPDPD. Cerința servește controlului calității; nu desemnează un furnizor exclusiv. Condițiile de atribuire și instrucțiunile trebuie să păstreze accesul concurențial și să evite formalități disproporționate pentru furnizorii mici — art. I pct. 6.",
+        "Componența de bază a Comisiei superioare crește de la șapte la nouă membri: asistenții sociali și psihologii devin câte doi, iar juristul rămâne unul. Cel puțin doi membri dintre asistenții sociali, psihologi și jurist provin din ANPDPD. La comisiile locale sunt schimbate calificările medicale, iar includerea președintelui în personalul direcției devine facultativă. Până la desemnările prevăzute, Comisia superioară funcționează în componența existentă — art. I pct. 16-19 și XVII.",
+        "Instituțiile pot obține aprobarea Guvernului pentru mașini peste limita de 1.600 cm³ și/sau 23.000 euro cu TVA. Solicitarea trebuie fundamentată, dar noul alineat nu stabilește un plafon superior, criterii concrete de necesitate ori o obligație proprie de publicare a justificării. Creditele bugetare și regulile achizițiilor publice rămân necesare — art. VI.",
+        "Monitorizarea electronică continuă în sistem-pilot pentru categoriile indicate până cel târziu la 31 decembrie 2026. Separat, sancțiunea pentru repartitoare este suspendată până la aceeași dată; obligația de montare nu este abrogată. Sunt două intervenții distincte, fără o scutire generală de obligațiile judiciare sau de termoficare — art. VII-VIII.",
+        "Timbrul Crucii Roșii de 1% rămâne pentru evenimentele sportive. Pentru cultură și divertisment, data punerii biletului în vânzare este decisivă: biletele oferite înainte de intrarea OUG în vigoare păstrează regimul anterior chiar dacă sunt cumpărate ulterior. Eliminarea timbrului pentru celelalte bilete reduce sarcina legală, fără să garanteze o reducere identică a prețului final — art. IX și XV.",
+        "MAE primește o cotă de 50% din chirii, destinată reparațiilor, și posibilitatea închirierii integrale sau parțiale a imobilelor administrate în străinătate. Procedurile speciale sunt stabilite prin ordin comun cu Ministerul Finanțelor. Derogarea vizează art. 334-346; cerința licitației publice din art. 333 alin. (5) nu este eliminată expres. Nici păstrarea proprietății statului nu este înlăturată — art. XI-XII.",
+        "Personalul diplomatic nu mai este condiționat prin art. 44 de efectuarea concediului înainte de plecarea la post, iar calendarul special al concediului în anul încheierii misiunii este abrogat. Art. X nu stabilește el însuși noul regim al indemnizației sau transportului invocat în motivare. Separat, contractarea personalului local respectă legislația țării gazdă și bugetul aprobat; plafonul remunerației privește cuantumul net — art. X și XIII.",
+        "Finanțarea are costuri și necesită alocări: nota estimează cheltuieli de 356.181 mii lei în 2026 și 372.454 mii lei în 2027, invocând compensarea prin reducerea cheltuielilor rezidențiale. Aceste estimări și compensări nu sunt plafoane sau economii garantate prin OUG. Procedurile trebuie să prevină suprapunerea finanțărilor și să clarifice traseul sumelor între bugetul de stat, minister și DGASPC — art. I-III.",
+        "Ordonanța impune acte de aplicare în 30 de zile pentru regulamente, desemnări și procedura sumelor art. III, în 60 de zile pentru standardele locuirii asistate și propunerea actualizărilor terminologice, respectiv în 90 de zile pentru normele de închiriere. Aceste termene nu amână global intrarea în vigoare. Preambulul despre alocația zilnică de hrană nu este însoțit de un articol care îi majorează cuantumul; nici referirile notei la institutele de cercetare nu creează măsuri pentru acestea."
+      ],
+      "senatForm": {
+        "articleRef": "Art. I pct. 9 – art. 46 alin. (1)",
+        "proposalContent": "La art. 46 alin. (1), partea introductivă are următorul cuprins: «Pentru fiecare adult cu handicap care beneficiază de serviciul asistent personal profesionist se acordă o alocație lunară de îngrijire reprezentând cheltuieli lunare de hrană și echipament, astfel:».",
+        "argumentation": "Noul prag exclude adulții cu venituri peste salariul minim de la o alocație care anterior nu avea această condiție. Eliminarea pragului păstrează sprijinul pentru îngrijire și reduce riscul afectării drepturilor prin OUG, contrar art. 115 alin. (6), raportat la art. 47 și 50 din Constituție.",
+        "otherComments": "Se păstrează coeficienții de 1,2 și 1,5 ISR. Comisia să solicite numărul persoanelor excluse și impactul bugetar: nota susține greșit că art. 46 se schimbă doar prin eliminarea cheltuielii de locuit. Legea de aprobare trebuie să clarifice și situația plăților din perioada aplicării ordonanței."
+      },
+      "ceFace": "Restrânge unele ajutoare pentru persoanele cu dizabilități, finanțează mutarea în comunitate și interzice indexarea cu inflația a salariilor din radioul și televiziunea publice în 2026.",
+      "unrelatedChanges": {
+        "mainSubject": "Dezinstituționalizarea și protecția persoanelor adulte cu dizabilități",
+        "items": [
+          {
+            "key": "lege-126-1995",
+            "act": "Legea nr. 126/1995 privind regimul materiilor explozive",
+            "actSlug": "lege-126-1995",
+            "article": "Art. V",
+            "what": "Permite persoanelor fizice să dețină și să utilizeze mijloace antiincendiu cu articole P1 pentru declanșare automată, conform reglementărilor tehnice și instrucțiunilor producătorului.",
+            "why": "Regimul dispozitivelor antiincendiu și al articolelor pirotehnice este distinct de serviciile și beneficiile pentru persoanele cu dizabilități.",
+            "inTitle": false,
+            "quote": "mijloacele tehnice de apărare împotriva incendiilor care conțin articolele pirotehnice din categoria P1 necesare declanșării acestora în mod automat"
+          },
+          {
+            "key": "og-80-2001",
+            "act": "Ordonanța Guvernului nr. 80/2001 privind stabilirea unor normative de cheltuieli pentru autoritățile administrației publice și instituțiile publice",
+            "actSlug": "og-80-2001",
+            "article": "Art. VI",
+            "what": "Permite Guvernului să aprobe prin memorandum mașini de peste 1.600 cm³ și/sau 23.000 euro, inclusiv TVA, la solicitarea fundamentată a ordonatorilor principali. Alineatul nu stabilește un plafon superior.",
+            "why": "Excepția privește achizițiile auto ale administrației în general, fără legătură necesară cu dezinstituționalizarea.",
+            "inTitle": false,
+            "quote": "Guvernul poate aproba, prin memorandum, achiziția de autoturisme cu o capacitate cilindrică mai mare de 1.600 cm^3"
+          },
+          {
+            "key": "lege-146-2021",
+            "act": "Legea nr. 146/2021 privind monitorizarea electronică în cadrul unor proceduri judiciare și execuțional penale",
+            "actSlug": "lege-146-2021",
+            "article": "Art. VII",
+            "what": "Prelungește până cel târziu la 31.12.2026 faza-pilot pentru cazurile de la art. 1 alin. (2) lit. a)-d). Monitorizarea continuă în cadrul acestui regim.",
+            "why": "Monitorizarea electronică în proceduri judiciare ține de ordine publică și justiție, nu de reforma serviciilor pentru dizabilitate.",
+            "inTitle": false,
+            "quote": "începând cu data de 1 octombrie 2022 până cel mai târziu la data de 31 decembrie 2026."
+          },
+          {
+            "key": "legea-serviciului-public-de-alimentare-cu-energie-termica-nr-325-2006",
+            "act": "Legea serviciului public de alimentare cu energie termică nr. 325/2006",
+            "actSlug": null,
+            "article": "Art. VIII",
+            "what": "Suspendă până la 31.12.2026 aplicarea sancțiunii prevăzute la art. 47 alin. (3), asociată nemontării repartitoarelor. Obligația de montare nu este abrogată.",
+            "why": "Sancțiunile din termoficare privesc consumatorii de energie termică, independent de procesul de dezinstituționalizare.",
+            "inTitle": false,
+            "quote": "Se suspendă aplicarea prevederilor art. 47 alin. (3) din Legea serviciului public de alimentare cu energie termică nr. 325/2006"
+          },
+          {
+            "key": "legea-societatii-nationale-de-cruce-rosie-din-romania-nr-139-1995",
+            "act": "Legea Societății Naționale de Cruce Roșie din România nr. 139/1995",
+            "actSlug": null,
+            "article": "Art. IX și XV",
+            "what": "Păstrează timbrul de 1% pentru biletele sportive și elimină cultura și divertismentul din sfera lui. Biletele culturale puse în vânzare înainte de intrarea OUG în vigoare păstrează regimul anterior.",
+            "why": "Finanțarea Crucii Roșii prin bilete și facilitățile pentru sectorul cultural nu decurg din reforma serviciilor pentru dizabilitate.",
+            "inTitle": false,
+            "quote": "sunt obligate să perceapă un timbru al Crucii Roșii pentru fiecare bilet vândut pentru evenimente sportive"
+          },
+          {
+            "key": "lege-495-2004",
+            "act": "Legea nr. 495/2004 privind salarizarea și alte drepturi bănești ale personalului din administrația centrală a Ministerului Afacerilor Externe și de la misiunile diplomatice, oficiile consulare și institutele culturale românești din străinătate",
+            "actSlug": "lege-495-2004",
+            "article": "Art. X",
+            "what": "Abrogă art. 44: elimină condiția efectuării concediului înaintea plecării la post și regula efectuării concediului după încheierea misiunii în anul revenirii.",
+            "why": "Calendarul concediilor personalului diplomatic este o problemă de organizare a MAE, distinctă de protecția persoanelor cu dizabilități.",
+            "inTitle": false,
+            "quote": "Articolul 44 din Legea nr. 495/2004 privind salarizarea și alte drepturi bănești ale personalului"
+          },
+          {
+            "key": "oug-57-2019",
+            "act": "Ordonanța de urgență a Guvernului nr. 57/2019 privind Codul administrativ",
+            "actSlug": "oug-57-2019",
+            "article": "Art. XI și XII",
+            "what": "Acordă MAE 50% din chirii pentru reparații, inclusiv prin regula aplicabilă de la 01.01.2026; permite închirierea integrală/parțială a imobilelor din străinătate și impune norme speciale în 90 de zile, derogatorii de la art. 334-346.",
+            "why": "Administrarea și închirierea patrimoniului diplomatic din străinătate nu au legătură directă cu dezinstituționalizarea.",
+            "inTitle": false,
+            "quote": "Prin derogare de la prevederile art. 334 - 346 din Ordonanța de urgență a Guvernului nr. 57/2019 privind Codul administrativ"
+          },
+          {
+            "key": "legea-cadru-nr-153-2017-privind-salarizarea-personalului-platit-din-fonduri-publice",
+            "act": "Legea-cadru nr. 153/2017 privind salarizarea personalului plătit din fonduri publice",
+            "actSlug": null,
+            "article": "Art. XIII",
+            "what": "Reglementează contractarea personalului local al reprezentanțelor externe, în buget și potrivit legislației țării gazdă. Plafonează remunerația netă la salariile în valută de referință.",
+            "why": "Contractarea și remunerarea personalului local al reprezentanțelor diplomatice sunt independente de reforma serviciilor sociale.",
+            "inTitle": false,
+            "quote": "iar cuantumul net al acestora nu poate depăși cuantumul salariilor în valută acordate membrilor misiunilor diplomatice"
+          },
+          {
+            "key": "lege-141-2025",
+            "act": "Legea nr. 141/2025 privind unele măsuri fiscal-bugetare",
+            "actSlug": "lege-141-2025",
+            "article": "Art. XIV",
+            "what": "Interzice în 2026 compensarea și indexarea salariilor angajaților SRR și SRTv cu indicele prețurilor de consum sau rata medie anuală a inflației.",
+            "why": "Limitarea ajustărilor salariale în radioul și televiziunea publice este o măsură bugetară distinctă de dezinstituționalizare.",
             "inTitle": false,
             "quote": "În anul 2026, salariile angajaților Societății Române de Radiodifuziune și ai Societății Române de Televiziune nu se compensează și nu se indexează"
           }
         ]
       },
-      "verdictShort": "Angajații radioului și televiziunii publice pierd în 2026 posibilitatea indexării salariale cu inflația, iar persoanele cu dizabilități au excluderi explicite de la unele ajutoare și recuperarea condiționată a prestațiilor suspendate. Ordonanța conține măsuri sociale utile, dar riscul este mediu spre ridicat prin vulnerabilitatea beneficiarilor, derogările pentru cheltuieli și închirierea patrimoniului statului.",
-      "initiatorClaim": "Guvernul invocă accelerarea dezinstituționalizării pentru atingerea țintei PNRR, sprijinirea vieții independente și remedierea suspendării prestațiilor în timpul reevaluării. Invocă separat continuitatea unor servicii publice, accesul la cultură, flexibilitatea administrativă și disciplina bugetară.",
-      "realityCheck": "Beneficiarii locuirii asistate sunt excluși de la beneficiile de locuire și tranziție prevăzute la art. 20^2 și 20^3, dar cei care ies din centre până la 30 iunie 2026 intră în mecanismul distinct de finanțare pentru 24 de luni; restituirea prestațiilor suspendate cere revocarea deciziei și absența unui nou certificat. Angajaților SRR/SRTV li se interzice indexarea cu inflația în 2026, fără ca articolul să interzică prin el însuși orice altă modificare salarială. Articolele finale păstrează timbrul pentru biletele culturale deja puse în vânzare, iar alte articole permit derogări auto și reguli speciale pentru imobilele MAE; alinierea alocației zilnice de hrană, anunțată în preambul, nu este dispusă în articole.",
-      "affectedGroups": [
-        "Angajați & HR",
-        "Justiție & Drepturi Civile",
-        "Sănătate & Educație",
-        "IMM & Antreprenori",
-        "Contabili & Fiscalitate",
-        "Șoferi & Auto",
-        "Proprietari & Imobiliare",
-        "Toți cetățenii"
-      ],
-      "keyFindings": [
-        "Art. XIV: angajații SRR și SRTV nu primesc în 2026 compensarea sau indexarea salariilor cu inflația. Efectul poate fi reducerea puterii de cumpărare; textul nu dispune concedieri și nu instituie singur o înghețare a tuturor componentelor salariale.",
-        "Art. I pct. 2-4: persoanele care primesc locuire asistată în comunitate nu primesc beneficiul de locuire de un salariu minim brut lunar și beneficiul de tranziție de maximum două salarii minime brute. Pentru celelalte persoane eligibile, acordarea depinde de evaluarea nevoilor și de procedurile stabilite prin hotărâre a Guvernului; nu este o plată universală.",
-        "Art. I pct. 7 și 13: adulții cu handicap grav aflați la asistent personal profesionist sunt excluși de la indemnizația alternativă asistentului personal; textele prevăd și excluderi pentru persoanele întreținute public în centre sau alte instituții rezidențiale, cu excepția respiro. Art. 58 alin. (6) lit. a) nu enumeră asistentul personal profesionist: nu rezultă eliminarea tuturor prestațiilor pentru orice beneficiar al unui serviciu finanțat public.",
-        "Art. I pct. 14-15, IV și XVIII: dispare temeiul special al suspendării prestațiilor pe durata reevaluării. Pentru suspendările deja dispuse, revocarea nu este automată: textul spune că pot fi revocate și cere să nu fi fost emis noul certificat; după revocare, sumele se restituie în luna următoare. Pentru certificatele permanente, modificarea gradului produce recalcularea de la intrarea în vigoare a noului certificat.",
-        "Art. III alin. (3): persoanele vârstnice cu dizabilități transferate într-un cămin pentru vârstnici primesc finanțarea corespunzătoare centrului de origine timp de șase luni. Suma se include în veniturile luate în calcul pentru contribuția la cămin, deci nu reprezintă integral bani disponibili pentru cheltuielile personale; transferul rămâne între servicii rezidențiale.",
-        "Art. III alin. (1)-(2): standardul de cost al centrului de origine finanțează timp de 24 de luni persoanele eligibile care ies până la 30 iunie 2026, inclusiv în serviciile private de locuire asistată. Termenul din iunie închide categoria eligibilă, nu perioada tuturor plăților; durata se calculează individual de la încetarea măsurii de protecție. Nota vorbește într-un pasaj despre 12 luni, dar articolul obligatoriu stabilește 24.",
-        "Art. I pct. 1, 8-12 și art. II: locuințele protejate și centrele pentru viață independentă sunt încadrate la locuire asistată în comunitate, separat de lista centrelor rezidențiale. Se extinde aplicarea principiului finanțării care urmează beneficiarul. Reclasificarea juridică nu demonstrează singură existența alegerii reale, a autonomiei sau îndeplinirea țintei PNRR.",
-        "Art. I pct. 5-6 și 9: alternativa la transportul interurban gratuit devine acordarea de bonuri electronice pentru carburant sau electricitate, în limita a 1.500 lei anual pentru handicap grav și 750 lei pentru handicap accentuat. Contractarea locală cere servicii licențiate și furnizori privați acreditați; alocația pentru îngrijirea la asistent personal profesionist cuprinde hrană și echipament, cu coeficienți de 1,2 sau 1,5 ISR.",
-        "Art. VI: instituțiile pot obține aprobarea Guvernului pentru mașini peste 23.000 euro cu TVA și/sau 1.600 cm³. Excepția nu are plafon alternativ, criterii materiale detaliate sau obligație expresă de publicare a memorandumului; aprobarea nu înlocuiește procedurile de achiziție publică.",
-        "Art. IX și XV: timbrul Crucii Roșii de 1% rămâne pentru sport și este eliminat pentru biletele culturale și de divertisment puse în vânzare după intrarea în vigoare. Pentru biletele puse anterior în vânzare se păstrează regimul anterior, inclusiv dacă vânzarea efectivă are loc ulterior; eliminarea timbrului nu garantează automat scăderea prețului final.",
-        "Art. XI-XIII: MAE păstrează 50% din chirii pentru reparații și primește un regim special de închiriere a imobilelor statului din străinătate, cu norme prin ordin comun în 90 de zile. Art. 332 rămâne reper pentru închiriere; derogarea nu înseamnă prin ea însăși că toate închirierile devin directe. Personalul local este contractat în bugetul aprobat, cu respectarea legislației țării gazdă și cu plafon pentru remunerația netă.",
-        "Art. V, VII și VIII: excepția P1 privește numai mijloacele antiincendiu cu declanșare automată, nu toate articolele P1. Monitorizarea electronică rămâne în sistem-pilot până cel mai târziu la 31 decembrie 2026; sancțiunea indicată pentru repartitoare este suspendată până atunci, însă obligația de montare nu este abrogată.",
-        "Art. I pct. 16-20 și art. XVI-XIX: se modifică cerințele și componența comisiilor de evaluare, cu câte doi membri în categoriile medicală, asistență socială și psihologie ale Comisiei superioare și minimum doi membri din personalul autorității, dintre categoriile indicate. Comisia existentă continuă până la desemnare. Sunt prevăzute termene de 30 și 60 de zile pentru organizare, proceduri, standarde și actualizarea terminologiei privind limba semnelor române; documentele nu dovedesc îndeplinirea lor.",
-        "Impactul bugetar nu este demonstrat ca neutru: tabelul notei indică pentru 2026 cheltuieli suplimentare de 356,181 milioane lei, în timp ce explicațiile invocă finanțarea prin compensare. Sunt necesare reconcilierea sumelor, identificarea creditelor și explicarea economiilor efective, deoarece reducerea numărului beneficiarilor unui centru nu elimină automat costurile sale fixe."
-      ],
-      "blindSpotsCaught": "Art. XVIII folosește o posibilitate de revocare, iar art. IV leagă restituirea de revocarea efectivă: prestațiile vechi nu revin automat tuturor celor reevaluați. Art. I pct. 4 trimite la procedura beneficiului de locuire pentru persoanele în risc de instituționalizare, deși noul art. 20^2 descrie beneficiarii care părăsesc centrele; eligibilitatea preventivă rămâne insuficient corelată. Nota nu poate introduce durata de 12 luni, plafonarea generală până în 2030, reducerea automată la jumătate după doi ani sau alte reguli absente din articole. Nici afirmațiile notei despre concediile personalului MAE nu pot înlocui verificarea conținutului articolului abrogat.",
-      "constitutionalityNote": "Ordonanța produce efecte, în premisa publicării și depunerii sale la Parlament potrivit art. 115 alin. (5); aprobarea parlamentară nu este condiția începerii aplicării. Art. 1 alin. (5) ridică probleme de previzibilitate privind eligibilitatea persoanelor în risc de instituționalizare, coordonarea finanțărilor și limitele derogărilor. Art. 23 alin. (12) privește legalitatea pedepselor, iar textul nu introduce pedepse noi. Pentru art. 115 alin. (4), urgența trebuie justificată concret pentru fiecare intervenție: nevoile administrative generale și flexibilitatea achizițiilor auto oferă o motivare mai slabă decât continuitatea prestațiilor sociale. Excluderile de la beneficii trebuie evaluate prin art. 47, 50 și limita din art. 115 alin. (6), în funcție de protecția efectiv rămasă; simpla invocare a evitării dublei finanțări nu este suficientă. Nu există un drept constituțional general la indexarea anuală a salariilor, dar tratamentul distinct al personalului SRR/SRTV cere justificare obiectivă. Derogarea pentru imobilele statului trebuie să respecte art. 136 alin. (4), inclusiv păstrarea garanțiilor esențiale la nivelul legii. Nu identific o retroactivitate defavorabilă certă: aplicarea neindexării veniturilor din 2026 unor contracte existente privește efecte viitoare, restituirea prestațiilor repară suspendări anterioare, iar art. XV păstrează explicit regimul biletelor deja puse în vânzare. Abrogarea art. 44 nu desființează prin ea însăși actele legal încheiate anterior. Acestea sunt vulnerabilități de analizat, nu constatări definitive de neconstituționalitate.",
-      "euLawNote": "Nu rezultă un monopol sau o restricție nouă generală pentru IMM-uri. Licențierea serviciilor sociale și acreditarea furnizorilor urmăresc protecția beneficiarilor, dar trebuie aplicate nediscriminatoriu și proporțional. Directiva (UE) 2018/958 privește reguli care restrâng accesul la profesii reglementate sau exercitarea lor: modificarea componenței comisiilor nu declanșează automat testul, fără identificarea unei asemenea restricții. Directiva (UE) 2015/1535 nu privește exclusiv servicii digitale; bonurile electronice și utilizarea SIME nu constituie prin ele însele reglementarea unui serviciu al societății informaționale. Pentru excepția P1 trebuie verificată compatibilitatea cu Directiva 2013/29/UE și dacă intervenția constituie o reglementare tehnică notificabilă TRIS; documentele nu permit constatarea omisiunii unei notificări obligatorii. Derogarea auto păstrează obligațiile aplicabile achizițiilor publice. Convenția ONU privind drepturile persoanelor cu dizabilități cere alegere și control efectiv asupra vieții, astfel că simpla redenumire a unor servicii sau mutarea într-un cămin pentru vârstnici nu dovedește dezinstituționalizarea și nici îndeplinirea țintei PNRR.",
-      "senatForm": {
-        "articleRef": "Art. XVIII, corelat cu art. IV",
-        "proposalContent": "Deciziile/dispozițiile de suspendare emise pentru reevaluare potrivit art. 58^3 din Legea nr. 448/2006 se revocă din oficiu, în condițiile Legii nr. 554/2004, în 10 zile de la intrarea în vigoare a legii de aprobare, dacă nu a fost emis noul certificat. Restituirea se face potrivit art. IV, fără cererea beneficiarului.",
-        "argumentation": "Formula «pot fi revocate» lasă persoanele cu dizabilități dependente de inițiativa administrației sau de formularea unei cereri. Obligația de revocare, însoțită de un termen, face efectivă recuperarea prestațiilor și reduce birocrația suportată de beneficiarii vulnerabili.",
-        "otherComments": "Corelați art. IV pentru a garanta plata în luna următoare revocării și informarea persoanei. Precizați separat tratamentul sumelor suspendate pentru persoanele cărora li s-a emis deja un nou certificat, cu respectarea neretroactivității și a dreptului la contestație."
-      },
       "reachedEnd": true,
       "status": "ok"
     }
   },
+  "history": [
+    {
+      "riskScore": 5.7,
+      "riskLevel": "yellow",
+      "analyzedAt": "2026-12-21T14:37:08.232Z",
+      "method": "whole-text-v1",
+      "textChars": 45282,
+      "form": "ordonanta",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5",
+      "scores": {
+        "agy": 6,
+        "claude": 5,
+        "codex": 6
+      },
+      "corrections": 0,
+      "replacedAt": "2026-12-31T07:39:58.051Z",
+      "reasons": [
+        "model"
+      ]
+    }
+  ],
   "check": {
-    "analysis": "2026-12-21T14:37:08.232Z",
-    "checkedAt": "2026-12-23T14:22:47.337Z",
+    "analysis": "2026-12-31T07:39:58.051Z",
+    "checkedAt": "2026-12-31T08:25:58.299Z",
     "model": "claude",
     "modelId": "claude-opus-5-5",
     "corrected": [
       {
-        "field": "summaryTlDr",
-        "before": "Partea despre dizabilitate e în mare favorabilă oamenilor, dar repunerea prestațiilor suspendate rămâne la latitudinea DGASPC («pot fi revocate»). Ordonanța e un «tren» legislativ: îngheață salariile de la TVR și Radio, deschide ușa mașinilor de stat scumpe și închirierilor MAE fără licitație, sub pretextul urgenței PNRR.",
+        "field": "realityCheck",
+        "before": "Alocația de îngrijire, acordată înainte fiecărui adult aflat la un asistent personal profesionist, depinde acum de un prag de venit, deși nota de fundamentare susține că s-a eliminat doar expresia despre cheltuielile de locuit. Cei care ies din centre primesc sprijin, iar plata prestațiilor nu se mai suspendă la reevaluare; banii opriți anterior se restituie însă numai în anumite condiții. Locuințele protejate și centrele pentru viață independentă nu mai figurează printre centrele rezidențiale, ceea ce poate îmbunătăți statistica fără ca oamenii de acolo să se fi mutat.",
         "proofs": [
           {
-            "wrong": "rămâne la latitudinea DGASPC («pot fi revocate»)",
-            "why": "Fraza lasă să se înțeleagă că repunerea e posibilă pentru toți cei suspendați, dar textul o permite doar celor al căror nou certificat nu a fost emis.",
-            "quote": "sau la solicitarea persoanei cu handicap, potrivit prevederilor art. 7 alin. (1) din același act normativ, dacă noul certificat de încadrare în grad de handicap nu a fost emis",
-            "article": "art. XVIII din OUG nr. 90/2025"
+            "wrong": "Cei care ies din centre primesc sprijin",
+            "why": "Textul spune că persoanele care ies din centre pot primi beneficiile, după evaluarea nevoilor, nu că le primesc automat.",
+            "quote": "pot primi un beneficiu pentru locuire, ce reprezintă suma de bani acordată de direcțiile generale de asistență socială și protecția copilului sub formă de indemnizație lunară",
+            "article": "art. I pct. 2"
+          },
+          {
+            "wrong": null,
+            "why": "Lipsea că adulții cu handicap grav pierd indemnizația lunară și în centre nepublice, în instituții medicale sau când întreținerea nu e completă.",
+            "quote": "în centre rezidențiale, cu excepția centrului de tip respiro, ori în alte tipuri de instituții rezidențiale cu caracter social, medical și medico-social, în care se asigură întreținere din partea autorității administrației publice",
+            "article": "art. I pct. 7",
+            "found": "codex"
           }
         ]
       }
     ],
     "disagreements": [
       {
-        "topic": "Revin sigur prestațiile de handicap suspendate la reevaluare?",
+        "topic": "Licitația la închirierea imobilelor statului din străinătate",
         "positions": [
           {
             "model": "agy",
-            "says": "Toți cei cărora li s-au suspendat prestațiile la reevaluare își recapătă drepturile și banii reținuți.",
-            "said": "Persoanele cu handicap cărora li s-au suspendat prestațiile sociale în timpul reevaluării își recapătă drepturile și primesc sumele reținute în luna următoare revocării deciziei"
+            "says": "Ordonanța scoate închirierea imobilelor statului din străinătate de sub regulile licitației publice.",
+            "said": "scoate închirierea imobilelor statului din străinătate de sub regulile licitației publice"
           },
           {
             "model": "claude",
-            "says": "Banii se restituie doar dacă decizia de suspendare e revocată și numai dacă noul certificat nu a fost emis.",
-            "said": "li se restituie banii doar dacă DGASPC revocă decizia («pot fi revocate») sau dacă persoana o cere, și numai dacă noul certificat nu a fost emis"
+            "says": "Derogarea nu atinge art. 333 alin. (5), care cere licitație publică, așa că rămâne neclar dacă MAE poate închiria fără licitație.",
+            "said": "Art. XII derogă de la art. 334-346 din Codul administrativ, dar nu și de la art. 333 alin. (5), care cere licitație publică"
           },
           {
             "model": "codex",
-            "says": "Revocarea nu e automată: deciziile doar pot fi revocate și numai dacă noul certificat nu a fost emis.",
-            "said": "Pentru suspendările deja dispuse, revocarea nu este automată: textul spune că pot fi revocate și cere să nu fi fost emis noul certificat"
+            "says": "Derogarea vizează doar art. 334-346; cerința licitației publice din art. 333 alin. (5) nu este eliminată expres.",
+            "said": "Derogarea vizează art. 334-346; cerința licitației publice din art. 333 alin. (5) nu este eliminată expres."
           }
         ],
-        "text": "Banii se restituie doar după revocarea deciziei de suspendare, pe care art. XVIII o face doar posibilă («pot fi revocate»), și numai dacă noul certificat nu a fost emis. Au dreptate Claude și ChatGPT.",
-        "article": "art. IV din OUG nr. 90/2025",
-        "quote": "urmează să fie restituite în luna următoare celei în care deciziile/dispozițiile sunt revocate din oficiu sau la solicitarea persoanei cu handicap, dacă noul certificat de încadrare în grad de handicap nu a fost emis."
+        "text": "Art. XII derogă numai de la art. 334-346 din Codul administrativ; art. 333 alin. (5), care cere licitație publică la închiriere, rămâne în vigoare. Au dreptate Claude și ChatGPT.",
+        "article": "art. XII",
+        "quote": "Prin derogare de la prevederile art. 334 - 346 din Ordonanța de urgență a Guvernului nr. 57/2019 privind Codul administrativ"
       }
     ]
   }

@@ -36,7 +36,7 @@
     "plainTitle": "Noua lege a psihologilor: cine are voie să facă terapie și ce putere primește Colegiul Psihologilor",
     "summaryTlDr": "Modernizarea era necesară: cere master și examen de intrare și scrie drepturile pacienților. Proiectul a fost însă scris din perspectiva Colegiului și îi dă acestuia puteri cvasi-legislative asupra tuturor entităților din țară, monopol pe formare și restricții de piață care nu sunt justificate printr-un test de proporționalitate.",
     "initiatorClaim": "Inițiatorii spun că Legea nr. 213/2004 este depășită, anterioară sistemului Bologna și aderării la UE, și că lasă loc unor persoane fără pregătire să presteze servicii psihologice. Propun standarde mai înalte de acces, reglementarea specialităților interdisciplinare (psihoterapie, consiliere, psihopedagogie specială, terapie ocupațională) și o guvernanță mai suplă a Colegiului.",
-    "realityCheck": "Legea ridică pragul de acces la profesie (licență plus master, 300 ECTS, examen național) și introduce trei grade profesionale, cu pierderea dreptului de practică dacă stagiarul nu devine specialist în 6 ani. În paralel, transformă Colegiul, o organizație de drept privat, într-un regulator care emite norme obligatorii pentru toate entitățile publice și private (art. 85 alin. 3) și care avizează obligatoriu orice act normativ din domeniu (art. 85 alin. 2). Consiliul Național poate adăuga condiții de acces peste lege (art. 102 lit. y) și controlează exclusiv piața cursurilor de formare (art. 37). Mai multe termene sancționatorii sunt legate de data adoptării unui Statut care încă nu există.",
+    "realityCheck": "Legea ridică pragul de acces la profesie (licență plus master, 300 ECTS, examen național) și introduce trei grade profesionale, cu pierderea dreptului de practică dacă stagiarul nu devine specialist în 6 ani. În paralel, transformă Colegiul, o organizație de drept privat, într-un regulator care emite norme obligatorii pentru toate entitățile publice și private (art. 85 alin. 3) și care avizează obligatoriu orice act normativ din domeniu (art. 85 alin. 2). Consiliul Național poate adăuga condiții de acces peste lege (art. 102 lit. y) și controlează exclusiv piața cursurilor de formare (art. 37). Mai multe termene sancționatorii sunt legate de data adoptării unui Statut care încă nu există. Psihologii angajați de clinici private sau ONG-uri pot oferi servicii doar salariaților și membrilor acestora, nu și pacienților din afară (art. 46).",
     "affectedGroups": [
       "Sănătate & Educație",
       "IMM & Antreprenori",
@@ -201,5 +201,53 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-11-19T16:48:16.179Z",
+    "checkedAt": "2027-01-01T11:34:42.090Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Legea ridică pragul de acces la profesie (licență plus master, 300 ECTS, examen național) și introduce trei grade profesionale, cu pierderea dreptului de practică dacă stagiarul nu devine specialist în 6 ani. În paralel, transformă Colegiul, o organizație de drept privat, într-un regulator care emite norme obligatorii pentru toate entitățile publice și private (art. 85 alin. 3) și care avizează obligatoriu orice act normativ din domeniu (art. 85 alin. 2). Consiliul Național poate adăuga condiții de acces peste lege (art. 102 lit. y) și controlează exclusiv piața cursurilor de formare (art. 37). Mai multe termene sancționatorii sunt legate de data adoptării unui Statut care încă nu există.",
+        "proofs": [
+          {
+            "wrong": null,
+            "why": "Lipsea restricția care îi împiedică pe psihologii angajați în entități private să ofere servicii publicului.",
+            "quote": "psihologul poate furniza serviciile psihologice doar în cadrul entității în cadrul căreia funcționează respectiva structura de psihologie, pentru membrii și salariații acesteia, fără a putea furniza servicii psihologice către terțe persoane",
+            "article": "art. 46 alin. (1) din proiect",
+            "found": "agy"
+          },
+          {
+            "wrong": null,
+            "why": "Excepția de la regimul structurilor de psihologie acoperă doar instituțiile publice, nu clinicile private sau ONG-urile.",
+            "quote": "Dispozițiile alin. (1) nu se aplică structurilor din cadrul instituțiilor sau autorităților publice din domeniile sănătate, educație și protecție socială",
+            "article": "art. 42 alin. (2) din proiect",
+            "found": "agy"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Poate psihologul sancționat disciplinar să meargă în instanță?",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Psihologul sancționat disciplinar poate contesta sancțiunea doar în interiorul Colegiului, nu în instanță.",
+            "said": "sancțiunile disciplinare (inclusiv retragerea dreptului de practică) se contestă doar intern, la Biroul Executiv sau la Consiliul Național."
+          },
+          {
+            "model": "codex",
+            "says": "Proiectul descrie doar contestații interne, dar asta nu înseamnă că legea contenciosului administrativ nu se mai aplică.",
+            "said": "Această asimetrie trebuie corectată, fără a presupune că Legea nr. 554/2004 devine inaplicabilă."
+          }
+        ],
+        "text": "Pentru sancțiuni, proiectul prevede doar contestația la Biroul Executiv sau la Consiliul Național. Instanța apare numai la nesancționare, dar nicio prevedere nu exclude acțiunea în justiție. Textul singur nu tranșează.",
+        "article": "art. 145 alin. (2) din proiect",
+        "quote": "hotărârea motivată a Biroului Executiv prin care a fost aplicată una dintre sancțiunile prevăzute la art. 144 alin. (1) lit. c) și d) poate fi contestată la Consiliul Național al Colegiului"
+      }
+    ]
+  }
 }

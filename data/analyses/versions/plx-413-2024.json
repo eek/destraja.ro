@@ -1,0 +1,108 @@
+{
+  "slug": "plx-413-2024",
+  "billId": "PL-x 413/2024",
+  "updatedAt": "2027-01-01T08:48:50.020Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L267FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 4.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Foștii colaboratori ai Securității și condamnații, excluși din Academia Română",
+      "summaryTlDr": "Persoanele declarate definitiv lucrători sau colaboratori ai Securității, cu activitate de poliție politică, și cele condamnate definitiv la închisoare și nereabilitate nu mai pot fi membri ai Academiei Române. Scopul este legitim, dar textul nu spune dacă academicienii de azi își pierd titlul și nici cine ar decide asta.",
+      "scores": {
+        "agy": 5,
+        "claude": 4,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2024/400/10/3/se457.pdf",
+      "source": "cdep.ro",
+      "riskScore": 4.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Foștii colaboratori ai Securității și condamnații la închisoare nu pot fi membri ai Academiei",
+      "summaryTlDr": "Cei găsiți definitiv lucrători sau colaboratori ai Securității cu activități de poliție politică și cei condamnați la închisoare, nereabilitați, nu mai pot fi membri ai Academiei Române. Scopul este legitim, dar textul nu spune dacă academicienii de azi își pierd titlul și nici cine ar decide asta.",
+      "scores": {
+        "agy": 5,
+        "claude": 4,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat tacit proiectul, fără să schimbe regulile de acces în Academia Română",
+      "summary": "Pe fond nu s-a schimbat nimic: aceleași persoane nu pot fi membri ai Academiei Române. Diferă doar formulele de adoptare și de semnare, iar proiectul a trecut de Senat în forma inițială.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Academicienii în funcție cu astfel de hotărâri definitive riscă să piardă calitatea de membru",
+            "major": true,
+            "article": "art. 6 alin. (2¹)"
+          },
+          {
+            "text": "Condamnații la închisoare sunt excluși până la reabilitare, indiferent de infracțiune, chiar din culpă",
+            "major": true,
+            "article": "art. 6 alin. (2¹)"
+          },
+          {
+            "text": "Interdicție practic pe viață pentru colaboratorii Securității cu activități de poliție politică",
+            "major": true,
+            "article": "art. 6 alin. (2¹)"
+          },
+          {
+            "text": "Textul nu lămurește situația celor condamnați la închisoare cu suspendare",
+            "major": false,
+            "article": "art. 6 alin. (2¹)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Interdicția cere o hotărâre judecătorească definitivă, un criteriu mai obiectiv decât ținuta morală",
+            "major": true,
+            "article": "art. 6 alin. (2¹)"
+          },
+          {
+            "text": "Cei condamnați pot fi membri după reabilitarea de drept sau judecătorească",
+            "major": true,
+            "article": "art. 6 alin. (2¹)"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 4,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "8fc91de7a11e4f93",
+        "b": "5cb68bcabd830244",
+        "findings": "e6d4f3de69454f9c",
+        "prompt": 4
+      },
+      "updatedAt": "2027-01-01T08:48:50.020Z"
+    }
+  ]
+}

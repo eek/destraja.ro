@@ -1,0 +1,86 @@
+{
+  "slug": "plx-139-2024",
+  "billId": "Pl-x 139/2024",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2027-01-01T09:36:40.857Z",
+  "basis": {
+    "text": "SF-005DC1FE",
+    "baseline": "d2eec1a1d6aca675",
+    "analysis": 7,
+    "prompt": 2
+  },
+  "riskScore": 7,
+  "input": {
+    "textChars": 2274,
+    "memoChars": 767,
+    "baseline": {
+      "file": "data/baseline/plx-139-2024.json",
+      "key": "d2eec1a1d6aca675",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Proiectul slăbește sever sancțiunile din legea integrității în vigoare, eliminând nulitatea actelor semnate sub interdicție și amenzile mari, deși mărește o singură amendă pentru responsabilii instituțiilor.",
+  "good": [
+    {
+      "text": "Responsabilii cu declarațiile de avere și șefii instituțiilor care încalcă obligațiile legale riscă amenzi mai mari, de 2.000–6.000 lei, față de 500–2.000 lei acum, iar conducătorii sunt incluși expres.",
+      "article": "art. unic, art. 29 alin. (2)",
+      "quote": "se sancționează cu amendă de la 2.000 lei la 6.000 lei. Aceeași sancțiune se aplică și conducătorului entității respective, dacă acesta nu îndeplinește obligațiile prevăzute de prezenta lege.",
+      "lawQuote": "Nerespectarea obligațiilor prevăzute la art. 6 de către persoanele responsabile cu implementarea prevederilor prezentei legi constituie contravenție și se sancționează cu amendă de la 500 lei la 2.000 lei.",
+      "weight": 2
+    },
+    {
+      "text": "Textul sancționează expres declararea veniturilor prin trimitere la alte acte, blocând practica prin care oficialii evitau să scrie sumele exacte în declarația de avere.",
+      "article": "art. unic, art. 29 alin. (1)",
+      "quote": "nedeclararea, în declarația întocmită potrivit anexei nr. 1, a cuantumului veniturilor realizate, sau declararea acestora cu trimitere la alte înscrisuri constituie contravenție și se sancționează cu amendă de la 2.000 lei la 6.000 lei.",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Elimină nulitatea absolută a actelor și contractelor încheiate direct sau prin interpuși de persoanele cu interdicție de 3 ani, lăsând instituțiile fără temeiul expres de anulare a acestor decizii.",
+      "article": "art. unic (elimină actualul art. 29 alin. (6))",
+      "quote": null,
+      "lawQuote": "toate actele juridice sau administrative încheiate direct de către persoana căreia i se aplică interdicția sau prin persoane interpuse, cu încălcarea dispozițiilor legale privind perioada de interdicție de până la 3 ani, sunt lovite de nulitate absolută",
+      "weight": 3
+    },
+    {
+      "text": "Elimină amenda de 5.000–50.000 lei pentru oficialii care încalcă interdicția de 3 ani de a ocupa funcții publice; interdicția rămâne în lege, dar pierde principala sancțiune financiară.",
+      "article": "art. unic (elimină actualul art. 29 alin. (5))",
+      "quote": null,
+      "lawQuote": "Nerespectarea perioadei de interdicție de până la 3 ani în conformitate cu prevederile art. 25 constituie contravenție și se sancționează cu amendă de la 5.000 lei la 50.000 lei.",
+      "weight": 3
+    },
+    {
+      "text": "Scade amenda maximă pentru nedepunerea declarațiilor de la 10.000 la 6.000 lei și elimină amenda generală pentru omiterea averilor, funcțiilor sau intereselor, păstrând expres doar veniturile.",
+      "article": "art. unic, art. 29 alin. (1) (elimină actualul alin. (3))",
+      "quote": "a cuantumului veniturilor realizate, sau declararea acestora cu trimitere la alte înscrisuri constituie contravenție și se sancționează cu amendă de la 2.000 lei la 6.000 lei.",
+      "lawQuote": "Nedeclararea datelor și informațiilor în declarațiile întocmite potrivit anexelor nr. 1 și 2 constituie contravenție și se sancționează cu amendă de la 2.000 lei la 10.000 lei.",
+      "weight": 2
+    },
+    {
+      "text": "Reduce amenda pentru neaplicarea sancțiunii sau neconstatarea încetării funcției de la 5.000–10.000 la 2.000–6.000 lei și nu mai indică expres persoanele cu atribuții de numire ori sancționare.",
+      "article": "art. unic, art. 29 alin. (3)",
+      "quote": "Neaplicarea sancțiunii disciplinare sau neconstatarea încetării funcției publice, după caz, atunci când actul de constatare a rămas definitiv, constituie contravenție și se sancționează cu amendă de la 2.000 lei la 6.000 lei, dacă fapta nu constituie infracțiune.",
+      "lawQuote": "de către persoanele care au atributul numirii sau, după caz, al sancționării, atunci când actul de constatare a rămas definitiv, constituie contravenție și se sancționează cu amendă de la 5.000 lei la 10.000 lei",
+      "weight": 2
+    },
+    {
+      "text": "Elimină regula generală de delimitare față de infracțiuni pentru primele alineate și conține greșeli de redactare (formulări repetate, ghilimele plasate greșit și motivare necorelată cu legea în vigoare).",
+      "article": "art. unic (elimină actualul art. 29 alin. (7))",
+      "quote": null,
+      "lawQuote": "Faptele prevăzute la alin. (1)-(5) constituie contravenții dacă nu au fost săvârșite în astfel de condiții încât să fie considerate, potrivit legii penale, infracțiuni și se sancționează conform acestora.",
+      "weight": 1
+    }
+  ],
+  "fix": null,
+  "quotes": {
+    "checked": 4,
+    "verified": 4,
+    "lawChecked": 6,
+    "lawVerified": 6
+  }
+}

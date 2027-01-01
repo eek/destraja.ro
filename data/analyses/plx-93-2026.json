@@ -33,8 +33,8 @@
   "consensus": {
     "riskScore": 7.3,
     "riskLevel": "red",
-    "plainTitle": "Apă mai ieftină prin lege: plafon la factură, cișmele obligatorii și apă gratis în restaurante",
-    "summaryTlDr": "Scopul e legitim, iar apa gratuită la restaurant e o măsură rezonabilă. Miezul proiectului, plafonul general de circa 5,15 lei/mc care include și canalizarea, cere însă compensații de miliarde fără sursă de finanțare. La asta se adaugă un termen deja expirat și interdicții vagi sancționate cu amenzi de până la 100.000 lei.",
+    "plainTitle": "Apă mai ieftină prin lege: plafon la factură, cișmele obligatorii și amenzi pentru restaurantele fără apă gratis",
+    "summaryTlDr": "Scopul e legitim, iar amenda pentru restaurantele fără apă gratuită e o măsură rezonabilă. Miezul proiectului, plafonul general de circa 5,15 lei/mc care include și canalizarea, cere însă compensații de miliarde fără sursă de finanțare. La asta se adaugă un termen deja expirat și interdicții vagi sancționate cu amenzi de până la 100.000 lei.",
     "initiatorClaim": "Inițiatorii spun că vor să garanteze accesul universal și accesibil la apă potabilă, să protejeze gospodăriile de scumpirea serviciilor de apă-canal, să ofere apă gratuită în spații publice și restaurante și să ferească micii agricultori de costuri și de acapararea apei de către firme.",
     "realityCheck": "Art. 1 plafonează tariful casnic la 0,2% din salariul minim net pe mc, cu canalizarea și epurarea incluse și nedetaliate în factură. Diferența trebuie acoperită de autorități care doar «vor lua măsuri», fără mecanism, termen sau sursă, iar operatorul e cel amendat dacă depășește plafonul. Termenul pentru cișmele (30.06.2026) a trecut deja, deci UAT-urile ar fi în contravenție din prima zi. Modificările la Legea apelor introduc un plafon de preț derizoriu, cu sfera de aplicare neclară, și interzic «acumularea» apei sub amenzi de 50.000–100.000 lei, fără autoritate de constatare.",
     "affectedGroups": [
@@ -192,5 +192,63 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-11-24T15:08:40.743Z",
+    "checkedAt": "2027-01-01T11:30:42.161Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Apă mai ieftină prin lege: plafon la factură, cișmele obligatorii și apă gratis în restaurante",
+        "proofs": [
+          {
+            "wrong": "apă gratis în restaurante",
+            "why": "Apa gratuită pentru clienții restaurantelor e prevăzută deja în lege din 2024; noutatea proiectului e obligația directă a restaurantelor, sancționată cu amendă.",
+            "quote": "furnizarea gratuită a apei potabile prin rețeaua de distribuție, pentru consumatorii din restaurante, cantine și servicii de catering.",
+            "article": "art. 16 alin. (4) lit. d) din OG nr. 7/2023"
+          },
+          {
+            "wrong": "apă gratis în restaurante",
+            "why": "Ce adaugă proiectul este obligația directă a restaurantelor și cantinelor, cu amendă pentru refuz.",
+            "quote": "Toate restaurantele și cantinele sunt obligate să pună la dispoziția fiecărui client, la cerere, apă potabilă gratuit, servită într-un recipient reutilizabil, sub sancțiunea unei amenzi de la 1.000 lei la 2.000 lei.",
+            "article": "art. 2 pct. 2 din proiect (noul art. 21 alin. (4) din OG nr. 7/2023)"
+          }
+        ]
+      },
+      {
+        "field": "summaryTlDr",
+        "before": "Scopul e legitim, iar apa gratuită la restaurant e o măsură rezonabilă. Miezul proiectului, plafonul general de circa 5,15 lei/mc care include și canalizarea, cere însă compensații de miliarde fără sursă de finanțare. La asta se adaugă un termen deja expirat și interdicții vagi sancționate cu amenzi de până la 100.000 lei.",
+        "proofs": [
+          {
+            "wrong": "apa gratuită la restaurant",
+            "why": "Apa gratuită la restaurant există deja în legea în vigoare din 2024; măsura nouă a proiectului este amenda aplicată restaurantelor care o refuză.",
+            "quote": "furnizarea gratuită a apei potabile prin rețeaua de distribuție, pentru consumatorii din restaurante, cantine și servicii de catering.",
+            "article": "art. 16 alin. (4) lit. d) din OG nr. 7/2023"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Studiul hidrogeologic pentru fântânile micilor ferme",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Extinderea folosinței libere la fermele de până la 5 ha permite săparea fântânilor de irigat fără studiu hidrogeologic.",
+            "said": "Fântânile de irigat pot fi astfel săpate fără studiu hidrogeologic, contrar art. 9 alin. (4)."
+          },
+          {
+            "model": "codex",
+            "says": "Regula care cere studii hidrogeologice pentru apele subterane nu e abrogată și rămâne valabilă și pentru micile ferme.",
+            "said": "Art. 9 alin. (1) și (4), precum și celelalte reguli privind autorizarea, studiile hidrogeologice și protecția resurselor nu sunt abrogate; proiectul nu poate fi prezentat ca eliminând toate aceste condiții."
+          }
+        ],
+        "text": "Proiectul modifică doar alin. (2) și adaugă alin. (2¹)-(2³) la art. 9; alin. (4), care cere studii hidrogeologice pentru apele subterane, rămâne în vigoare. Are dreptate ChatGPT.",
+        "article": "art. 9 alin. (4) din Legea nr. 107/1996",
+        "quote": "Utilizarea apelor subterane se face pe baza rezervelor determinate prin studii hidrogeologice."
+      }
+    ]
+  }
 }

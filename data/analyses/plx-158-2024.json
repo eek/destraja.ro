@@ -36,7 +36,7 @@
     "plainTitle": "Ambulanțe doar cu medic la bord, nu mai vechi de 5 ani, și 10 minute de sosire peste tot. Aplicabil imediat, fără bani și fără tranziție",
     "summaryTlDr": "Intenția este bună: ambulanțe noi și medic în echipaj. Efectul mecanic este însă riscant. Proiectul scoate imediat din uz legal mare parte din parcul auto și echipajele de asistenți, într-un sistem cu deficit de medici de circa 50%, și impune termene de 10 minute la toate cazurile, inclusiv la sat, pe care statul nu le poate respecta. Fără perioadă de tranziție și fără sursă de finanțare, proiectul riscă să reducă numărul de intervenții, nu să le îmbunătățească.",
     "initiatorClaim": "Inițiatorii spun că serviciile de ambulanță sunt subdotate, au parc auto vechi și intervin fără medic, ceea ce aglomerează UPU. Vor echipaje obligatoriu cu medic, ambulanțe de cel mult 5 ani sau 300.000 km și timpi de sosire mai scurți. Estimează 625 mil. lei pentru 1.500 de ambulanțe, din fonduri UE.",
-    "realityCheck": "Proiectul abrogă definițiile ambulanțelor tip B, A1, A2 și a transportului sanitar neasistat. Le înlocuiește cu o singură „ambulanță destinată intervenției medicale”, cu medic obligatoriu, vechime de cel mult 5 ani și cel mult 300.000 km. Această categorie devine singurul mijloc permis pentru asistența publică (art. 97 alin. 6) și pentru serviciile private de urgență (art. 101 alin. 1). Proiectul nu are dispoziții tranzitorii, nu stabilește o dată de intrare în vigoare amânată și nu prevede finanțare. Expunerea de motive arată chiar ea că, de exemplu, 163 din 295 de ambulanțe SABIF au peste 10 ani, deci ar deveni neconforme a doua zi. Abrogarea art. 113 alin. (4) elimină și interdicția de a folosi ambulanțele de urgență pentru consultații la domiciliu, ceea ce poate reduce disponibilitatea lor pentru urgențe reale.",
+    "realityCheck": "Proiectul abrogă definițiile ambulanțelor tip B, A1, A2 și a transportului sanitar neasistat. Le înlocuiește cu o singură „ambulanță destinată intervenției medicale”, cu medic obligatoriu, vechime de cel mult 5 ani și cel mult 300.000 km. Această categorie devine singurul tip de ambulanță permis pentru asistența publică (art. 97 alin. 6) și pentru serviciile private de urgență (art. 101 alin. 1). Proiectul nu are dispoziții tranzitorii, nu stabilește o dată de intrare în vigoare amânată și nu prevede finanțare. Expunerea de motive arată chiar ea că, de exemplu, 163 din 295 de ambulanțe SABIF au peste 10 ani, deci ar deveni neconforme a doua zi. Abrogarea art. 113 alin. (4) elimină și interdicția de a folosi ambulanțele de urgență pentru consultații la domiciliu, ceea ce poate reduce disponibilitatea lor pentru urgențe reale.",
     "affectedGroups": [
       "Sănătate & Educație",
       "Toți cetățenii",
@@ -163,5 +163,63 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-11T09:01:24.168Z",
+    "checkedAt": "2027-01-01T11:31:53.165Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Proiectul abrogă definițiile ambulanțelor tip B, A1, A2 și a transportului sanitar neasistat. Le înlocuiește cu o singură „ambulanță destinată intervenției medicale”, cu medic obligatoriu, vechime de cel mult 5 ani și cel mult 300.000 km. Această categorie devine singurul mijloc permis pentru asistența publică (art. 97 alin. 6) și pentru serviciile private de urgență (art. 101 alin. 1). Proiectul nu are dispoziții tranzitorii, nu stabilește o dată de intrare în vigoare amânată și nu prevede finanțare. Expunerea de motive arată chiar ea că, de exemplu, 163 din 295 de ambulanțe SABIF au peste 10 ani, deci ar deveni neconforme a doua zi. Abrogarea art. 113 alin. (4) elimină și interdicția de a folosi ambulanțele de urgență pentru consultații la domiciliu, ceea ce poate reduce disponibilitatea lor pentru urgențe reale.",
+        "proofs": [
+          {
+            "wrong": "singurul mijloc permis",
+            "why": "Noul art. 97 alin. (6) cere acest tip de ambulanță, dar permite în continuare și nave, aeronave și alte mijloace autorizate de Ministerul Sănătății.",
+            "quote": "În acordarea asistenței medicale publice de urgență se pot utiliza și nave, aeronave, precum și alte mijloace autorizate de Ministerul Sănătății.",
+            "article": "art. unic pct. 5 (art. 97 alin. (6))"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Dispare transportul sanitar neasistat pentru pacienți?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Proiectul elimină transportul sanitar neasistat, iar pacienții rămân fără acest serviciu.",
+            "said": "lăsând pacienții fără intervenții și fără transport sanitar neasistat"
+          },
+          {
+            "model": "codex",
+            "says": "Dispar doar definițiile. Legea care rămâne pomenește în continuare transportul neasistat, deci activitatea nu dispare sigur.",
+            "said": "continuă să menționeze echipaje fără medic, ambulanțe B ori transport neasistat. Rezultă necorelări, nu dispariția certă a tuturor acestor activități."
+          }
+        ],
+        "text": "Proiectul abrogă doar definiția (art. 92 lit. o). Art. 100 alin. (3), nemodificat, permite în continuare transportul sanitar neasistat prin furnizori privați cu contract cu casa de asigurări. Are dreptate ChatGPT.",
+        "article": "art. 100 alin. (3) din Legea nr. 95/2006",
+        "quote": "Consultațiile de urgență la domiciliu și transportul sanitar neasistat pot fi realizate și de furnizori privați prin relație contractuală directă cu casa de asigurări de sănătate"
+      },
+      {
+        "topic": "Are proiectul o sursă de finanțare?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Proiectul încalcă Constituția, pentru că nu indică sursa de finanțare a cheltuielilor mari pe care le produce.",
+            "said": "încalcă art. 138 alin. (5) privind indicarea sursei de finanțare, generând cheltuieli bugetare masive"
+          },
+          {
+            "model": "codex",
+            "says": "O sursă generală de finanțare există deja, iar documentele nu arată că procedura a fost omisă.",
+            "said": "sursa generală de finanțare există deja, iar documentele furnizate nu dovedesc omiterea procedurii"
+          }
+        ],
+        "text": "Noul art. 100 alin. (2) numește bugetul de stat, prin Ministerul Sănătății, și alte surse legale, ca și legea de azi, dar nu alocă bani pentru ambulanțe sau medici noi. Textul nu lămurește singur disputa.",
+        "article": "art. unic pct. 7 (art. 100 alin. (2))",
+        "quote": "Finanțarea serviciilor de ambulanță județene, respectiv a Serviciului de Ambulanță București-Ilfov se asigură de la bugetul de stat prin bugetul Ministerului Sănătății, precum și din alte surse prevăzute prin lege."
+      }
+    ]
   }
 }

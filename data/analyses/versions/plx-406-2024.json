@@ -1,0 +1,128 @@
+{
+  "slug": "plx-406-2024",
+  "billId": "PL-x 406/2024",
+  "updatedAt": "2027-01-01T08:47:15.262Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L337FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 5.7,
+      "riskLevel": "yellow",
+      "plainTitle": "300 lei netaxați la salariul minim și pedepse penale pentru accize neplătite",
+      "summaryTlDr": "Firmele cu depozite de alcool, tutun sau carburanți riscă 2-7 ani de închisoare pentru cei vinovați dacă mută marfa în alt depozit înainte de plata accizei, fără prag minim de valoare. Salariații cu salariul minim câștigă: suma netaxată a crescut de la 200 la 300 de lei pe lună.",
+      "scores": {
+        "agy": 7,
+        "claude": 4,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2024/400/00/6/se452.pdf",
+      "source": "cdep.ro",
+      "riskScore": 5.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Plata accizelor înainte de mutarea mărfii, 300 de lei neimpozitați din salariul minim și chiria sediului UE pentru securitate cibernetică",
+      "summaryTlDr": "Ordonanța este în mare parte utilă: crește temporar venitul net la salariul minim și închide o portiță reală de evaziune la accize. Are însă două probleme. Pune închisoare de 2–7 ani pentru o simplă condiție de plată anticipată. Include și o măsură fără legătură cu fiscalitatea (chiria sediului ECCC), pentru care preambulul nu justifică urgența.",
+      "scores": {
+        "agy": 6,
+        "claude": 4,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a aprobat ordonanța fără schimbări de fond: rămân acciza plătită în avans și cei 300 de lei netaxați",
+      "summary": "Senatul a adoptat proiectul fără să schimbe regulile din ordonanță. A adăugat doar data ordonanței și numărul Monitorului Oficial. Pentru cetățeni și firme, efectele sunt aceleași ca în forma inițiatorului.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Închisoare 2-7 ani pentru mutarea produselor accizabile fără plata accizei, fără prag valoric",
+            "major": true,
+            "article": "art. I pct. 5 și 7 (art. 452 Cod fiscal)"
+          },
+          {
+            "text": "Infracțiunea nu cere intenție de evaziune sau prejudiciu; o eroare de calcul poate fi vizată",
+            "major": true,
+            "article": "art. I pct. 5-7 (art. 452 Cod fiscal)"
+          },
+          {
+            "text": "Firmele plătesc acciza înainte de încasare, chiar când doar mută marfa; cele mici suferă",
+            "major": true,
+            "article": "art. I pct. 1 (art. 345 alin. (3^1) și (3^3) Cod fiscal)"
+          },
+          {
+            "text": "Creșterea sumei netaxate costă bugetul circa 261 de milioane de lei în 5 luni",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Textul nu spune clar până când se aplică suma netaxată de 300 de lei",
+            "major": false,
+            "article": "art. II"
+          }
+        ],
+        "good": [
+          {
+            "text": "Salariații cu salariul minim au 300 de lei netaxați lunar, în loc de 200",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Angajatorii plătesc o contribuție asiguratorie pentru muncă mai mică",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Marfa cu acciza plătită poate fi ținută și în alte locuri de depozitare",
+            "major": true,
+            "article": "art. I pct. 3 (art. 375 alin. (1) lit. f) Cod fiscal)"
+          },
+          {
+            "text": "Dispare infracțiunea de depozitare în afara spațiilor declarate",
+            "major": true,
+            "article": "art. I pct. 6 (art. 452 alin. (1) lit. c^1) Cod fiscal)"
+          },
+          {
+            "text": "Marfa mutată circulă cu aviz cu mențiunea «accize plătite», ușor de verificat",
+            "major": false,
+            "article": "art. I pct. 1 (art. 345 Cod fiscal)"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 2,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "cbd4738854e7fc4b",
+        "b": "67303f3d9f72c619",
+        "findings": "2c473cef53a9d0a6",
+        "prompt": 4
+      },
+      "updatedAt": "2027-01-01T08:47:15.262Z"
+    }
+  ]
+}

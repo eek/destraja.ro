@@ -182,5 +182,50 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-11-24T14:54:14.216Z",
+    "checkedAt": "2027-01-01T11:26:33.647Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "Ce declanșează prezumția că executarea e abuzivă",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Executarea e prezumată abuzivă doar pentru că debitorul are copii minori, indiferent de buna-credință a creditorului.",
+            "said": "Art. 5 alin. (3) instituie o prezumție de abuz doar pentru că debitorul are copii minori, indiferent de buna-credință a creditorului."
+          },
+          {
+            "model": "codex",
+            "says": "Prezumțiile apar doar când creditorul nu și-a îndeplinit obligația de a propune o alternativă înainte de executare.",
+            "said": "Încălcarea obligației produce prezumții de executare intempestivă sau abuzivă"
+          }
+        ],
+        "text": "Prezumția de abuz apare doar dacă sunt îndeplinite două condiții: creditorul nu a propus înainte o măsură de prevenire, iar debitorul are copii minori în întreținere. Are dreptate ChatGPT.",
+        "article": "art. 5 alin. (3)",
+        "quote": "Neîndeplinirea obligației prevăzute la alin. (1) antrenează prezumția de caracter intempestiv al executării silite, iar în cazul în care debitorul are în întreținere copii minori, antrenează prezumția de caracter abuziv al executării silite"
+      },
+      {
+        "topic": "Aplicarea legii la executările deja începute",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Aplicarea legii la executările în curs este retroactivitate flagrantă, interzisă de art. 15 alin. (2) din Constituție.",
+            "said": "Art. 15 alin. (2) – retroactivitatea flagrantă din Art. 10 asupra executărilor în curs"
+          },
+          {
+            "model": "codex",
+            "says": "Aplicarea unor reguli procedurale noi la executări în curs nu este automat retroactivă. Contează doar dacă sunt afectate efectele deja produse.",
+            "said": "aplicarea unei reguli procedurale noi unei executări în curs nu este automat retroactivă"
+          }
+        ],
+        "text": "Art. 10 aplică legea și executărilor în curs, fără să protejeze expres actele deja făcute. Textul nu lămurește dacă asta e retroactivitate interzisă. Decide Curtea Constituțională.",
+        "article": "art. 10",
+        "quote": "Prezenta lege este aplicabilă și procedurilor de executare silită aflate în curs de derulare"
+      }
+    ]
+  }
 }

@@ -1,0 +1,113 @@
+{
+  "slug": "plx-414-2024",
+  "billId": "PL-x 414/2024",
+  "updatedAt": "2027-01-01T09:01:02.770Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L276FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 2.7,
+      "riskLevel": "green",
+      "plainTitle": "Salariații cu venituri și din alte surse se pot asigura separat pentru concediu medical",
+      "summaryTlDr": "Proiect util: salariatul care câștigă și din altă activitate, de exemplu ca PFA, s-ar putea asigura voluntar pentru concediu medical și la acel venit, lucru interzis azi. Nu introduce taxe sau obligații, dar formularea e prea vagă, mai ales pentru pensionarii care lucrează și pentru cumulul indemnizațiilor.",
+      "scores": {
+        "agy": 3,
+        "claude": 2,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2024/400/10/4/se459.pdf",
+      "source": "cdep.ro",
+      "riskScore": 2.7,
+      "riskLevel": "green",
+      "plainTitle": "Salariații cu PFA sau alte venituri își vor putea face și asigurare de concediu medical",
+      "summaryTlDr": "Cine are și salariu, și venituri din activități independente se va putea asigura voluntar pentru concediu medical, ceea ce azi îi este interzis. Schimbarea e utilă și opțională, dar textul nu spune cum se combină cele două indemnizații și poate crea probleme pensionarilor care lucrează.",
+      "scores": {
+        "agy": 3,
+        "claude": 2,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat tacit proiectul, fără nicio schimbare de fond față de forma inițiatorului",
+      "summary": "Regula propusă a rămas identică: și cei care au, pe lângă salariu, o altă situație se pot asigura voluntar pentru concedii medicale. Diferă doar formulele de adoptare și semnăturile, deci riscurile sunt aceleași.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Pensionarii care lucrează pot ajunge într-o zonă neclară, din cauza alin. (5) neschimbat",
+            "major": true,
+            "article": "art. 1 alin. (2)"
+          },
+          {
+            "text": "Nu precizează dacă indemnizațiile din salariu și din contract se plătesc separat",
+            "major": true,
+            "article": "art. 1 alin. (2)"
+          },
+          {
+            "text": "Cuvântul „exclusiv” nu e explicat; casele de asigurări îl pot interpreta diferit",
+            "major": false,
+            "article": "art. 1 alin. (2)"
+          },
+          {
+            "text": "Nu spune cum se aplică plafoanele când există două asigurări",
+            "major": false,
+            "article": "art. 1 alin. (2)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Salariații cu activități independente se pot asigura voluntar pentru concedii și indemnizații",
+            "major": true,
+            "article": "art. 1 alin. (2)"
+          },
+          {
+            "text": "Șomerii indemnizați care au și altă situație pot încheia contract de asigurare",
+            "major": true,
+            "article": "art. 1 alin. (2)"
+          },
+          {
+            "text": "Asigurarea rămâne opțională, cu o contribuție de 1% din venitul asigurat",
+            "major": false,
+            "article": "art. 1 alin. (2)"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 4,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "1d12927c8af228de",
+        "b": "5fd61246186c6f74",
+        "findings": "5aa00d7a7e4dd0ad",
+        "prompt": 4
+      },
+      "updatedAt": "2027-01-01T09:01:02.770Z"
+    }
+  ]
+}

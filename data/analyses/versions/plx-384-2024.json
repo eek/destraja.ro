@@ -1,0 +1,158 @@
+{
+  "slug": "plx-384-2024",
+  "billId": "PL-x 384/2024",
+  "updatedAt": "2027-01-01T08:45:12.720Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L306FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 4.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Drumuri prin „Anghel Saligny” și unde apa și canalizarea se fac pe alte fonduri publice",
+      "summaryTlDr": "Comunele și orașele ar putea pierde finanțarea proiectelor aprobate dacă nu depun actele în 3 ani, termen care ar putea lovi și listele vechi. Ideea principală, deblocarea drumurilor unde apa și canalizarea au altă finanțare publică, e utilă, dar e scrisă confuz.",
+      "scores": {
+        "agy": 5,
+        "claude": 4,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2024/300/80/4/se438.pdf",
+      "source": "cdep.ro",
+      "riskScore": 3.3,
+      "riskLevel": "green",
+      "plainTitle": "Drumuri prin „Anghel Saligny” și acolo unde apa și canalizarea au finanțare din alte surse",
+      "summaryTlDr": "Primarii și reprezentanții operatorilor de apă care semnează declarații false riscă dosar penal, însă regula protejează drumurile noi de spargerea pentru țevi. Legea este în principal tehnică și utilă, dar are scăpări de redactare care pot bloca unele proiecte.",
+      "scores": {
+        "agy": 4,
+        "claude": 3,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "mai_putin_riscant",
+      "headline": "Dispare regula prin care localitățile pierdeau finanțarea dacă nu trimiteau actele în 3 ani",
+      "summary": "Localitățile nu mai riscă, prin acest proiect, să piardă banii pentru investiții dacă întârzie 3 ani cu actele. În schimb, excepția pentru drumuri trece de la rețelele finanțate prin POIM la cele din Dezvoltare Durabilă, fără reguli de tranziție.",
+      "changes": [
+        {
+          "title": "Nu se mai pierde finanțarea după 3 ani",
+          "text": "A fost scos art. II, care elimina de pe listă investițiile fără acte trimise în 3 ani. Textul inițial nu prevedea notificare, prelungire sau excepții pentru întârzieri fără vina localității.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. II",
+          "before": "în termen de 3 ani de la aprobarea listelor obiectivelor de investiții prevăzute la alin. (3), obiectivul de investiții pentru care nu au fost transmise documentele va fi eliminat din listă.",
+          "after": null,
+          "beforeAbsent": false,
+          "afterAbsent": true
+        },
+        {
+          "title": "Rețelele finanțate prin POIM ies din excepție",
+          "text": "Art. 5 alin. (1) nu mai cuprinde POIM și nu are normă tranzitorie. Sunt prinse localitățile cu rețele plătite prin POIM, dar fără contract semnat pentru drum: pot pierde excepția.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 5 alin. (1)",
+          "before": "sunt finanțate în cadrul Programului Operațional Infrastructură Mare, Programului Național de Redresare și Reziliență (PNRR)",
+          "after": "sunt finanțate în cadrul Programului Operațional Dezvoltare Durabilă, Programului Național de Redresare și Reziliență (PNRR)",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Intră rețelele finanțate prin Dezvoltare Durabilă",
+          "text": "Localitățile pot primi bani pentru drum și când apa sau canalizarea e plătită prin Dezvoltare Durabilă. Operatorul regional declară pe propria răspundere că rețelele nu afectează drumul.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 5 alin. (1) și (2)",
+          "before": "soluția tehnică aplicată pentru sistemele finanțate prin Programul Operațional Infrastructură Mare, nu implică intervenții asupra drumului",
+          "after": "soluția tehnică aplicată pentru sistemele finanțate prin Programul Operațional Dezvoltare Durabilă, nu implică intervenții asupra drumului",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Scutirea de condiții pentru drumuri se restrânge",
+          "text": "Inițial, localitățile erau scutite de condițiile din art. 4 alin. (6) și (7) din OUG 95/2021. Acum sunt scutite doar de cele din alin. (6), deci alin. (7) nu mai e exceptat.",
+          "effect": "mai_rau",
+          "major": false,
+          "article": "art. 5 alin. (1)",
+          "before": "fără a fi necesară îndeplinirea condițiilor prevăzute la art. 4 alin. (6) și (7) din aceeași ordonanță de urgență",
+          "after": "fără a fi necesară îndeplinirea condițiilor prevăzute la art.4 alin.(6) din aceeași ordonanță de urgență",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Cine semnează pentru beneficiar, de regulă primarul, răspunde penal pentru declarații false",
+            "major": true,
+            "article": "art. 5 alin. (2) și (3)"
+          },
+          {
+            "text": "Localitățile cu rețele prin POIM, fără contract de drum, pot pierde excepția",
+            "major": true,
+            "article": "art. 5 alin. (1)"
+          },
+          {
+            "text": "Asfaltarea și plata constructorilor pot întârzia până la recepția lucrărilor",
+            "major": false,
+            "article": "art. 5 alin. (3)"
+          },
+          {
+            "text": "Scutirea nu mai acoperă condițiile din art. 4 alin. (7) din OUG 95/2021",
+            "major": false,
+            "article": "art. 5 alin. (1)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Drumuri finanțabile și lângă rețele plătite prin Dezvoltare Durabilă, PNRR, Fondul de Mediu, CNI",
+            "major": true,
+            "article": "art. 5 alin. (1)"
+          },
+          {
+            "text": "Scade riscul ca drumul nou să fie spart pentru apă și canalizare",
+            "major": false,
+            "article": "art. 5 alin. (2) și (3)"
+          },
+          {
+            "text": "Recepția se poate face pe porțiuni, ceea ce reduce întârzierile",
+            "major": false,
+            "article": "art. 5 alin. (3)"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 6,
+        "removed": 12,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "fa7930f8232de5f1",
+        "b": "b345d3a1a8b66c45",
+        "findings": "19d840e0cf898e25",
+        "prompt": 4
+      },
+      "updatedAt": "2027-01-01T08:45:12.720Z"
+    }
+  ]
+}

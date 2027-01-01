@@ -178,5 +178,32 @@
         "reluare"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-12-17T13:24:16.796Z",
+    "checkedAt": "2027-01-01T11:29:11.338Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "Ce se întâmplă cu prestatorii neafiliați din paradisuri fiscale",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Rescrierea lit. f) scoate din lege nedeductibilitatea serviciilor artificiale de la prestatori neafiliați din state fără schimb de informații.",
+            "said": "Rescrierea integrală a lit. f) elimină din lege nedeductibilitatea serviciilor artificiale de la prestatori NEAFILIAȚI din state fără schimb de informații"
+          },
+          {
+            "model": "codex",
+            "says": "Acele cheltuieli nu devin automat deductibile, pentru că lit. f^1), art. 11 și celelalte reguli fiscale rămân aplicabile.",
+            "said": "Aceasta nu înseamnă că respectivele cheltuieli devin automat deductibile: art. 11, lit. f^1) și celelalte condiții fiscale rămân aplicabile."
+          }
+        ],
+        "text": "Proiectul nu modifică lit. f^1), care rămâne în vigoare. Tranzacțiile fără scop economic cu prestatori din state aflate pe lista neagră a UE rămân nedeductibile. Aici are dreptate ChatGPT. Pentru celelalte state, textul nu lămurește.",
+        "article": "art. 25 alin. (4) lit. f^1) din Legea nr. 227/2015",
+        "quote": "cheltuielile privind tranzacțiile efectuate cu o persoană situată într-un stat care, la data înregistrării cheltuielilor, este inclus în anexa I din Lista UE a jurisdicțiilor necooperante în scopuri fiscale"
+      }
+    ]
+  }
 }

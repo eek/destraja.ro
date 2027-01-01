@@ -1,7 +1,7 @@
 {
   "slug": "plx-551-2026",
   "billId": "PL-x 551/2026",
-  "updatedAt": "2026-11-30T22:47:03.849Z",
+  "updatedAt": "2027-01-01T09:01:16.335Z",
   "plan": [
     "initiator",
     "senat",
@@ -23,7 +23,8 @@
         "codex": 2
       },
       "method": "whole-text-v1",
-      "agyModel": "gemini-4-neon-high"
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
     },
     {
       "key": "senat",
@@ -40,7 +41,8 @@
         "codex": 3
       },
       "method": "whole-text-v1",
-      "agyModel": "gemini-4-neon-high"
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
     },
     {
       "key": "camera",
@@ -57,7 +59,8 @@
         "codex": 2
       },
       "method": "whole-text-v1",
-      "agyModel": "gemini-4-neon-high"
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
     }
   ],
   "changes": [
@@ -65,70 +68,70 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat textul inițiatorului; s-a completat doar data adoptării",
-      "summary": "Senatul a adoptat proiectul fără modificări de fond: s-a completat doar data adoptării, 24 august 2026. Prelungirea cu 2 ani a contractelor PNDL rămâne aceeași, cu aceleași neclarități de redactare.",
+      "headline": "Senatul a adoptat proiectul fără nicio schimbare de fond față de forma inițiatorului",
+      "summary": "Regulile au rămas aceleași: contractele PNDL se pot prelungi cu 2 ani, la cererea beneficiarilor. S-a completat doar data adoptării în Senat, așa că riscurile și neclaritățile inițiale există și acum.",
       "changes": [],
       "remaining": {
         "problems": [
-          {
-            "text": "„Cu cel mult 3 luni anterior” e formulat invers; neclar ce obiective sunt eligibile",
-            "major": true,
-            "article": "art. 1"
-          },
-          {
-            "text": "Etapa I legată de 2026, etapa a II-a de 2027; expunerea arată alte termene",
-            "major": true,
-            "article": "art. 1"
-          },
           {
             "text": "Nu spune dacă ministerul poate refuza prelungirea și pe ce criterii",
             "major": true,
             "article": "art. 1"
           },
           {
-            "text": "Fără fișă financiară pentru cei 2,13 miliarde lei rămași de decontat",
+            "text": "Nu cere beneficiarilor condiții de performanță sau monitorizare, deși prelungirile s-au tot repetat",
+            "major": true,
+            "article": "art. 1"
+          },
+          {
+            "text": "Nu arată pe ce ani se plătesc cei 2.134.095.405 lei rămași de decontat",
             "major": true,
             "article": null
           },
           {
-            "text": "Prelungire fixă de 2 ani, nu „până la 2 ani” ca în OUG 28/2013",
+            "text": "Leagă literal etapa I de 2026 și etapa II de 2027, contrar expunerii",
+            "major": true,
+            "article": "art. 1"
+          },
+          {
+            "text": "„Cu cel mult 3 luni anterior” este neclar și pare invers logicii",
             "major": false,
             "article": "art. 1"
           },
           {
-            "text": "Nu există termen pentru cererea beneficiarului față de termenul de 15 zile al ministerului",
+            "text": "Prelungire fixă de 2 ani, neadaptată stadiului real al lucrărilor",
+            "major": false,
+            "article": "art. 1"
+          },
+          {
+            "text": "„Acestea” poate trimite la obiectivele de investiții, nu la contractele de finanțare",
+            "major": false,
+            "article": "art. 1"
+          },
+          {
+            "text": "Lipsește termenul până la care beneficiarii pot cere prelungirea",
             "major": false,
             "article": "art. 2"
-          },
-          {
-            "text": "Pronumele „acestea” poate fi citit ca referindu-se la obiective, nu la contracte",
-            "major": false,
-            "article": "art. 1"
-          },
-          {
-            "text": "A cincea prelungire succesivă, fără condiții de performanță sau monitorizare a beneficiarilor",
-            "major": false,
-            "article": "art. 1"
           }
         ],
         "good": [
           {
-            "text": "Permite finalizarea a 1.950 de obiective fără restituirea a 10,86 miliarde lei",
+            "text": "Lucrările PNDL nefinalizate pot continua încă 2 ani, la cererea beneficiarilor",
             "major": true,
             "article": "art. 1"
           },
           {
-            "text": "Lista obiectivelor și valorile rămân aceleași; nu se alocă sume noi",
+            "text": "Primăriile cu contracte prelungite evită restituirea banilor deja primiți",
             "major": true,
             "article": "art. 1"
           },
           {
-            "text": "Prelungirea se face doar la cererea beneficiarilor",
-            "major": false,
+            "text": "Nu se alocă sume noi, iar lista obiectivelor și valorile rămân neschimbate",
+            "major": true,
             "article": "art. 1"
           },
           {
-            "text": "Ministerul trebuie să actualizeze ordinele și contractele cu cel puțin 15 zile înainte",
+            "text": "Ministerul trebuie să modifice ordinele și contractele cu minimum 15 zile înainte de expirare",
             "major": false,
             "article": "art. 2"
           }
@@ -143,12 +146,12 @@
       "model": "claude",
       "schema": 4,
       "basis": {
-        "a": "38b27f92d3f1f8bc",
+        "a": "c0647aef7ab1e507",
         "b": "09c2d4041f064406",
         "findings": "e6834bad1f08fe3f",
         "prompt": 4
       },
-      "updatedAt": "2026-11-26T19:43:28.547Z"
+      "updatedAt": "2027-01-01T09:01:16.335Z"
     },
     {
       "from": "senat",

@@ -34,7 +34,7 @@
     "riskScore": 7.3,
     "riskLevel": "red",
     "plainTitle": "CAR-urile, obligate să intre într-un fond de garantare privat ca să mai poată da împrumuturi",
-    "summaryTlDr": "Scopul e legitim: membrii CAR, mulți pensionari, au pierdut bani în fraude repetate. Mecanismul ales e însă vag și impune afilierea obligatorie la un fond privat care încă nu există. Fondul promite garanție „integrală” fără plafon și fără finanțare stabilită și primește puteri de control fără bază legală, iar CAR-urile neafiliate riscă să nu mai poată credita după 6 luni.",
+    "summaryTlDr": "Scopul e legitim: membrii CAR, mulți pensionari, au pierdut bani în fraude repetate. Mecanismul ales e însă vag și impune afilierea obligatorie la un fond privat care încă nu există. Fondul promite garanție „integrală” fără plafon și fără finanțare stabilită și primește puteri de control fără reguli privind exercitarea lor, iar CAR-urile neafiliate riscă să nu mai poată credita după 6 luni.",
     "initiatorClaim": "Inițiatoarea vrea să protejeze economiile membrilor caselor de ajutor reciproc împotriva fraudelor și a insolvabilității. Invocă lipsa controalelor efective ale MFP și ale uniunilor de CAR și propune un fond de garantare național, câte unul pentru salariați și pentru pensionari.",
     "realityCheck": "Proiectul transformă afilierea la o federație-fond de garantare în condiție legală pentru creditare (art. 14 alin. (1) lit. e) și noua lit. e) de la art. 38). Fondul, persoană juridică privată înființată prin hotărâre judecătorească, ar urma să supravegheze, să controleze, să acopere pierderi și să ceară lichidarea CAR-urilor. Legea nu stabilește cine îl înființează, cum se fixează contribuțiile, ce plafon are garanția, cine îl supraveghează și ce se întâmplă cu CAR-urile neafiliate la expirarea termenului de 6 luni.",
     "affectedGroups": [
@@ -158,5 +158,26 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-07T08:41:41.687Z",
+    "checkedAt": "2027-01-01T11:35:16.236Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Scopul e legitim: membrii CAR, mulți pensionari, au pierdut bani în fraude repetate. Mecanismul ales e însă vag și impune afilierea obligatorie la un fond privat care încă nu există. Fondul promite garanție „integrală” fără plafon și fără finanțare stabilită și primește puteri de control fără bază legală, iar CAR-urile neafiliate riscă să nu mai poată credita după 6 luni.",
+        "proofs": [
+          {
+            "wrong": "fără bază legală",
+            "why": "Proiectul însuși îi dă fondului atribuțiile de supraveghere și control, deci ele au bază legală; lipsesc doar regulile despre cum se exercită.",
+            "quote": "pentru îndeplinirea acestui scop realizează o supraveghere atentă și controale periodice",
+            "article": "art. I pct. 4 (art. 38¹ alin. (3))"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
   }
 }

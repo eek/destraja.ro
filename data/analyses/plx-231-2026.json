@@ -33,10 +33,10 @@
   "consensus": {
     "riskScore": 7.3,
     "riskLevel": "red",
-    "plainTitle": "Registru național, nepublic, al părinților care nu plătesc pensia de întreținere, cu interdicții de pașaport, permis și credit",
-    "summaryTlDr": "Scopul e legitim și registrul ar fi util, dar sancțiunile din alin. (11) nu au autoritate care să le dispună, nici procedură, iar unele sunt formulate vag („anumite servicii publice”). În plus, băncile și angajatorii primesc acces la un registru declarat nepublic, deși lista celor cu acces nu îi include.",
+    "plainTitle": "Registru național, nepublic, al părinților care nu plătesc pensia de întreținere, cu posibile restricții la pașaport, permis și credit",
+    "summaryTlDr": "Scopul e legitim și registrul ar fi util, dar sancțiunile din alin. (11) nu au autoritate care să le dispună, nici procedură, iar unele sunt formulate vag („anumite servicii publice”). În plus, băncile și unii angajatori primesc acces la un registru declarat nepublic, deși lista celor cu acces nu îi include.",
     "initiatorClaim": "Inițiatorii spun că aproximativ 40% din pensiile de întreținere stabilite de instanțe nu se plătesc. Vor un registru centralizat care să ia povara de pe părintele care crește copilul și să aibă consecințe concrete pentru părintele care nu plătește.",
-    "realityCheck": "Proiectul introduce un singur articol, 48^1, în Legea 272/2004. Executorul judecătoresc îl înscrie automat pe debitorul cu cel puțin 3 luni de restanțe. Debitorului i se pot aplica restricții la pașaport, permis, licențe și „anumite servicii publice”, i se interzice să adopte, să devină tutore sau să primească copii în plasament și poate fi refuzat la credit sau la angajare. Înscrierea depinde însă de existența unui dosar de executare, deci părintele trebuie să fi pornit deja executarea, iar procedura rămâne reactivă, adică tocmai problema invocată în expunerea de motive. Cine decide măsurile din alin. (11) și cine constată „lipsa justificării legale” nu se precizează.",
+    "realityCheck": "Proiectul introduce un singur articol, 48^1, în Legea 272/2004. Executorul judecătoresc îl înscrie automat pe debitorul cu cel puțin 3 luni consecutive de restanțe. Debitorului i se pot aplica restricții la pașaport, permis, licențe și „anumite servicii publice”, i se interzice să adopte, să devină tutore sau să primească copii în plasament și poate fi refuzat la credit sau la angajarea în funcții publice ori în activități cu copii. Înscrierea depinde însă de existența unui dosar de executare, deci părintele trebuie să fi pornit deja executarea, iar procedura rămâne reactivă, adică tocmai problema invocată în expunerea de motive. Cine decide măsurile din alin. (11) și cine constată „lipsa justificării legale” nu se precizează.",
     "affectedGroups": [
       "Justiție & Drepturi Civile",
       "Șoferi & Auto",
@@ -187,5 +187,62 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-11-24T15:26:23.237Z",
+    "checkedAt": "2027-01-01T11:33:55.774Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Registru național, nepublic, al părinților care nu plătesc pensia de întreținere, cu interdicții de pașaport, permis și credit",
+        "proofs": [
+          {
+            "wrong": "interdicții de pașaport, permis și credit",
+            "why": "Măsurile privind pașaportul și permisul doar pot fi aplicate, și numai peste anumite praguri de restanțe. Nu sunt interdicții sigure pentru toți cei înscriși.",
+            "quote": "Persoanele înscrise în RNDIC pot fi supuse următoarelor măsuri:",
+            "article": "art. I pct. 1, art. 48¹ alin. (11)"
+          },
+          {
+            "wrong": "interdicții de pașaport, permis și credit",
+            "why": "Proiectul nu interzice creditul. Băncile doar pot refuza un credit după ce verifică registrul.",
+            "quote": "Instituțiile de credit pot refuza acordarea unui credit în situația în care verificarea RNDIC indică existența unor obligații de întreținere restante",
+            "article": "art. I pct. 1, art. 48¹ alin. (13)"
+          }
+        ]
+      },
+      {
+        "field": "summaryTlDr",
+        "before": "Scopul e legitim și registrul ar fi util, dar sancțiunile din alin. (11) nu au autoritate care să le dispună, nici procedură, iar unele sunt formulate vag („anumite servicii publice”). În plus, băncile și angajatorii primesc acces la un registru declarat nepublic, deși lista celor cu acces nu îi include.",
+        "proofs": [
+          {
+            "wrong": "băncile și angajatorii primesc acces",
+            "why": "Nu orice angajator poate consulta registrul. Pot face asta doar cei care recrutează pentru funcții publice, pentru activități cu copii sau pentru atribuții de ordine publică.",
+            "quote": "În cadrul procedurilor de recrutare pentru funcții publice sau pentru activități care implică protecția copilului, relația directă cu minori ori exercitarea atribuțiilor de ordine publică, instituția angajatoare poate consulta RNDIC și poate refuza numirea unei persoane înscrise în RNDIC",
+            "article": "art. I pct. 1, art. 48¹ alin. (14)"
+          }
+        ]
+      },
+      {
+        "field": "realityCheck",
+        "before": "Proiectul introduce un singur articol, 48^1, în Legea 272/2004. Executorul judecătoresc îl înscrie automat pe debitorul cu cel puțin 3 luni de restanțe. Debitorului i se pot aplica restricții la pașaport, permis, licențe și „anumite servicii publice”, i se interzice să adopte, să devină tutore sau să primească copii în plasament și poate fi refuzat la credit sau la angajare. Înscrierea depinde însă de existența unui dosar de executare, deci părintele trebuie să fi pornit deja executarea, iar procedura rămâne reactivă, adică tocmai problema invocată în expunerea de motive. Cine decide măsurile din alin. (11) și cine constată „lipsa justificării legale” nu se precizează.",
+        "proofs": [
+          {
+            "wrong": "cu cel puțin 3 luni de restanțe",
+            "why": "Textul cere 3 luni consecutive de neplată, nu 3 luni de restanțe adunate în timp. Cine plătește sporadic nu intră neapărat în registru.",
+            "quote": "care nu și-au îndeplinit obligațiile timp de minimum 3 luni consecutive, fără justificare legală",
+            "article": "art. I pct. 1, art. 48¹ alin. (4)"
+          },
+          {
+            "wrong": "la angajare",
+            "why": "Refuzul pe baza registrului e permis doar la recrutarea pentru funcții publice, pentru activități cu copii sau pentru atribuții de ordine publică, nu la orice angajare.",
+            "quote": "În cadrul procedurilor de recrutare pentru funcții publice sau pentru activități care implică protecția copilului, relația directă cu minori ori exercitarea atribuțiilor de ordine publică",
+            "article": "art. I pct. 1, art. 48¹ alin. (14)"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
+  }
 }

@@ -192,5 +192,50 @@
         "reluare"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-12-10T08:12:12.584Z",
+    "checkedAt": "2027-01-01T11:36:36.138Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "Dispare regula despre neplata despăgubirilor către victime?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Rescrierea art. 583 CPP elimină alin. (2), care permite revocarea suspendării când condamnatul nu plătește despăgubirile civile.",
+            "said": "rescrierea art. 583 CPP elimină din eroare alin. (2) în vigoare, care permite revocarea suspendării pentru neplata despăgubirilor civile"
+          },
+          {
+            "model": "codex",
+            "says": "Textul lasă incert dacă alin. (2) rămâne. Eliminarea lui nu trebuie prezentată ca efect sigur.",
+            "said": "formula de înlocuire a întregului articol, urmată doar de alin. (1), face incertă păstrarea alin. (2); eliminarea acestuia nu trebuie prezentată ca efect cert."
+          }
+        ],
+        "text": "Proiectul spune că art. 583 „se modifica, se completeaza” și redă doar alin. (1). Nu abrogă expres alin. (2). Din text nu rezultă sigur că alin. (2) dispare. Are dreptate ChatGPT.",
+        "article": "pct. II din Dispozițiile finale (art. 583 CPP)",
+        "quote": "Art.583 din Legea 135/2010 privind Codul de procedură penală se modifica, se completeaza și va avea următorul cuprins"
+      },
+      {
+        "topic": "Sunt excluși săracii prin dovada mijloacelor de existență?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Dovada mijloacelor de existență blochează accesul celor săraci: gravide, mame cu mulți copii, vârstnici fără pensie.",
+            "said": "ceea ce blochează accesul persoanelor vulnerabile sărace (gravide, mame cu 3+ copii, vârstnici fără pensie), favorizând condamnații cu venituri pasive sau resurse financiare."
+          },
+          {
+            "model": "codex",
+            "says": "Se cere doar dovada mijloacelor de existență, fără vreun prag. Textul nu impune un venit minim.",
+            "said": "Dovedirea mijloacelor de existență este cerută fără un criteriu explicit de suficiență; textul nu permite concluzia că ar exista un venit minim obligatoriu."
+          }
+        ],
+        "text": "Textul cere doar documente care dovedesc mijloacele de existență. Nu fixează nicio sumă și niciun prag de venit, deci nu rezultă că cei cu venituri mici sunt excluși. Are dreptate ChatGPT.",
+        "article": "art. 98¹ alin. (1) din Codul penal, introdus de proiect",
+        "quote": "dacă depune informații și documente prin care să îsi dovedească mijloacelor de existență"
+      }
+    ]
+  }
 }

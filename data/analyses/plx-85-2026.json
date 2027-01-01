@@ -195,5 +195,50 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-11-19T16:44:03.145Z",
+    "checkedAt": "2027-01-01T11:29:19.968Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "Stagiarii mai pot lucra plătiți în timpul stagiului?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Stagiarii nu mai sunt angajați cu salariu, ci doar plătesc taxe la INPPEJ doi ani.",
+            "said": "iar stagiarii nu mai sunt angajați cu salariu, ci plătesc 2 ani taxe la INPPEJ fără drept de a efectua acte de executare"
+          },
+          {
+            "model": "codex",
+            "says": "Dispare doar obligația de a-i angaja; proiectul nu interzice angajarea lor obișnuită.",
+            "said": "Dispare obligația specială de angajare a stagiarului prin contract individual de muncă; proiectul nu interzice însă o angajare potrivit dreptului comun."
+          }
+        ],
+        "text": "Proiectul scoate obligația de angajare, dar nu interzice munca: stagiarul poate îndeplini atribuții de personal auxiliar. Are dreptate ChatGPT.",
+        "article": "art. I pct. 20 (art. 20¹ alin. (11))",
+        "quote": "Pe perioada desfășurării stagiului, executorul judecătoresc stagiar nu poate îndeplini niciuna dintre atribuțiile prevăzute la art. 7, putând îndeplini atribuții specifice personalului auxiliar."
+      },
+      {
+        "topic": "Retragerea avizului de funcționare: mai există cale spre instanță?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Decizia „definitivă” a Biroului executiv UNEJ încalcă accesul liber la justiție.",
+            "said": "Art. 21 și Art. 126 alin. (6) – art. 17 alin. (6) declară „definitivă” decizia Biroului executiv al UNEJ de retragere a avizului de funcționare"
+          },
+          {
+            "model": "codex",
+            "says": "Caracterul „definitiv” privește doar contestația internă și nu exclude controlul instanței.",
+            "said": "Caracterul «definitiv» al contestației interne de la art. 17 alin. (6) nu trebuie interpretat ca excludere a controlului judecătoresc garantat de art. 21 și art. 126 alin. (6)."
+          }
+        ],
+        "text": "Textul prevede doar contestația internă și o declară definitivă. Nu interzice expres instanța, dar nici nu o menționează. Textul nu lămurește cine are dreptate.",
+        "article": "art. I pct. 14 (art. 17 alin. (6))",
+        "quote": "Împotriva deciziei, executorul judecătoresc poate formula contestație la Biroul executiv al Consiliului Uniunii, în termen de 5 zile de la comunicare. Decizia Biroului executiv al Consiliului Uniunii este definitivă."
+      }
+    ]
+  }
 }

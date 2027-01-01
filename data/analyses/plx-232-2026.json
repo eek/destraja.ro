@@ -33,10 +33,10 @@
   "consensus": {
     "riskScore": 7.3,
     "riskLevel": "red",
-    "plainTitle": "Casa în care locuiește copilul (sau studentul până la 26 de ani) nu mai poate fi vândută, ipotecată, închiriată sau executată fără acordul părintelui cu care stă copilul",
-    "summaryTlDr": "Scopul, protejarea copilului de pierderea bruscă a locuinței, este legitim. Mecanismul este însă o interdicție automată și vagă, care blochează inclusiv executarea silită și se extinde la adulți de 26 de ani și la coproprietari terți. Așa cum e scris, textul riscă să devină un scut pentru datornici, o capcană pentru cumpărători și bănci și o problemă serioasă de constituționalitate.",
+    "plainTitle": "Casa unui părinte în care locuiește copilul (sau studentul până la 26 de ani) nu mai poate fi vândută, ipotecată, închiriată sau executată fără acordul părintelui cu care stă copilul",
+    "summaryTlDr": "Scopul, protejarea copilului de pierderea bruscă a locuinței, este legitim. Mecanismul este însă o interdicție automată și vagă, care blochează inclusiv executarea silită și se extinde la adulți sub 26 de ani aflați la studii și la coproprietari terți. Așa cum e scris, textul riscă să devină un scut pentru datornici, o capcană pentru cumpărători și bănci și o problemă serioasă de constituționalitate.",
     "initiatorClaim": "Inițiatorii spun că astăzi copilul nu are nicio garanție juridică atunci când locuința în care trăiește este vândută, ipotecată, închiriată sau executată silit în contextul separării părinților. Vor o protecție locativă „reală și proporțională”, cu notare în cartea funciară, verificare la notar și control judiciar al executării, până la finalizarea studiilor, dar fără a depăși vârsta de 26 de ani.",
-    "realityCheck": "Art. 324^1 alin. (2) creează o interdicție care operează direct din lege, fără hotărâre judecătorească și fără să fie limitată la separare sau divorț. Orice imobil al unui părinte în care locuiește un copil minor sau un student sub 26 de ani nu mai poate fi înstrăinat, grevat, închiriat sau executat silit fără acordul părintelui la care copilul locuiește. Practic, un debitor își poate pune bunul la adăpost de creditori, inclusiv de ANAF sau de creditorii de întreținere, declarând aici reședința copilului. În paralel, actele încheiate cu încălcarea regulii sunt lovite de nulitate absolută, aplicabilă și subdobânditorilor, ceea ce afectează securitatea circuitului imobiliar și a creditului ipotecar. Proiectul nu are nicio dispoziție tranzitorie pentru ipotecile și contractele deja existente.",
+    "realityCheck": "Art. 324^1 alin. (2) creează o interdicție care operează direct din lege, fără hotărâre judecătorească și fără să fie limitată la separare sau divorț. Orice imobil al unui părinte în care locuiește un copil minor sau un student sub 26 de ani nu mai poate fi înstrăinat, grevat, închiriat sau executat silit fără acordul părintelui la care copilul locuiește. Practic, un debitor își poate pune bunul la adăpost de creditori, inclusiv de ANAF sau de creditorii de întreținere, declarând aici reședința copilului. În paralel, actele încheiate cu încălcarea regulii sunt lovite de nulitate absolută, aplicabilă și subdobânditorilor, dacă terțul a cunoscut sau trebuia să cunoască situația copilului, ceea ce afectează securitatea circuitului imobiliar și a creditului ipotecar. Proiectul nu are nicio dispoziție tranzitorie pentru ipotecile și contractele deja existente.",
     "affectedGroups": [
       "Proprietari & Imobiliare",
       "Justiție & Drepturi Civile",
@@ -209,5 +209,92 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-12-04T17:33:47.535Z",
+    "checkedAt": "2027-01-01T11:36:37.357Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Casa în care locuiește copilul (sau studentul până la 26 de ani) nu mai poate fi vândută, ipotecată, închiriată sau executată fără acordul părintelui cu care stă copilul",
+        "proofs": [
+          {
+            "wrong": "Casa în care locuiește copilul",
+            "why": "Regula privește doar imobilele deținute de unul sau ambii părinți, nu orice casă în care stă copilul, de pildă una închiriată de la un proprietar străin.",
+            "quote": "își are locuința statornică într-un imobil aflat în proprietatea exclusivă sau comună a unuia ori ambilor părinți",
+            "article": "art. I pct. 1 (art. 324¹ alin. (2))"
+          }
+        ]
+      },
+      {
+        "field": "summaryTlDr",
+        "before": "Scopul, protejarea copilului de pierderea bruscă a locuinței, este legitim. Mecanismul este însă o interdicție automată și vagă, care blochează inclusiv executarea silită și se extinde la adulți de 26 de ani și la coproprietari terți. Așa cum e scris, textul riscă să devină un scut pentru datornici, o capcană pentru cumpărători și bănci și o problemă serioasă de constituționalitate.",
+        "proofs": [
+          {
+            "wrong": "se extinde la adulți de 26 de ani",
+            "why": "Protecția acoperă doar tinerii care nu au împlinit 26 de ani și urmează o formă de învățământ, nu adulții de 26 de ani.",
+            "quote": "un copil major care nu a împlinit vârsta de 26 de ani și urmează o formă de învățământ acreditată",
+            "article": "art. I pct. 1 (art. 324¹ alin. (2))"
+          }
+        ]
+      },
+      {
+        "field": "realityCheck",
+        "before": "Art. 324^1 alin. (2) creează o interdicție care operează direct din lege, fără hotărâre judecătorească și fără să fie limitată la separare sau divorț. Orice imobil al unui părinte în care locuiește un copil minor sau un student sub 26 de ani nu mai poate fi înstrăinat, grevat, închiriat sau executat silit fără acordul părintelui la care copilul locuiește. Practic, un debitor își poate pune bunul la adăpost de creditori, inclusiv de ANAF sau de creditorii de întreținere, declarând aici reședința copilului. În paralel, actele încheiate cu încălcarea regulii sunt lovite de nulitate absolută, aplicabilă și subdobânditorilor, ceea ce afectează securitatea circuitului imobiliar și a creditului ipotecar. Proiectul nu are nicio dispoziție tranzitorie pentru ipotecile și contractele deja existente.",
+        "proofs": [
+          {
+            "wrong": "sunt lovite de nulitate absolută, aplicabilă și subdobânditorilor,",
+            "why": "Nulitatea absolută nu lovește orice act, ci doar pe cele în care terțul a cunoscut sau trebuia să cunoască situația copilului (cunoașterea se prezumă când există notare în cartea funciară).",
+            "quote": "sunt lovite de nulitate absolută dacă terțul dobânditor a cunoscut sau trebuia să cunoască situația locativă a copilului",
+            "article": "art. I pct. 2 (art. 324² alin. (5))"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Ce se întâmplă cu ipotecile și executările deja existente",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Proiectul lovește imediat și retroactiv ipotecile deja constituite și executările silite aflate în curs.",
+            "said": "intrarea în vigoare în 30 de zile fără dispoziții tranzitorii afectează imediat și retroactiv ipotecile deja constituite și procedurile de executare silită aflate în curs"
+          },
+          {
+            "model": "claude",
+            "says": "Textul nu precizează dacă noile interdicții se aplică ipotecilor și închirierilor deja existente.",
+            "said": "Nu se precizează dacă interdicțiile și blocarea executării se aplică ipotecilor și contractelor de închiriere deja existente"
+          },
+          {
+            "model": "codex",
+            "says": "Nu se poate spune sigur că noile măsuri înlătură o ipotecă anterioară; un efect viitor nu e automat retroactiv.",
+            "said": "textul nu permite concluzia sigură că folosința nou atribuită înlătură automat o ipotecă anterioară"
+          }
+        ],
+        "text": "Art. II fixează doar intrarea în vigoare, fără reguli tranzitorii, și nimic nu anulează ipotecile anterioare; executările în curs trec însă prin instanță. Textul nu lămurește restul; Claude și ChatGPT sunt mai aproape.",
+        "article": "art. I pct. 2 (art. 324² alin. (8))",
+        "quote": "Pe durata aplicării măsurilor prevăzute la art. 324¹, executarea silită asupra imobilului poate continua numai cu încuviințarea instanței competente"
+      },
+      {
+        "topic": "Drepturile coproprietarilor care nu sunt părinții copilului",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Coproprietarii terți, precum frații sau bunicii, pierd folosința și dreptul de a dispune de imobil până la 26 de ani, fără despăgubire.",
+            "said": "lipsirea proprietarului exclusiv și a terților coproprietari de folosință și dispoziție până la 26 de ani fără despăgubire"
+          },
+          {
+            "model": "codex",
+            "says": "Textul nu spune dacă măsurile privesc doar cota părintelui sau și drepturile coproprietarilor.",
+            "said": "Formula «cu respectarea drepturilor acestora» nu precizează dacă măsurile privesc numai cota părintelui"
+          }
+        ],
+        "text": "Proiectul se aplică și imobilelor în coproprietate cu terți, dar „cu respectarea drepturilor acestora potrivit legii”. Nu spune că terții își pierd drepturile, nici cum se împacă cele două; e mai aproape ChatGPT.",
+        "article": "art. I pct. 1 (art. 324¹ alin. (7))",
+        "quote": "se aplică în mod corespunzător și în situația în care imobilul este deținut în coproprietate cu terți, cu respectarea drepturilor acestora potrivit legii"
+      }
+    ]
+  }
 }

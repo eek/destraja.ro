@@ -1,0 +1,154 @@
+{
+  "billId": "PL-x 346/2024",
+  "slug": "plx-346-2024",
+  "version": "initiator",
+  "updatedAt": "2027-01-01T08:42:55.104Z",
+  "coverage": {
+    "method": "whole-text-v1",
+    "form": "initiator",
+    "billChars": 2018,
+    "ordinanceChars": 0,
+    "memoChars": 3705,
+    "memoSupplied": 3705,
+    "marker": "SF-6D20C301"
+  },
+  "promptVersion": "22e2cc3b",
+  "baseline": {
+    "method": "baseline-v2",
+    "file": "data/baseline/versions/plx-346-2024/initiator.json",
+    "form": "initiator",
+    "textHash": "6d20c30196c3e4f9",
+    "fetchedAt": "2027-01-01T08:41:38.350Z",
+    "acts": 1,
+    "actsFound": 1,
+    "actsRepealed": 0,
+    "articlesFound": 3,
+    "articlesShown": 3,
+    "articleCap": 8000,
+    "articlesCut": 0,
+    "chars": 8296,
+    "truncated": false,
+    "included": true,
+    "key": "86c1801c892fa963"
+  },
+  "consensus": {
+    "riskScore": 5.3,
+    "riskLevel": "yellow",
+    "plainTitle": "Ședința de bloc, anunțată și electronic, dar cu mai puține garanții pentru proprietari",
+    "summaryTlDr": "Proprietarii care nu află de ședință pot ajunge să plătească lucrări votate de câțiva vecini: dispare scrisoarea recomandată, iar la adunarea reconvocată pare să ajungă un simplu afiș la avizier. Convocarea electronică e utilă, dar vine fără acordul proprietarului și fără dovada primirii.",
+    "initiatorClaim": "Inițiatorii spun că vor să modernizeze convocarea și desfășurarea adunărilor generale prin comunicare electronică, pentru mai multă transparență, acces mai rapid la informații și costuri mai mici.",
+    "realityCheck": "Proprietarii plecați, vârstnicii fără internet și cei care nu trec pe la avizier pot pierde șansa reală de a vota, deși hotărârile îi obligă la plată. Proiectul adaugă canalul electronic, dar scoate scrisoarea recomandată pentru cei neanunțați și semnătura tuturor membrilor prezenți pe hotărâri. Nu introduce ședințe sau vot online, ci doar convocarea și transmiterea electronică a hotărârilor.",
+    "affectedGroups": [
+      "Proprietari & Imobiliare",
+      "Justiție & Drepturi Civile"
+    ],
+    "senatForm": {
+      "articleRef": "Articol unic, pct. 2 - art. 48 alin. (3)",
+      "proposalContent": "(3) La adunarea generală reconvocată, dacă există dovada că toți membrii au fost convocați prin afișare la avizier și, individual, pe bază de tabel convocator, prin scrisoare recomandată sau, cu acordul lor scris, electronic, cu dovada primirii, hotărârile pot fi adoptate, indiferent de numărul membrilor prezenți, prin votul majorității acestora.",
+      "argumentation": "La adunarea reconvocată, câțiva proprietari pot decide cheltuieli pentru tot blocul. Forma propusă permite interpretarea că ajunge afișarea la avizier, fără anunț individual. Textul alternativ păstrează convocarea electronică, dar cere acordul proprietarului și dovada primirii, ca nimeni să nu fie obligat la plată fără să fi știut de ședință.",
+      "otherComments": "La art. 47 alin. (4) propun păstrarea scrisorii recomandate pentru proprietarii neanunțați și aceleași condiții pentru mijlocul electronic. La art. 49 alin. (5) propun păstrarea semnăturii tuturor membrilor prezenți și transmiterea electronică a hotărârilor doar unde regulamentul prevede un astfel de mijloc."
+    }
+  },
+  "council": {
+    "agy": {
+      "model": "agy",
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 76747,
+      "sourceEndMarker": "SF-6D20C301",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Convocare online la bloc, dar dispar recomandata și semnătura proprietarilor",
+      "verdictShort": "Sub pretextul digitalizării ședințelor de bloc, proiectul îi lasă pe proprietarii vârstnici sau plecați fără garanția scrisorii recomandate și scoate pe furiș obligația ca toți proprietarii prezenți să semneze hotărârile adunării generale.",
+      "initiatorClaim": "Inițiatorii susțin că vor doar să modernizeze și să ieftinească convocarea adunărilor generale și comunicarea hotărârilor în asociațiile de proprietari, introducând comunicarea electronică pentru mai multă transparență și eficiență.",
+      "realityCheck": "În loc să adauge comunicarea electronică lângă garanțiile actuale, proiectul elimină complet scrisoarea recomandată cu confirmare de primire pentru proprietarii negăsiți la tabel și slăbește regula pentru adunarea reconvocată (unde se decid cheltuieli obligatorii pentru toți, fără cvorum): înlocuiește cerința cumulativă a afișării la avizier cu un „sau”, astfel încât un simplu afiș sau un mesaj electronic neconfirmat poate părea suficient. În plus, fără un cuvânt în expunerea de motive, elimină semnătura tuturor proprietarilor prezenți de pe hotărârile din registrul de procese-verbale, lăsând semnarea doar în mâna conducerii asociației.",
+      "blindSpotsCaught": "Cea mai gravă chichiță ascunsă este eliminarea semnăturii tuturor membrilor prezenți din art. 49 alin. (5), complet nemenționată în expunerea de motive, dublată de transformarea lui „și” în „sau” la art. 48 alin. (3). În plus, Articolul unic folosește formula eronată „Legea 196/2018 ... se modifică și va avea următorul cuprins:” (în loc de „se modifică după cum urmează:”), ceea ce, citit literal după normele Legii nr. 24/2000, ar însemna înlocuirea întregii legi cu cele 3 puncte.",
+      "constitutionalityNote": "Vulnerabilități serioase pe art. 1 alin. (5) din Constituție (claritatea și previzibilitatea legii): sintaxa ambiguă „prin afișare la avizier și pe bază de tabel ... sau printr-un mijloc electronic” (art. 47 alin. 4), trecerea la alternativul „sau” în art. 48 alin. (3), lipsa definirii „dovezii” electronice, lipsa mențiunii „prezenți” pentru membrii conducerii obligați să semneze la art. 49 alin. (5) și eroarea de tehnică legislativă din formula introductivă. Indirect, eliminarea scrisorii recomandate fără o alternativă certă pentru proprietarii fără acces digital afectează garanțiile de informare legate de obligațiile patrimoniale impuse proprietarilor (art. 44 și art. 16 alin. 1 din Constituție).",
+      "euLawNote": "Proiectul nu transpune o directivă UE și nu intră sub incidența Directivei (UE) 2015/1535 (TRIS) sau a Directivei (UE) 2018/958, dar atinge aplicarea Regulamentului (UE) 2016/679 (GDPR): asociațiile de proprietari acționează ca operatori de date personale, iar colectarea adreselor de e-mail/numerelor de telefon și distribuirea hotărârilor prin canale electronice nereglementate (ex. grupuri de mesagerie), fără garanții privind temeiul prelucrării și confidențialitatea (art. 5 și 6 GDPR), generează riscuri de încălcare a protecției datelor.",
+      "affectedGroups": [
+        "Proprietari & Imobiliare"
+      ],
+      "keyFindings": [
+        "Proprietarii vârstnici, fără internet sau care nu locuiesc în imobil își pierd dreptul de a fi anunțați prin scrisoare recomandată cu confirmare de primire (art. 47 alin. 4) și pot fi obligați la plata unor lucrări și cheltuieli votate fără cvorum la adunarea reconvocată, unde proiectul schimbă condiția cumulativă „și prin afișare la avizier” în alternativa „sau” (art. 48 alin. 3) — permițând teoretic decizii obligatorii doar cu afișare la avizier sau cu un mesaj electronic fără dovada primirii.",
+        "Proprietarii prezenți la adunarea generală își pierd dreptul de a semna hotărârile în registrul unic de procese-verbale (art. 49 alin. 5), unde vor semna exclusiv președintele, membrii comitetului executiv, cenzorul/comisia de cenzori și secretarul; dispare astfel principala garanție împotriva modificării ulterioare a hotărârilor și apare riscul ca o conducere absentă sau vizată de revocare să blocheze validarea deciziilor refuzând să semneze.",
+        "Proiectul trimite la „un mijloc de comunicare electronică stabilit prin regulamentul prevăzut la art. 22 alin. (1)” (regulamentul condominiului), dar nu definește ce înseamnă „dovada” convocării electronice, nu prevede ce se întâmplă în asociațiile care nu au regulament al condominiului și impune transmiterea electronică obligatorie a hotărârilor fără un termen legal (necorelat cu termenul de 7 zile din art. 49 alin. 7)."
+      ],
+      "senatForm": {
+        "articleRef": "Art. unic pct. 1-3 (art. 47-49 din L. 196/2018)",
+        "proposalContent": "La art. 47 alin. (4) și art. 48 alin. (3), păstrați scrisoarea recomandată pentru proprietarii fără acces digital și afișarea cumulativă la avizier („și prin afișare”). La art. 49 alin. (5), mențineți semnătura tuturor membrilor prezenți și faceți comunicarea electronică complementară, cu dovada primirii și termen clar.",
+        "argumentation": "Forma propusă elimină scrisoarea recomandată pentru proprietarii absenți sau vârstnici și permite la adunarea reconvocată decizii fără cvorum doar cu afișare la avizier sau mesaj electronic neconfirmat. Eliminarea semnăturii proprietarilor prezenți la art. 49(5) crește riscul de abuz și poate bloca revocarea conducerii care refuză să semneze.",
+        "otherComments": "Corectați și formula introductivă a Articolului unic („se modifică după cum urmează:”, nu „și va avea următorul cuprins:”), definiți dovada comunicării electronice cu respectarea GDPR și corelați art. 49 alin. (5) cu termenul de 7 zile din alin. (7). Reglementați și cazul asociațiilor fără regulament al condominiului."
+      },
+      "reachedEnd": true,
+      "status": "ok"
+    },
+    "claude": {
+      "model": "claude",
+      "modelId": "claude-opus-5-6",
+      "durationMs": 28889,
+      "sourceEndMarker": "SF-6D20C301",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Ședința de bloc, anunțată și electronic, dar cu mai puține garanții pentru proprietari",
+      "verdictShort": "Proprietarii care nu află de ședință pot ajunge să plătească lucrări votate de câțiva vecini: dispare scrisoarea recomandată, iar la adunarea reconvocată pare să ajungă un simplu afiș la avizier. Convocarea electronică e utilă, dar vine fără acordul proprietarului și fără dovada primirii.",
+      "initiatorClaim": "Inițiatorii spun că vor să modernizeze convocarea și desfășurarea adunărilor generale prin comunicare electronică, pentru mai multă transparență, acces mai rapid la informații și costuri mai mici.",
+      "realityCheck": "Proprietarii plecați, vârstnicii fără internet și cei care nu trec pe la avizier pot pierde șansa reală de a vota, deși hotărârile îi obligă la plată. Proiectul adaugă canalul electronic, dar scoate scrisoarea recomandată pentru cei neanunțați și semnătura tuturor membrilor prezenți pe hotărâri. Nu introduce ședințe sau vot online, ci doar convocarea și transmiterea electronică a hotărârilor.",
+      "blindSpotsCaught": "În art. 48 alin. (3), legea actuală leagă afișarea la avizier prin „și” de convocarea individuală, iar proiectul folosește „sau”. Tocmai la adunarea reconvocată hotărârile trec cu majoritatea celor prezenți, oricâți ar fi. Expunerea de motive nu spune că dispar scrisoarea recomandată și semnăturile membrilor prezenți. În plus, art. 49 alin. (5) cere transmiterea electronică a hotărârilor, fără să spună ce se întâmplă dacă regulamentul nu prevede un astfel de mijloc.",
+      "constitutionalityNote": "Proiectul nu pare vădit neconstituțional și nu are efect retroactiv. Punctul slab este claritatea cerută de art. 1 alin. (5): „și” și „sau” din art. 47 alin. (4) și art. 48 alin. (3) lasă neclar dacă mijlocul electronic sau avizierul ajunge singur. Poate fi invocat și art. 44, privind proprietatea, fiindcă hotărârile creează obligații de plată pentru proprietari, inclusiv pentru cei absenți sau care nu sunt membri. Hotărârile pot fi în continuare contestate în instanță, în condițiile legii.",
+      "euLawNote": "Se aplică Regulamentul (UE) 2016/679 (GDPR): asociația care folosește adrese de e-mail sau numere de telefon are nevoie de un temei legal, trebuie să informeze proprietarii și să protejeze datele. Un grup comun de mesagerie poate expune datele de contact și datoriile vecinilor. Proiectul nu conține reguli speciale, dar obligațiile din GDPR se aplică direct.",
+      "affectedGroups": [
+        "Proprietari & Imobiliare",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Art. 48 alin. (3): proprietarii absenți pot fi obligați la cheltuieli fără să fi fost anunțați personal. Acum, la adunarea reconvocată se cere dovada convocării prin tabel sau scrisoare recomandată și, în plus, afișarea la avizier. În proiect, tabelul, avizierul și mijlocul electronic sunt enumerate cu „sau”, deci pot fi citite ca alternative.",
+        "Art. 47 alin. (4): proprietarii care nu au fost anunțați pe bază de tabel pierd dreptul de a fi convocați prin scrisoare recomandată cu confirmare de primire. Cei mai expuși sunt cei care locuiesc în altă parte sau în străinătate.",
+        "Art. 49 alin. (5): membrii prezenți nu mai semnează toți hotărârile. Ar semna doar președintele, comitetul executiv, cenzorul sau comisia de cenzori și secretarul adunării, așa că un proprietar ar dovedi mai greu că prezența sau votul au fost consemnate greșit.",
+        "Art. 47 alin. (4) și art. 48 alin. (3): mijlocul electronic se stabilește prin regulament, dar proiectul nu cere acordul proprietarului, confirmarea primirii sau o alternativă pentru cei fără internet.",
+        "Partea bună, la art. 49 alin. (5): hotărârile se transmit și electronic, pe lângă afișarea la avizier, ceea ce îi ajută pe proprietarii care nu locuiesc în bloc."
+      ],
+      "senatForm": {
+        "articleRef": "Articol unic, pct. 2 - art. 48 alin. (3)",
+        "proposalContent": "(3) La adunarea generală reconvocată, dacă există dovada că toți membrii au fost convocați prin afișare la avizier și, individual, pe bază de tabel convocator, prin scrisoare recomandată sau, cu acordul lor scris, electronic, cu dovada primirii, hotărârile pot fi adoptate, indiferent de numărul membrilor prezenți, prin votul majorității acestora.",
+        "argumentation": "La adunarea reconvocată, câțiva proprietari pot decide cheltuieli pentru tot blocul. Forma propusă permite interpretarea că ajunge afișarea la avizier, fără anunț individual. Textul alternativ păstrează convocarea electronică, dar cere acordul proprietarului și dovada primirii, ca nimeni să nu fie obligat la plată fără să fi știut de ședință.",
+        "otherComments": "La art. 47 alin. (4) propun păstrarea scrisorii recomandate pentru proprietarii neanunțați și aceleași condiții pentru mijlocul electronic. La art. 49 alin. (5) propun păstrarea semnăturii tuturor membrilor prezenți și transmiterea electronică a hotărârilor doar unde regulamentul prevede un astfel de mijloc."
+      },
+      "reachedEnd": true,
+      "status": "ok"
+    },
+    "codex": {
+      "model": "codex",
+      "modelId": "gpt-6.1-sol",
+      "durationMs": 72526,
+      "sourceEndMarker": "SF-6D20C301",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Convocări electronice la asociații, cu garanții mai slabe pentru proprietarii neanunțați",
+      "verdictShort": "Proprietarii riscă să fie obligați la cheltuieli hotărâte de puțini vecini, deși informarea lor individuală nu este dovedită clar. Comunicarea electronică este utilă, dar proiectul slăbește garanțiile convocării și permite interpretarea că simpla afișare este suficientă la reconvocare.",
+      "initiatorClaim": "Inițiatorii urmăresc informarea mai rapidă a proprietarilor, reducerea costurilor administrative și creșterea transparenței prin comunicarea electronică a convocărilor și hotărârilor.",
+      "realityCheck": "Proprietarii absenți pot suporta consecințele financiare ale hotărârilor, iar noul art. 48 alin. (3) permite interpretarea că afișarea singură dovedește convocarea tuturor; adoptarea hotărârilor la reconvocare indiferent de numărul participanților există deja. Proiectul elimină soluția expresă a scrisorii recomandate pentru proprietarii neanunțați și înlocuiește semnăturile tuturor participanților pe hotărâri cu semnăturile persoanelor enumerate. Introduce comunicarea electronică a convocărilor și transmiterea electronică obligatorie a hotărârilor alături de afișare, fără să reglementeze participarea sau votul online.",
+      "blindSpotsCaught": "Art. 47 alin. (4) și art. 48 alin. (3) nu formulează uniform raportul dintre afișare și comunicarea individuală. Trimiterea la regulamentul condominiului prevăzut de art. 22 alin. (1) nu stabilește singură acceptarea canalului electronic sau dovada primirii. Nu există dispoziții tranzitorii pentru adaptarea regulamentelor și colectarea datelor de contact. Textul se încheie după cele trei modificări, fără derogări sau abrogări suplimentare.",
+      "constitutionalityNote": "Riscul principal privește claritatea și previzibilitatea cerute de art. 1 alin. (5) din Constituție: convocarea trebuie definită coerent, mai ales când hotărârile obligă financiar inclusiv absenții. Protecția proprietății din art. 44 susține necesitatea unor garanții efective de informare, fără ca orice deficiență de convocare să însemne automat neconstituționalitate. Proiectul nu înlătură contestarea judiciară a hotărârilor. Nu prevede aplicare retroactivă, iar art. 23 alin. (12), referitor la pedepse, nu este incident modificărilor propuse.",
+      "euLawNote": "Regulamentul (UE) 2016/679 se aplică prelucrării adreselor electronice și altor date personale folosite pentru comunicare: sunt necesare un temei legal potrivit art. 6, informarea persoanelor și respectarea minimizării, confidențialității și securității datelor. Alegerea canalului electronic nu justifică divulgarea adreselor tuturor destinatarilor. Textul nu reglementează accesul la o profesie și nu introduce reguli tehnice pentru produse sau servicii digitale care să atragă, prin aceste modificări, Directivele 2018/958 ori 2015/1535.",
+      "affectedGroups": [
+        "Proprietari & Imobiliare",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Articolul unic pct. 2, privind art. 48 alin. (3): proprietarii absenți pot fi obligați la cheltuieli decise la reconvocare de majoritatea celor prezenți. Regula există deja, dar proiectul înlocuiește convocarea individuală însoțită de afișare cu o enumerare care poate permite folosirea exclusivă a avizierului. Cerința dovedirii convocării tuturor rămâne, însă conținutul dovezii devine nesigur.",
+        "Articolul unic pct. 1, privind art. 47 alin. (4): dispare prevederea expresă privind scrisoarea recomandată pentru proprietarii neanunțați prin tabel. Comunicarea electronică nu este condiționată explicit de acceptarea canalului de către destinatar sau de confirmarea primirii. Termenele de 10 zile, respectiv minimum 3 zile pentru ședințele extraordinare și reconvocate, sunt păstrate.",
+        "Articolul unic pct. 3, privind art. 49 alin. (5): proprietarii participanți care nu ocupă funcțiile enumerate nu mai semnează hotărârile. Formalitățile se reduc, dar scade posibilitatea verificării consemnării prin semnăturile tuturor participanților; obligația procesului-verbal cu rezultatele voturilor rămâne.",
+        "Același punct cere semnăturile președintelui, membrilor comitetului executiv, cenzorului sau comisiei și secretarului, fără să precizeze dacă sunt vizați numai cei prezenți. Această neclaritate poate genera blocaje și litigii privind semnarea hotărârilor.",
+        "Transmiterea electronică a hotărârilor este cumulativă cu afișarea, nu o alternativă. Caracterul obligatoriu al hotărârilor de la afișare, prevăzut de art. 48 alin. (4), rămâne; proiectul nu îl amână până la primirea mesajului electronic.",
+        "Nu sunt introduse taxe, sancțiuni noi, furnizori privilegiați sau bariere de acces pe piață. Economiile administrative sunt plauzibile, dar afișarea, registrul și procesul-verbal rămân obligatorii, iar transmiterea electronică adaugă gestionarea adreselor și a dovezilor comunicării."
+      ],
+      "senatForm": {
+        "articleRef": "Articolul unic pct. 2 – art. 48 alin. (3)",
+        "proposalContent": "(3) La reconvocare, hotărârile se adoptă cu majoritatea celor prezenți, indiferent de numărul lor, dacă toți membrii au fost convocați prin afișare la avizier și individual, prin tabel semnat de destinatar, comunicare electronică acceptată de acesta și cu primire confirmată ori scrisoare recomandată cu conținut declarat și confirmare de primire.",
+        "argumentation": "Hotărârile obligă și proprietarii absenți, inclusiv la cheltuieli. Afișarea singură nu asigură informarea individuală. Amendamentul păstrează comunicarea electronică și posibilitatea adoptării hotărârilor la reconvocare, dar condiționează folosirea lor de dovezi clare ale convocării tuturor membrilor.",
+        "otherComments": "Corelați art. 47 alin. (4) cu aceeași regulă de convocare. Păstrați alternativa poștală pentru cei fără acces electronic. La art. 49 alin. (5), clarificați semnatarii și termenul transmiterii electronice. Prevedeți un termen pentru adaptarea regulamentelor și colectarea datelor de contact."
+      },
+      "reachedEnd": true,
+      "status": "ok"
+    }
+  }
+}

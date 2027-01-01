@@ -1,0 +1,88 @@
+{
+  "slug": "plx-137-2024",
+  "billId": "Pl-x 137/2024",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2027-01-01T09:36:28.035Z",
+  "basis": {
+    "text": "SF-27A573BE",
+    "baseline": "6aafaa7d161774a3",
+    "analysis": 7,
+    "prompt": 2
+  },
+  "riskScore": 7,
+  "input": {
+    "textChars": 3073,
+    "memoChars": 12347,
+    "baseline": {
+      "file": "data/baseline/plx-137-2024.json",
+      "key": "6aafaa7d161774a3",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "Un scop legitim de a opri fuga înainte de sentința finală, dar proiectul e problematic în ansamblu: impune automat interdicție și brățară fără evaluarea riscului, prinde și pedepse cu suspendare și afectează monitorizarea făcută de Probațiu",
+  "good": [
+    {
+      "text": "Împiedică fuga din țară înainte de sentința finală a celor condamnați în primă instanță la pedepse grele, păstrându-le circulația liberă în România și sprijinind executarea pedepselor.",
+      "article": "art. I, art. III",
+      "quote": "va dispune obligația acestuia de nu părăsi limita teritorială a României până la pronunțarea hotărârii.",
+      "weight": 2
+    },
+    {
+      "text": "Restrânge interdicția strict la intervalul dintre închiderea dezbaterilor în apel și pronunțare și obligă structurile MAI să acționeze imediat după comunicarea încheierii, evitând întârzierile birocratice.",
+      "article": "art. I, art. III",
+      "quote": "în vederea asigurării respectării obligației de a nu părăsi limita teritorială a României, de îndată ce a fost comunicată încheierea instanței de apel",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Inculpații condamnați nedefinitiv la minimum 3 ani sau pe viață pierd automat dreptul de a ieși din țară până la pronunțare, fără ca judecătorul să poată verifica riscul concret de fugă sau motive urgente.",
+      "article": "art. I",
+      "quote": "o hotărâre de condamnare la pedeapsa detențiunii pe viață sau a închisorii de cel puțin 3 ani, va dispune obligația acestuia de nu părăsi limita teritorială a României până la pronunțarea hotărârii.",
+      "weight": 3
+    },
+    {
+      "text": "Aceiași inculpați, încă necondamnați definitiv, sunt localizați continuu prin brățară electronică de către MAI, fără analiză individuală și fără ca instanța să dispună expres montarea dispozitivului.",
+      "article": "art. II pct. 1, art. III",
+      "quote": "precum și măsurile de monitorizare electronică din cadrul Sistemului informatic de monitorizare electronică, prevăzute de Legea 146/2021 privind monitorizarea electronică în cadrul unor proceduri judiciare și execuțional penale, cu modificările ulterioare.",
+      "lawQuote": "monitorizarea electronică - ansamblul activităților realizate prin intermediul SIME referitoare la localizarea sistematică, pe teritoriul României, a dispozitivelor electronice de supraveghere;",
+      "weight": 3
+    },
+    {
+      "text": "Inculpații condamnați în primă instanță la exact 3 ani cu suspendare primesc și ei interdicție de a părăsi țara și brățară, deoarece pragul de „cel puțin 3 ani” îi prinde, contrar scopului declarat al legii.",
+      "article": "art. I",
+      "quote": "a fost pronunțată în primă instanță o hotărâre de condamnare la pedeapsa detențiunii pe viață sau a închisorii de cel puțin 3 ani",
+      "weight": 3
+    },
+    {
+      "text": "Personalul Direcției Naționale de Probațiune pierde statutul de organ de supraveghere electronică, iar noua lit. f) se suprapune peste lit. f) existentă pentru liberarea condiționată și rupe trimiterea din art. 1 alin. (4).",
+      "article": "art. II pct. 1 și 2",
+      "quote": "organ de supraveghere - personal din cadrul Poliției Române cu atribuții de supraveghere în cadrul procedurilor prevăzute la art. 1 alin. (2) lit. a)-d) și f) respectiv personal din cadrul Administrației Naționale a Penitenciarelor",
+      "lawQuote": "precum și personalul din cadrul Direcției Naționale de Probațiune, cu atribuții de supraveghere electronică pentru procedura prevăzută la art. 1 alin. (2) lit. f);",
+      "weight": 3
+    },
+    {
+      "text": "Legea nu prevede nicio cale de atac împotriva interdicției, cum se montează sau se scoate brățara (inclusiv dacă inculpatul lipsește de la proces) și ce sancțiuni se aplică la refuz ori încălcare, lăsând loc arbitrariului.",
+      "article": "art. I, art. III",
+      "quote": "Încheierea se comunică organelor în drept în vederea luării măsurilor prevăzute la art. 557 alin. (9).",
+      "weight": 2
+    },
+    {
+      "text": "Textul are greșeli de redactare: art. II anunță completarea doar a art. 1, dar modifică și art. 2 din Legea 146/2021; trimiterea la art. 420 omite alin. (10¹), iar în art. I lipsește „a” din „de nu părăsi”.",
+      "article": "art. I, art. II",
+      "quote": "Articolul 1 din Legea 146/2021 privind monitorizarea electronică în cadrul unor proceduri judiciare și execuțional penale, publicată în Monitorul Oficial al României, partea I, nr. 515 din 18 mai 2021, cu modificările ulterioare, se completează după cum urmează:",
+      "weight": 1
+    }
+  ],
+  "fix": null,
+  "quotes": {
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 2,
+    "lawVerified": 2
+  }
+}

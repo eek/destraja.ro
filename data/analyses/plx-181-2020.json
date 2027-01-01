@@ -173,5 +173,60 @@
         "reluare"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-12-15T08:09:31.072Z",
+    "checkedAt": "2027-01-01T11:33:03.105Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "Protecția pensiei contributive care depășește pragul prezidențial",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Partea contributivă e protejată: dacă pensia contributivă depășește singură pragul, pragul devine acel cuantum.",
+            "said": "Partea contributivă rămâne protejată: dacă pensia contributivă trece singură de prag, pragul devine acel cuantum."
+          },
+          {
+            "model": "codex",
+            "says": "Formula taxei se raportează doar la indemnizația Președintelui, deci protecția părții contributive nu e transpusă clar.",
+            "said": "formula din art. 134³ alin. (2) folosește numai indemnizația prezidențială, ceea ce creează o contradicție importantă"
+          },
+          {
+            "model": "agy",
+            "says": "Cota de 90% se aplică pe depășirea pragului de către pensia specială, fără să repete excepția pentru partea contributivă.",
+            "said": "art. 134³ alin. (2) aplică cota de 90% asupra depășirii pragului de către «venitul din pensii speciale», fără a face trimitere la venitul lunar taxabil și fără a repeta excepția pentru partea contributivă"
+          }
+        ],
+        "text": "Art. 134¹ alin. (2) spune expres că suma netaxabilă devine cuantumul contributiv. Formula din art. 134³ alin. (2) se raportează însă doar la indemnizația Președintelui. Textul nu le corelează, deci nu lămurește pe deplin.",
+        "article": "art. I pct. 2, art. 134¹ alin. (2)",
+        "quote": "În situația în care, ca urmare a aplicării principiului contributivității, cuantumul pensiei din sistemul public depășește plafonul ce reprezintă indemnizația netă a Președintelui României, suma netaxabilă reprezintă nivelul acestui cuantum."
+      },
+      {
+        "topic": "Este taxa retroactivă pentru pensiile deja în plată?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Taxarea bruscă a pensiilor deja în plată încalcă art. 15 alin. (2), adică neretroactivitatea, și securitatea juridică.",
+            "said": "Art. 44 și art. 15 alin. (2) – afectarea bruscă și disproporționată a pensiilor aflate deja în plată aduce atingere dreptului de proprietate și securității juridice"
+          },
+          {
+            "model": "claude",
+            "says": "Nu e retroactivitate, pentru că taxa se aplică doar plăților viitoare.",
+            "said": "Nu e retroactivitate strictă (art.15 alin.2), pentru că se aplică doar plăților viitoare."
+          },
+          {
+            "model": "codex",
+            "says": "Aplicarea taxei pe ratele viitoare ale unor pensii deja stabilite nu este, prin ea însăși, retroactivitate.",
+            "said": "aplicarea asupra ratelor viitoare ale unor pensii deja stabilite nu constituie, prin ea însăși, retroactivitate în sensul art. 15 alin. (2)"
+          }
+        ],
+        "text": "Legea intră în vigoare la 1 a lunii următoare publicării, iar taxa se reține lunar, la plată. Nicio prevedere nu taxează lunile anterioare. Au dreptate Claude și ChatGPT.",
+        "article": "art. II",
+        "quote": "Prezenta lege intră în vigoare la data de 1 a lunii următoare publicării în Monitorul Oficial al României, Partea I."
+      }
+    ]
+  }
 }

@@ -1,0 +1,195 @@
+{
+  "slug": "plx-346-2024",
+  "billId": "PL-x 346/2024",
+  "updatedAt": "2027-01-01T08:43:15.819Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L230FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 5.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Ședința de bloc, anunțată și electronic, dar cu mai puține garanții pentru proprietari",
+      "summaryTlDr": "Proprietarii care nu află de ședință pot ajunge să plătească lucrări votate de câțiva vecini: dispare scrisoarea recomandată, iar la adunarea reconvocată pare să ajungă un simplu afiș la avizier. Convocarea electronică e utilă, dar vine fără acordul proprietarului și fără dovada primirii.",
+      "scores": {
+        "agy": 6,
+        "claude": 5,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2024/300/40/6/se390.pdf",
+      "source": "cdep.ro",
+      "riskScore": 2.7,
+      "riskLevel": "green",
+      "plainTitle": "Convocări și hotărâri ale asociației de proprietari trimise și pe e-mail sau mesaj",
+      "summaryTlDr": "Este o modernizare utilă și în mare parte benignă: e-mailul sau alt canal electronic devine o alternativă la scrisoarea recomandată. Riscul real este unul singur: proba convocării se slăbește tocmai acolo unde contează cel mai mult, la adunarea reconvocată care decide indiferent de câți vin.",
+      "scores": {
+        "agy": 3,
+        "claude": 3,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "mai_putin_riscant",
+      "headline": "Proprietarii neanunțați prin tabel trebuie convocați prin recomandată sau alt mijloc legal, inclusiv electronic",
+      "summary": "Senatul a readus scrisoarea recomandată, afișarea obligatorie la reconvocare și semnăturile tuturor membrilor prezenți. În schimb, proprietarii trebuie să comunice în scris date de contact, iar convocarea poate fi și electronică.",
+      "changes": [
+        {
+          "title": "Revine scrisoarea recomandată pentru cei neanunțați prin tabel",
+          "text": "Art. 47 alin. (4): inițial, tabelul putea fi înlocuit cu un mijloc electronic stabilit prin regulament. Acum, cine nu a fost anunțat prin tabel e convocat prin recomandată sau alt mijloc legal, la datele comunicate.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 47 alin. (4)",
+          "before": "prin afișare la avizier și pe bază de tabel nominal convocator sau printr-un mijloc de comunicare electronică stabilit prin regulamentul prevăzut la Art. 22 alin (1)",
+          "after": "în cazul proprietarilor care nu au fost anunțați pe baza tabelului nominal convocator, prin poștă cu scrisoare recomandată, cu conținut declarat și confirmare de primire sau prin orice alt mijloc de comunicare legal acceptat, inclusiv în format electronic",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "La reconvocare, dovada convocării privește toți proprietarii",
+          "text": "Art. 48 alin. (3): inițial, afișarea la avizier putea fi citită ca suficientă, iar dovada privea doar membrii. Acum se cere convocarea tuturor proprietarilor și, în plus, afișarea la avizier.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 48 alin. (3)",
+          "before": "dacă există dovada că toți membrii asociației de proprietari au fost convocați pe bază de tabel convocator, prin afișare la avizier sau printr-un mijloc de comunicare electronică",
+          "after": "dacă există dovada că toți proprietarii au fost convocați pe bază de tabel convocator sau prin poștă cu scrisoare recomandată, cu conținut declarat și confirmare de primire",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Proprietarii trebuie să comunice în scris datele de contact",
+          "text": "Art. 30 alin. (2¹): obligație nouă pentru toți proprietarii din condominii, față de președintele asociației. Textul nu prevede termen și nici ce se întâmplă dacă datele nu sunt comunicate.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 30 alin. (2¹)",
+          "before": null,
+          "after": "Proprietarii din condominii au obligația să comunice, în scris, președintelui asociației de proprietari datele de contact la care aceștia pot fi anunțați/convocați prin orice mijloc de comunicare legal acceptat, inclusiv în format electronic",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Toți membrii prezenți semnează din nou hotărârile",
+          "text": "Art. 49 alin. (5): inițial semnau doar conducerea asociației, cenzorul sau comisia de cenzori și secretarul. Acum semnează toți membrii prezenți, deci prezența se dovedește mai ușor.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. 49 alin. (5)",
+          "before": "se semnează de către președintele asociației de proprietari, membrii Comitetului Executiv, cenzor sau, după caz, Comisia de Cenzori și secretarul Adunării Generale",
+          "after": "se semnează de către toți membrii prezenți ai adunării generale, de cenzor/comisia de cenzori",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Hotărârile se comunică expres tuturor proprietarilor",
+          "text": "Art. 49 alin. (5): inițial, hotărârile se transmiteau electronic, fără să se spună cui. Acum se comunică tuturor proprietarilor, la datele de contact date de ei, dar fără termen.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 49 alin. (5)",
+          "before": "se afișează la avizier și se transmite printr-un mijloc de comunicare electronică stabilit prin regulamentul prevăzut la Art. 22 alin (1)",
+          "after": "se afișează la avizier și se comunică tuturor proprietarilor din condominiu prin orice alt mijloc de comunicare legal acceptat, inclusiv în format electronic",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Mijlocul de convocare trebuie să poată fi probă",
+          "text": "Art. 30 alin. (2¹): inițial, mijlocul electronic era lăsat la regulamentul asociației. Acum e acceptat doar un mijloc prevăzut de lege, care constituie probă admisă de lege.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. 30 alin. (2¹)",
+          "before": null,
+          "after": "Prin mijloace de comunicare legal acceptate se înțelege orice mijloc de comunicare prevăzut de legislația în vigoare care constituie mijloc de probă admis de lege.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Obligația de a comunica datele de contact nu are termen sau consecință prevăzută",
+            "major": true,
+            "article": "art. 30 alin. (2¹)"
+          },
+          {
+            "text": "Recomandata poate fi înlocuită cu un mijloc electronic, fără confirmare de primire cerută expres",
+            "major": true,
+            "article": "art. 47 alin. (4)"
+          },
+          {
+            "text": "La reconvocare se decide cu oricâți prezenți, chiar după o convocare electronică",
+            "major": true,
+            "article": "art. 48 alin. (3)"
+          },
+          {
+            "text": "Comunicarea hotărârilor nu are termen și nici soluție pentru cei fără date comunicate",
+            "major": false,
+            "article": "art. 49 alin. (5)"
+          },
+          {
+            "text": "Formularea „prin orice alt mijloc” este neclară, fiind menționat înainte doar avizierul",
+            "major": false,
+            "article": "art. 49 alin. (5)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Dovada convocării la adunarea reconvocată privește toți proprietarii, inclusiv pe cei nemembri",
+            "major": true,
+            "article": "art. 48 alin. (3)"
+          },
+          {
+            "text": "Hotărârile trebuie comunicate tuturor proprietarilor, nu doar afișate la avizier",
+            "major": true,
+            "article": "art. 49 alin. (5)"
+          },
+          {
+            "text": "E clar cum sunt convocați proprietarii neanunțați prin tabel, inclusiv prin recomandată",
+            "major": true,
+            "article": "art. 47 alin. (4)"
+          },
+          {
+            "text": "Toți membrii prezenți semnează hotărârile adunării generale",
+            "major": false,
+            "article": "art. 49 alin. (5)"
+          },
+          {
+            "text": "Mijloacele de comunicare acceptate trebuie să constituie probă admisă de lege",
+            "major": false,
+            "article": "art. 30 alin. (2¹)"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 13,
+        "removed": 10,
+        "same": 0.19
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "6d20c30196c3e4f9",
+        "b": "d7a5b755e6f47048",
+        "findings": "a3850a9c1b63ed0c",
+        "prompt": 4
+      },
+      "updatedAt": "2027-01-01T08:43:15.818Z"
+    }
+  ]
+}

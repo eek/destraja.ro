@@ -170,5 +170,32 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-11-25T11:22:02.009Z",
+    "checkedAt": "2027-01-01T11:26:44.676Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "Dacă lipsa notificării către Comisia Europeană face legea inaplicabilă",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Proiectul omite notificarea obligatorie către Comisia Europeană, iar această omisiune îl face inaplicabil în instanță.",
+            "said": "Proiectul ignoră obligativitatea notificării prealabile la Comisia Europeană prin procedura TRIS (Directiva 2015/1535) — omisiune care îl face inaplicabil în instanță"
+          },
+          {
+            "model": "codex",
+            "says": "Faptul că proiectul nu pomenește notificarea nu arată că ea lipsește. Notificarea trebuie examinată înainte de adoptare.",
+            "said": "Obligațiile pentru servicii digitale și avertismentele obligatorii pe ambalaje justifică examinarea notificării TRIS înaintea adoptării; absența unei mențiuni în proiect nu dovedește lipsa notificării"
+          }
+        ],
+        "text": "Proiectul nu pomenește notificarea. Este însă abia la comisii și poate fi notificat înainte de adoptare, așa că din text nu rezultă că ar fi deja inaplicabil. Are dreptate ChatGPT.",
+        "article": "art. 10",
+        "quote": "Prezenta lege intră în vigoare la 6 luni de la data publicării în Monitorul Oficial al României, Partea I."
+      }
+    ]
   }
 }

@@ -36,7 +36,7 @@
     "plainTitle": "Mai multă infrastructură în ariile protejate și înghețarea extinderii lor până la terminarea cadastrului",
     "summaryTlDr": "Sub argumentul accesului la servicii publice, proiectul slăbește mai multe protecții deodată. Permite infrastructură nouă în ariile protejate și creează o nouă excepție de la prioritatea conservării. Îngheață pe termen nedefinit extinderea ariilor și dă grupurilor de interese locale un aviz obligatoriu asupra planurilor de management. Mai multe soluții intră în conflict cu Directivele Habitate și Păsări.",
     "initiatorClaim": "Inițiatorii spun că vor un echilibru între obligația autorităților locale de a asigura servicii publice de bază și conservarea naturii. Mai invocă protejarea proprietarilor față de propuneri de arii nejustificate, independența consiliilor consultative și evitarea modificării limitelor ariilor până când acestea sunt cadastrate, pe baza unui audit al Curții de Conturi din 2018.",
-    "realityCheck": "Art.29 alin.(5) nu mai vorbește doar de întreținerea infrastructurii existente, ci de «activități necesare infrastructurii» de transport și utilități. Asta deschide calea pentru drumuri și rețele noi în orice zonă a ariei, inclusiv în afara zonelor de dezvoltare durabilă. Extinderea siturilor Natura 2000 și a ariilor naționale e suspendată până la încheierea Programului Național de Cadastru, care nu are termen ferm, în timp ce reducerile rămân posibile. Consiliile consultative, formate din proprietari, firme și autorități locale, își stabilesc singure regulamentele, fără aprobare ministerială, și primesc aviz obligatoriu pe planurile de management.",
+    "realityCheck": "Art.29 alin.(5) nu mai vorbește doar de întreținerea infrastructurii existente, ci de «activități necesare infrastructurii» de transport și utilități. Asta deschide calea pentru drumuri și rețele noi în orice zonă a ariei, inclusiv în afara zonelor de dezvoltare durabilă. Extinderea siturilor Natura 2000 și a ariilor naționale e suspendată până la încheierea Programului Național de Cadastru sau a cadastrării ariilor, care nu au termen ferm, în timp ce reducerile rămân posibile. Consiliile consultative, formate din proprietari, firme și autorități locale, își stabilesc singure regulamentele, fără aprobare ministerială, și primesc aviz obligatoriu pe planurile de management.",
     "affectedGroups": [
       "Agricultură & Mediu",
       "Proprietari & Imobiliare",
@@ -206,5 +206,63 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-11-30T07:47:11.568Z",
+    "checkedAt": "2027-01-01T11:31:11.284Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Art.29 alin.(5) nu mai vorbește doar de întreținerea infrastructurii existente, ci de «activități necesare infrastructurii» de transport și utilități. Asta deschide calea pentru drumuri și rețele noi în orice zonă a ariei, inclusiv în afara zonelor de dezvoltare durabilă. Extinderea siturilor Natura 2000 și a ariilor naționale e suspendată până la încheierea Programului Național de Cadastru, care nu are termen ferm, în timp ce reducerile rămân posibile. Consiliile consultative, formate din proprietari, firme și autorități locale, își stabilesc singure regulamentele, fără aprobare ministerială, și primesc aviz obligatoriu pe planurile de management.",
+        "proofs": [
+          {
+            "wrong": "până la încheierea Programului Național de Cadastru, care nu are termen ferm",
+            "why": "Suspendarea se poate încheia și mai devreme, la finalizarea cadastrării ariilor protejate, nu doar la încheierea Programului Național de Cadastru.",
+            "quote": "se suspendă până la încheierea Programului Național de Cadastru sau până la finalizarea cadastrării ariilor naturale protejate",
+            "article": "art. I pct. 7 (art. 32 alin. (2¹))"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Dacă avizul consiliilor consultative le dă drept de veto",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Avizul obligatoriu dat consiliilor consultative devine un drept de veto asupra planurilor de management.",
+            "said": "transformă avizul consiliilor consultative în drept de veto"
+          },
+          {
+            "model": "codex",
+            "says": "Avizul obligatoriu trebuie cerut, dar nu e aviz conform și nu dă singur un drept de veto.",
+            "said": "Un aviz obligatoriu nu este automat un aviz conform și nu instituie prin el însuși un veto"
+          }
+        ],
+        "text": "Proiectul cere «avizul obligatoriu» al consiliilor, nu un aviz conform. Planul se aprobă tot prin decizia președintelui ANMAP, iar textul nu obligă la respectarea avizului. Are dreptate ChatGPT.",
+        "article": "art. I pct. 4 (art. 21 alin. (1) din OUG nr. 57/2007)",
+        "quote": "prin consultarea și cu avizul obligatoriu al consiliilor consultative de administrare, se avizează de către consiliile științifice și se aprobă prin decizia președintelui Agenției Naționale pentru Mediu și Arii Protejate"
+      },
+      {
+        "topic": "Scutirea terenurilor statului de la înghețarea extinderilor",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Blocarea extinderilor, inclusiv a siturilor Natura 2000, nu se aplică terenurilor statului.",
+            "said": "blochează extinderea siturilor Natura 2000 și a altor arii protejate (cu excepția terenurilor statului)"
+          },
+          {
+            "model": "codex",
+            "says": "Scutirea pentru terenurile statului există doar la art. 56¹, nu și la articolul care privește Natura 2000.",
+            "said": "Excepția pentru terenurile statului apare numai în noul art. 56¹ alin. (8), nu și în art. 32 alin. (2¹)."
+          }
+        ],
+        "text": "Noul art. 32 alin. (2¹) suspendă extinderile fără nicio excepție. Scutirea pentru terenul statului apare doar în noul art. 56¹ alin. (8). Are dreptate ChatGPT.",
+        "article": "art. I pct. 7 (art. 32 alin. (2¹))",
+        "quote": "Prin excepție de la aplicarea alin.(2), modificarea prin extindere a suprafețelor ariilor naturale protejate constituite la data intrării în vigoare a prezentei legi se suspendă până la încheierea Programului Național de Cadastru sau până la finalizarea cadastrării ariilor naturale protejate."
+      }
+    ]
+  }
 }

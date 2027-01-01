@@ -63,6 +63,23 @@ export interface Quote {
   label: string;
   text: string;
   mark: Span | null;
+  /** Aceeași frază apare deja la „Cum scrie azi”, lângă textul corectat. */
+  inFix?: 1;
+}
+
+/** O bucată de frază; `c` marchează ce s-a schimbat. */
+export interface FixPart {
+  t: string;
+  c?: 1;
+}
+/** Cum s-ar corecta un caz (src/lib/trimiteri-fixes.ts). */
+export interface CaseFix {
+  /** Când nu e un text de schimbat: „Punctul se scoate.” */
+  what?: string;
+  texts: { where: string; before: FixPart[]; after: FixPart[] }[];
+  why: string;
+  also?: string;
+  sources: { label: string; href: string }[];
 }
 
 export interface CaseProof {
@@ -80,6 +97,8 @@ export interface CaseProof {
   bills?: { id: string; href: string; stage: string; text: RefPart[]; pdf?: string }[];
   /** `k`: fișa legii, care știe forma de dinainte de abrogare (TrimRef); până se încarcă, legătura duce la `href`. */
   links: { label: string; href: string; k?: string; main?: true; out?: true }[];
+  /** Textul corectat, la cazurile unde e sigur. */
+  fix?: CaseFix;
   /** Cuvinte după care se caută și care nu apar în listă. */
   words: string;
   /** Cuvintele legii înseși: o potrivire aici urcă rezultatul în listă. */

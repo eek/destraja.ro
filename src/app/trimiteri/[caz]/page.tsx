@@ -95,7 +95,7 @@ export default async function CasePage(props: PageProps) {
             {closed && <ClosedNote closed={closed} hasProof={Boolean(proof)} />}
             <p className="mt-4 font-display text-[1.3rem] leading-[1.4] text-ink sm:text-[1.55rem] [text-wrap:pretty]">{row.text}</p>
             {!closed && <ShareCase row={row} place="page" className="mt-5" />}
-            <div className="mt-7">{proof && <CaseProofBody kind={row.kind} proof={proof} />}</div>
+            <div className="mt-7">{proof && <CaseProofBody id={id} kind={row.kind} proof={proof} />}</div>
           </>
         ) : (
           <>

@@ -98,7 +98,7 @@ export default function CasePanel({
             <p className="mt-3 text-[17px] leading-7 text-ink">{row.text}</p>
             <ShareCase key={`trimite-${row.id}`} row={row} place="panel" className="mb-6 mt-4" />
             {proof ? (
-              <CaseProofBody key={row.id} kind={row.kind} proof={proof} />
+              <CaseProofBody key={row.id} id={row.id} kind={row.kind} proof={proof} />
             ) : failed ? (
               <p className="text-[15.5px] leading-6 text-body">
                 Dovada nu s-a încărcat acum. O găsești și pe{' '}

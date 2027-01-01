@@ -4,6 +4,7 @@ import type { TrimiteriData, VerifiedBillRow, VerifiedConflictRow } from './trim
 import { caseProofs, caseRows, findReference } from './trimiteri-cases';
 import { KINDS, type CaseProof, type CaseProofs, type CaseRow } from './trimiteri-list';
 import { NO_CLOSED, type ClosedCase, type ClosedCases } from './trimiteri-closed';
+import { caseFix, caseKeys, withFix, type Corrections } from './trimiteri-fixes';
 
 export * from './trimiteri-shared';
 
@@ -81,11 +82,17 @@ export async function casesOf(data: Pick<TrimiteriData, 'verified_rows'>, titles
 
 let cases: Promise<Cases> | null = null;
 
-/** Cazurile de pe /trimiteri, din datele publicate. */
+/** Cazurile de pe /trimiteri, din datele publicate, cu textul corectat unde îl știm sigur. */
 export function getCases(): Promise<Cases> {
   cases ??= (async () => {
     const data = await getTrimiteriData();
-    return data ? casesOf(data, await getLawTitles()) : { rows: [], proofs: {} };
+    if (!data) return { rows: [], proofs: {} };
+    const [{ rows, proofs }, fixes] = await Promise.all([casesOf(data, await getLawTitles()), readJson<Corrections>('trimiteri-corecturi.json')]);
+    for (const [id, key] of caseKeys(data)) {
+      const c = fixes?.cazuri[id];
+      if (c?.cheie === key) proofs[id] = withFix(proofs[id], caseFix(c));
+    }
+    return { rows, proofs };
   })();
   return cases;
 }

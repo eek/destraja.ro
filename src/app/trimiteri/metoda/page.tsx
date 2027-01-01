@@ -37,7 +37,7 @@ export default async function MetodaPage() {
     },
     {
       t: 'Găsim fiecare trimitere',
-      d: `Un program, nu un model AI, citește fiecare frază de tipul „potrivit art. 7 alin. (6) din OUG nr. 93/2012” și verifică dacă acel text există azi și e în vigoare. Durează cam ${minutes} minute. Legile le recitește când arhiva primește texte noi, proiectele în fiecare zi.`,
+      d: `Un program, nu un model AI, citește fiecare frază de tipul „potrivit art. 291 alin. (3) din Codul fiscal” și verifică dacă acel text există azi și e în vigoare. Durează cam ${minutes} minute. Legile le recitește când arhiva primește texte noi, proiectele în fiecare zi.`,
     },
     {
       t: 'Citim proiectele din Parlament',
@@ -107,6 +107,17 @@ export default async function MetodaPage() {
               Nu spunem dacă o lege e bună sau rea și nu interpretăm formulări ca „termen rezonabil”. Verificăm doar lucruri care se pot
               număra: dacă textul la care se trimite există și e în vigoare, dacă un număr nou e liber și dacă două proiecte schimbă
               același text.
+            </p>
+          </div>
+          <div className="md:col-span-2">
+            <h2 id="corectat" className="scroll-mt-24 font-display text-[1.4rem] font-normal leading-tight text-ink sm:text-[1.6rem]">
+              Cum scriem textul corectat
+            </h2>
+            <p className="mt-3 max-w-[72ch] text-[15px] leading-6 text-body">
+              La unele cazuri arătăm și cum s-ar corecta fraza. Un program verifică dacă fraza veche e chiar în document, dacă restul ei
+              a rămas la fel și dacă locul spre care trimite acum există în lege. Apoi un model AI citește propunerea lângă textul legii.
+              Punem text doar unde corectura e sigură; unde se poate corecta în mai multe feluri, alege inițiatorul sau comisia. E
+              propunerea noastră, nu un text oficial.
             </p>
           </div>
           <div className="md:col-span-2">

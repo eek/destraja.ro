@@ -111,7 +111,7 @@ import { analysesWithoutLaw, redoChanged } from './lib/redo.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
 import { retryAfterSleep, runStep, signalAll, tree } from './lib/step-runner.mjs';
 import { sourceLine } from './lib/senat-vm.mjs';
-import { GIT_ISSUE, billLabel, gazetteBehind, handTodo, heldTodos, idleIssue, missingAnalysisIssue, repairIssues, reportsTodo, runRecorder, sourceNotes, staleLine, stepBlocked, stepQueue } from './lib/run-facts.mjs';
+import { GIT_ISSUE, billLabel, gazetteBehind, handTodo, heldTodos, idleIssue, ministryTodo, missingAnalysisIssue, repairIssues, reportsTodo, runRecorder, sourceNotes, staleLine, stepBlocked, stepQueue } from './lib/run-facts.mjs';
 import { portalOffRo } from './lib/legislatie.mjs';
 
 guardArgs(import.meta.url, ['--no-deploy', '--test-alert', '--skip-news', '--skip-positions', '--skip-mps', '--skip-pairwise', '--skip-oug-backfill', '--skip-trimiteri']);
@@ -179,6 +179,8 @@ const RUN_API = process.env.STRAJA_RUN_API ?? 'https://destraja.ro/api/run';
 const HAND_STATE = '.cache/trimiteri/verify-bill-findings-state.json';
 // Cazurile oprite de pe /trimiteri și legile fără nume (scripts/trimiteri/build-site-data.mjs).
 const HELD_CASES = '.cache/trimiteri/oprite.json';
+// Greșelile din proiectele ministerelor (scripts/trimiteri/verify-ministere.mjs).
+const MINISTRY_CASES = '.cache/trimiteri/ministere-registru.json';
 // Un salt al ceasului mai mare de atât între două bătăi de 15 secunde e somnul Mac-ului (ca în lib/awake-clock.mjs).
 const SLEEP_GAP_MS = 90_000;
 // După un somn, pasul următor așteaptă ca Mac-ul să stea treaz atât, fără întrerupere: trezirile de câteva secunde de sub
@@ -253,8 +255,10 @@ const AI_SCRIPTS = new Set([
   'scripts/straja-reports.mjs',
   'scripts/straja-stance.mjs',
   'scripts/straja-tabel-semnaturi.mjs',
+  'scripts/trimiteri/citire-corecturi.mjs',
   'scripts/trimiteri/verify-bill-findings.mjs',
   'scripts/trimiteri/verify-conflicts.mjs',
+  'scripts/trimiteri/verify-ministere.mjs',
 ]);
 
 // `waiting`: câte așteptau în coada pasului, când doar rularea știe (stepQueue). `env`: variabile în plus.
@@ -1377,6 +1381,26 @@ async function upkeep() {
       }
       log(`Semnalări din proiecte verificate pe PDF: ${r.checked} (${r.tp} confirmate, ${r.fp} infirmate, ${r.unclear} nesigure, ${r.human} de verificat de mână, ${r.errors} erori, ${r.left} rămase)`);
     } else if (!bv.ok) log('Semnalări din proiecte verificate pe PDF: pasul a eșuat; cazurile rămân în coadă');
+
+    // Proiectele puse în consultare de ministere, cu aceleași reguli. Greșelile confirmate apar doar în raportul zilei, pe
+    // nume; site-ul nu le arată, iar registrul (.cache/trimiteri/ministere-registru.json) nu ajunge pe GitHub.
+    const pm = await step('Trimiterile din proiectele ministerelor', 'node', ['scripts/trimiteri/verify-ministere.mjs', '--max=10']);
+    const mm = pm.tail.match(/✅ proiectele ministerelor: (\{.*\})/);
+    if (mm) {
+      const r = JSON.parse(mm[1]);
+      const found = ministryTodo(readJsonOr(path.join(ROOT, MINISTRY_CASES), {}), day, MINISTRY_CASES);
+      if (found) {
+        summary.push(`${found.title[0].toLowerCase()}${found.title.slice(1)} (${found.lines.map((l) => l.label).join(', ')})`);
+        rec.todo(found);
+      }
+      log(`Proiectele ministerelor: ${r.proiecte} citite, ${r.semnalari} semnalări (${r.noi} noi: ${r.tp} confirmate, ${r.fp} infirmate, ${r.nesigure} nesigure, ${r.erori} erori)`);
+    } else if (!pm.ok) log('Trimiterile din proiectele ministerelor: pasul a eșuat; registrul rămâne cel de ieri');
+
+    // Textul corectat pentru fiecare greșeală, citit și de un al doilea model. Paginile cazurilor le arată doar pe cele sigure
+    // (data/trimiteri-corecturi.json). Se citesc doar corecturile noi sau schimbate, cel mult 30 pe zi.
+    const kw = await step('Corecturile pentru trimiteri', 'node', ['scripts/trimiteri/corecturi.mjs', '--scrie']);
+    if (kw.ok) await step('Citirea corecturilor', 'node', ['scripts/trimiteri/citire-corecturi.mjs', '--max=2']);
+    else log('Corecturile pentru trimiteri: pasul a eșuat; registrul rămâne cel de ieri');
 
     // Pagina s-a construit ultima oară după cazurile de azi: ce n-a trecut verificările nu apare. Rezumatul zilei și
     // notificarea le numesc; e-mailul, care pleacă doar când e o problemă, le arată la „De făcut de tine”.

@@ -4,6 +4,7 @@
 import { ExternalLink } from 'lucide-react';
 import { btnPrimary } from '@/components/ui';
 import type { CaseKind, CaseProof, Quote } from '@/lib/trimiteri-list';
+import CaseFix from './CaseFix';
 import { Lines } from './Hero';
 import { RefLink, RefParts } from './TrimRef';
 import Wires from './Wires';
@@ -103,7 +104,7 @@ export function Sketch({ kind, proof }: { kind: CaseKind; proof: CaseProof }) {
   );
 }
 
-export default function CaseProofBody({ kind, proof }: { kind: CaseKind; proof: CaseProof }) {
+export default function CaseProofBody({ id, kind, proof }: { id: string; kind: CaseKind; proof: CaseProof }) {
   const [main, ...more] = proof.links;
   return (
     <div className={`space-y-6 ${kindTone(kind)}`}>
@@ -122,7 +123,7 @@ export default function CaseProofBody({ kind, proof }: { kind: CaseKind; proof: 
           ))}
         </div>
       )}
-      {proof.quotes.map((q) => (
+      {proof.quotes.filter((q) => !q.inFix).map((q) => (
         <figure key={q.label}>
           <figcaption className="text-sm font-semibold text-muted">{q.label}</figcaption>
           <blockquote className="mt-2 rounded-xl border border-line bg-paper px-5 py-4 font-display text-[1.1rem] leading-[1.6] text-ink [overflow-wrap:anywhere]">
@@ -130,6 +131,7 @@ export default function CaseProofBody({ kind, proof }: { kind: CaseKind; proof: 
           </blockquote>
         </figure>
       ))}
+      {proof.fix && <CaseFix id={id} fix={proof.fix} />}
       {proof.bills && (
         <ul className="divide-y divide-line border-y border-line">
           {proof.bills.map((b) => (

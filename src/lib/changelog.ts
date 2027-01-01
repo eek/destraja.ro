@@ -32,6 +32,20 @@ export const CHANGELOG: ChangeDay[] = [
     items: [
       {
         kind: 'nou',
+        title: 'Textul corectat, lângă cel greșit',
+        text: 'La 97 dintre cele 373 de cazuri de pe /trimiteri vezi acum și cum s-ar corecta: fraza de azi lângă cea îndreptată, de ce, din ce lege se vede și un buton de copiere. La Pl-x 420/2024, „Legea audiovizualului nr.54/2002” devine „nr. 504/2002”. Sunt propunerile noastre, nu texte oficiale, și le punem doar unde corectura e sigură. Unde se poate îndrepta în mai multe feluri, alege inițiatorul sau comisia.',
+        link: { href: '/trimiteri/bl-0031', label: 'Legea audiovizualului, corectată' },
+        shot: { id: '2027-01-01-text-corectat', alt: 'Secțiunea „Cum s-ar corecta” la Pl-x 420/2024: „nr.54/2002” în fraza de azi, „nr. 504/2002” în cea corectată, cu butonul „Copiază textul”' },
+      },
+      {
+        kind: 'corectat',
+        title: 'Trei trimiteri care nu erau greșite',
+        text: 'Am scos de pe listă trei cazuri false. La Legea nr. 236/2018 am luat „art. 7” drept articol din altă ordonanță, deși e chiar din ea (două cazuri). La Pl-x 222/2020 ne-am luat după o notă greșită de pe portalul legislativ. Am corectat și o dată, la Pl-x 358/2023: prevederea din Codul fiscal a fost abrogată la 1 ianuarie 2024, nu la 1 august 2025. Programul știe acum să ocolească ambele greșeli.',
+        link: { href: '/trimiteri/metoda', label: 'Cum verificăm cazurile' },
+        shot: { id: '2027-01-01-cazuri-scoase', alt: 'Pagina cazului BV-0106: „Am scos cazul de pe listă pe 1 ianuarie 2027”' },
+      },
+      {
+        kind: 'nou',
         title: 'Fiecare trimitere greșită are pagina ei',
         text: 'Acum poți trimite cuiva un singur caz: are pagina lui, cu textul exact, sursa oficială și o imagine care apare în WhatsApp sau pe Facebook. Pe pagina unui proiect de lege, cazurile sunt sus, imediat sub titlu. La B687/2026, de exemplu, vezi din prima că trei proiecte vor același alineat din Codul rutier, fiecare cu altă regulă pentru trotinete. Dacă un caz iese de pe listă, pagina lui rămâne și îți spune ce s-a întâmplat.',
         link: { href: '/trimiteri/bc-0055', label: 'Trei proiecte, același alineat' },

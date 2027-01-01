@@ -37,13 +37,14 @@ export function pdfDate(raw) {
 
 /**
  * `pages` sunt paginile documentului, `pagesRead` cele citite: mai puține când documentul trece de `maxPages`, de
- * MAX_CHARS sau de timpul lăsat.
+ * MAX_CHARS sau de timpul lăsat. Cu `sup`, cifrele ridicate ale indicilor ies ca „^1” („alin. (1^1)”); altfel cad pe rând
+ * separat, iar „alin. (1” + „1” + „)” nu se mai citește ca alineat.
  * @param {Buffer} buffer
  * @returns {Promise<{ text: string, pages: number, pagesRead: number, created: string | null, modified: string | null }>}
  */
-export function readUntrustedPdf(buffer, { timeoutMs = 90000, maxPages = MAX_PAGES } = {}) {
+export function readUntrustedPdf(buffer, { timeoutMs = 90000, maxPages = MAX_PAGES, sup = false } = {}) {
   return new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, ['--max-old-space-size=768', SELF, '--worker', String(maxPages), String(Math.round(timeoutMs * 0.75))], {
+    const child = spawn(process.execPath, ['--max-old-space-size=768', SELF, '--worker', String(maxPages), String(Math.round(timeoutMs * 0.75)), ...(sup ? ['sup'] : [])], {
       env: {},
       stdio: ['pipe', 'pipe', 'pipe'],
     });
@@ -86,8 +87,36 @@ const pageText = (page) =>
     return text;
   });
 
+/**
+ * Textul unei pagini cu indicii păstrați. Un indice e o bucată de una sau două cifre, mai mică decât rândul ei și ridicată
+ * cu cel mult o înălțime de literă; rândul continuă după ea. `items`: bucățile din getTextContent, în ordinea din pagină.
+ */
+export function supText(items) {
+  let text = '';
+  let line = null;
+  for (const { str, transform } of items) {
+    const y = transform[5];
+    const h = Math.hypot(transform[2], transform[3]);
+    const up = line ? y - line.y : 0;
+    if (line && /^\s*\d{1,2}\s*$/.test(str) && h < line.h * 0.85 && up > line.h * 0.08 && up < line.h) {
+      // Un indice din două bucăți („1” și „0”) e un singur număr.
+      text = /\^\d$/.test(text) && line.sup ? text + str.trim() : `${text.trimEnd()}^${str.trim()}`;
+      line.sup = true;
+      continue;
+    }
+    if (!str.trim() && line && Math.abs(up) < line.h) {
+      text += str;
+      continue;
+    }
+    text += !line || Math.abs(up) < 0.5 ? str : `\n${str}`;
+    line = { y, h: h || line?.h || 1, sup: false };
+  }
+  return text.replace(/(\^\d+) +(?=\))/g, '$1');
+}
+const pageTextSup = (page) => page.getTextContent({ normalizeWhitespace: false, disableCombineTextItems: false }).then((c) => supText(c.items));
+
 // Aceiași pași ca pdf-parse, pagină cu pagină, ca să ne putem opri la timp și să știm unde am ajuns.
-async function worker(maxPages, softMs) {
+async function worker(maxPages, softMs, sup) {
   const started = Date.now();
   const require = createRequire(SELF);
   const pdfjs = require('pdf-parse/lib/pdf.js/v1.10.100/build/pdf.js');
@@ -103,7 +132,7 @@ async function worker(maxPages, softMs) {
   let text = '';
   let pagesRead = 0;
   while (pagesRead < last && text.length < MAX_CHARS && Date.now() - started < softMs) {
-    text += `\n\n${await doc.getPage(pagesRead + 1).then(pageText).catch(() => '')}`;
+    text += `\n\n${await doc.getPage(pagesRead + 1).then(sup ? pageTextSup : pageText).catch(() => '')}`;
     pagesRead++;
   }
   doc.destroy();
@@ -114,7 +143,7 @@ if (process.argv[1] === SELF && process.argv.includes('--worker')) {
   // pdf.js scrie avertismente despre fonturi pe stdout; le mutăm pe stderr ca să nu strice JSON-ul.
   console.log = (...a) => process.stderr.write(`${a.join(' ')}\n`);
   const [maxPages, softMs] = process.argv.slice(process.argv.indexOf('--worker') + 1).map(Number);
-  worker(maxPages > 0 ? maxPages : MAX_PAGES, softMs > 0 ? softMs : 60_000).catch((e) => {
+  worker(maxPages > 0 ? maxPages : MAX_PAGES, softMs > 0 ? softMs : 60_000, process.argv.at(-1) === 'sup').catch((e) => {
     process.stderr.write(String(e?.message || e));
     process.exit(1);
   });

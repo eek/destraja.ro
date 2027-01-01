@@ -30,6 +30,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { cleanPdfText, readUntrustedPdf } from './lib/pdf-untrusted.mjs';
 import { decode, meta, pageText, todayBucharest } from './lib/web.mjs';
+import { docHtmlText, docxXmlText } from './lib/guvern-document.mjs';
 import { absolute, line, links, listsOwners, me, mmftss } from './lib/guvern-surse.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
 import { addDays, contactEmail, deadline, deadlineRule, isoDate } from './lib/guvern-termen.mjs';
@@ -312,7 +313,8 @@ const SOFFICE = !TEXTUTIL && hasTool('soffice');
 
 /** Stratul de text al unui PDF: pdf-parse izolat (scripts/lib/pdf-untrusted.mjs) sau pdftotext, tot fără mediu și cu limită de timp. */
 async function pdfText(file, buf) {
-  if (pdfParse) return readUntrustedPdf(buf, { maxPages: MAX_PAGES });
+  // `sup`: „alin. (1^1)” rămâne „(1^1)”, nu „(11)” sau trei rânduri.
+  if (pdfParse) return readUntrustedPdf(buf, { maxPages: MAX_PAGES, sup: true });
   if (!PDFTOTEXT) throw new Error('nici pdf-parse, nici pdftotext nu sunt instalate');
   const r = spawnSync('pdftotext', ['-enc', 'UTF-8', '-l', String(MAX_PAGES), file, '-'], { env: TOOL_ENV, timeout: 90_000, maxBuffer: 64 * 1024 * 1024 });
   if (r.status !== 0) throw new Error(`pdftotext: ${String(r.stderr || r.error?.message || '').trim().split('\n').pop()}`.slice(0, 200));
@@ -326,8 +328,7 @@ function docxText(file) {
   if (!UNZIP) throw new Error('unzip nu e instalat');
   const r = spawnSync('unzip', ['-p', file, 'word/document.xml'], { env: TOOL_ENV, timeout: 30_000, maxBuffer: 64 * 1024 * 1024 });
   if (r.status !== 0 || !r.stdout.length) return null;
-  const xml = r.stdout.toString('utf8').replace(/<w:tab\/>/g, '\t').replace(/<\/w:p>|<w:br\/>/g, '\n').replace(/<[^>]+>/g, '');
-  return cleanPdfText(decode(xml));
+  return docxXmlText(r.stdout.toString('utf8'));
 }
 
 /**
@@ -336,7 +337,7 @@ function docxText(file) {
  */
 function docText(file) {
   const r = TEXTUTIL
-    ? spawnSync('textutil', ['-format', 'doc', '-convert', 'txt', '-stdout', file], { env: TOOL_ENV, timeout: 120_000, maxBuffer: 64 * 1024 * 1024 })
+    ? spawnSync('textutil', ['-format', 'doc', '-convert', 'html', '-stdout', file], { env: TOOL_ENV, timeout: 120_000, maxBuffer: 64 * 1024 * 1024 })
     : SOFFICE
       ? spawnSync('soffice', [`-env:UserInstallation=file://${path.join(CACHE_DIR, 'lo-profile')}`, '--headless', '--norestore', '--cat', file], {
           env: { ...TOOL_ENV, LANG: 'C.UTF-8' },
@@ -345,7 +346,7 @@ function docText(file) {
         })
       : null;
   if (!r || r.status !== 0 || !r.stdout?.length) return null;
-  return cleanPdfText(r.stdout.toString('utf8'));
+  return TEXTUTIL ? docHtmlText(r.stdout.toString('utf8')) : cleanPdfText(r.stdout.toString('utf8'));
 }
 
 /** Formatul după primii octeți (un .docx, un .xlsx și un .zip încep la fel; un .doc și un .xls la fel), apoi după extensie. */

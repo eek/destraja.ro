@@ -34,6 +34,15 @@ export function sentenceAround(sentence, raw, max = 600) {
   return `${start > 0 ? '…' : ''}${text.slice(start, end)}${end < text.length ? '…' : ''}`;
 }
 
+/**
+ * „în condițiile art. 7 alin. (4)-(6) și ale art. 21^2 din OUG nr. 93/2012”: actul numit la sfârșit poate ține doar de ultimul
+ * articol, iar cel dinainte să fie chiar al legii care trimite (Legea nr. 236/2018, art. 28 alin. (6)).
+ */
+export function maybeOwnArticle(raw, uid) {
+  const arts = [...String(raw ?? '').matchAll(/\bart\.?\s*(\d+(?:\^\d+)?)/gi)].map((m) => m[1]);
+  return arts.length > 1 && uid.split('/')[0] !== `art-${arts.at(-1)}`;
+}
+
 const BASE_URL = 'https://destraja.ro/acte/';
 
 /**
@@ -192,6 +201,7 @@ function makeGroupStats() {
       skipped_incomplete_annexes: 0,
       skipped_target_no_text: 0,
       skipped_range_interior: 0,
+      skipped_maybe_own_article: 0,
       dropped_noisy_duplicate_numbering: 0,
     },
     droppedDuplicateSamples: [],
@@ -701,6 +711,11 @@ export function runScan({
               if (res.status === 'missing' && targetEntry.unconsolidatedWithAmendments) {
                 gt.skipped_unconsolidated_target++;
                 ct.skipped_unconsolidated_target++;
+                continue;
+              }
+              if (res.status === 'missing' && maybeOwnArticle(ref.raw, uid) && checkUnitPath(pd, uid).status === 'ok') {
+                gt.skipped_maybe_own_article++;
+                ct.skipped_maybe_own_article++;
                 continue;
               }
 

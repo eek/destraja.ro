@@ -2398,24 +2398,6 @@
       "method": "gemini_vision_pdf_pages"
     },
     {
-      "id": "BV-0106",
-      "natural_key": "bill_targets_repealed_unit|plx-222-2020|og-18-2009|art-3/alin-1",
-      "check": "bill_targets_repealed_unit",
-      "bill_slug": "plx-222-2020",
-      "bill_id": "PL-x 222/2020",
-      "bill_form": "senat",
-      "target_slug": "og-18-2009",
-      "target_cite": "Ordonanța Guvernului nr. 18/2009",
-      "target_unit_id": "art-3/alin-1",
-      "pdf_file": "forma_senat_se273.pdf",
-      "pdf_pages": "2",
-      "verdict": "TP",
-      "note": "Art. I pct. 3 modifică art. 3 alin. (1) din Ordonanța Guvernului nr. 18/2009, dar acest alineat este abrogat în forma actuală a legii.",
-      "checked_by": "gemini-4-neon-high",
-      "checked_on": "2026-12-24",
-      "method": "gemini_vision_pdf_pages"
-    },
-    {
       "id": "BV-0107",
       "natural_key": "bill_introduces_broken_ref|plx-264-2023|lege-127-2019|art-6/alin-2",
       "check": "bill_introduces_broken_ref",
@@ -3148,7 +3130,7 @@
       "pdf_file": "forma_initiatorului_pl400.pdf",
       "pdf_pages": "6",
       "verdict": "TP",
-      "note": "Art. I pct. 31 modifică art. 291 alin. (3) lit. c) pct. 3 din Codul fiscal, dar această prevedere este abrogată prin Legea nr. 141/2025, din 1 august 2025.",
+      "note": "Art. I pct. 31 modifică art. 291 alin. (3) lit. c) pct. 3 din Codul fiscal, dar lit. c) a fost abrogată la 1 ianuarie 2024 prin Legea nr. 296/2023.",
       "checked_by": "gemini-4-neon-high",
       "checked_on": "2026-12-30",
       "method": "gemini_vision_pdf_pages"
@@ -3704,6 +3686,22 @@
       "checked_by": "gemini-4-neon-high",
       "checked_on": "2026-12-31",
       "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BV-0106",
+      "natural_key": "bill_targets_repealed_unit|plx-222-2020|og-18-2009|art-3/alin-1",
+      "check": "bill_targets_repealed_unit",
+      "bill_slug": "plx-222-2020",
+      "bill_id": "PL-x 222/2020",
+      "bill_form": "senat",
+      "target_slug": "og-18-2009",
+      "target_cite": "Ordonanța Guvernului nr. 18/2009",
+      "target_unit_id": "art-3/alin-1",
+      "verdict": "FP",
+      "reason": "Alineatul nu e abrogat. Nota portalului spune că l-a abrogat Ordinul nr. 1.066/2025, dar ordinul doar îl citează (anexa 1, art. 34 alin. (1)), iar un ordin nu poate abroga o prevedere dintr-o ordonanță.",
+      "checked_by": "recitire în textul actelor",
+      "checked_on": "2027-01-01",
+      "method": "text_acte"
     }
   ]
 }

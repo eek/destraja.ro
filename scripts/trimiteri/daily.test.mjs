@@ -9,6 +9,7 @@ import {
   buildDailyTriageQueue,
   formatDailyQueueMarkdown,
 } from '../straja-trimiteri-daily.mjs';
+import { maybeOwnArticle } from './scan.mjs';
 
 describe('straja-trimiteri-daily triage queue', () => {
   it('filters out already-audited bill findings and conflicts by natural key, keeping only new unverified items', () => {
@@ -106,6 +107,16 @@ describe('straja-trimiteri-daily triage queue', () => {
       billNaturalKey({ check: 'bill_insert_collision', bill_slug: 'b1', target_slug: 't1', target_unit_id: 'art-1' }),
       'bill_insert_collision|b1|t1|art-1',
     );
+  });
+});
+
+describe('două articole și o singură lege numită', () => {
+  // Legea nr. 236/2018, art. 28 alin. (6): art. 7 e al ei, doar art. 21^2 e din ordonanță (F-000637, scos pe 1 ianuarie 2027).
+  const raw = 'art. 7 alin. (4)-(6) și (14) și ale art. 21^2 din Ordonanța de urgență a Guvernului nr. 93/2012';
+  it('primul articol poate fi al legii care trimite; ultimul e mereu al celei numite', () => {
+    assert.equal(maybeOwnArticle(raw, 'art-7/alin-6'), true);
+    assert.equal(maybeOwnArticle(raw, 'art-21^2'), false);
+    assert.equal(maybeOwnArticle('art. 7 alin. (6) din OUG nr. 93/2012', 'art-7/alin-6'), false);
   });
 });
 

@@ -34,10 +34,10 @@ const mutate = (ctx) => {
   };
   const repeal = (by, to, more) => addRel(ctx, by, to, 'abroga', 'total', '2020-02-03', more);
   act(LAW, 913);
-  // De la 1 ianuarie 2027: un act în vigoare și unul despre care nu știm.
+  // De la 1 ianuarie 2099: un act în vigoare și unul despre care nu știm.
   act(9900909, 909, { status: 'in_vigoare', status_source: 'amendments', status_by: LAW, status_from: '2020-02-03' });
   act(9900910, 910);
-  for (const id of [9900909, 9900910]) repeal(LAW, id, { effective_on: '2027-01-01', effective_source: 'text' }), text(id, 'Textul legii.');
+  for (const id of [9900909, 9900910]) repeal(LAW, id, { effective_on: '2099-01-01', effective_source: 'text' }), text(id, 'Textul legii.');
   // Legea nr. 31/1996: ordonanța care o abroga a fost respinsă.
   oug(9900914, 914, { status: 'respins', status_source: 'law', status_by: LAW, status_from: '2020-06-01' });
   act(9900911, 911);
@@ -104,17 +104,17 @@ const ctx = {
 const tool = (name, args) => ACT_HANDLERS.get(name)(ctx, args);
 
 test('abrogarea cu efect de la o zi care vine: actul rămâne în vigoare până atunci, iar pagina, API-ul și imaginea spun ziua', () => {
-  assert.equal(line('lege-909-2020'), 'În vigoare până la 1 ianuarie 2027, când va fi abrogată prin Legea nr. 913/2020.');
+  assert.equal(line('lege-909-2020'), 'În vigoare până la 1 ianuarie 2099, când va fi abrogată prin Legea nr. 913/2020.');
   assert.equal(chip('lege-909-2020'), 'În vigoare');
-  assert.equal(line('lege-910-2020'), 'Va fi abrogată de la 1 ianuarie 2027 prin Legea nr. 913/2020.', 'fără o dovadă că e în vigoare, nu spunem că e');
+  assert.equal(line('lege-910-2020'), 'Va fi abrogată de la 1 ianuarie 2099 prin Legea nr. 913/2020.', 'fără o dovadă că e în vigoare, nu spunem că e');
   const st = status('lege-909-2020');
-  assert.deepEqual([st.value, st.repealed_from.from, st.repealed_from.by.act_id, st.note], ['in_vigoare', '2027-01-01', 'lege-913-2020', line('lege-909-2020')]);
-  for (const slug of ['lege-909-2020', 'lege-910-2020']) assert.equal(actFacts(g, g.bySlug(slug))[0], 'Abrogată de la 1 ianuarie 2027');
+  assert.deepEqual([st.value, st.repealed_from.from, st.repealed_from.by.act_id, st.note], ['in_vigoare', '2099-01-01', 'lege-913-2020', line('lege-909-2020')]);
+  for (const slug of ['lege-909-2020', 'lege-910-2020']) assert.equal(actFacts(g, g.bySlug(slug))[0], 'Abrogată de la 1 ianuarie 2099');
 });
 
 test('când ziua abrogării vine înaintea datelor noi, nimic nu mai spune „în vigoare”', () => {
-  for (const day of ['2027-01-01', '2027-01-05']) {
-    for (const slug of ['lege-909-2020', 'lege-910-2020']) assert.equal(line(slug, day), 'Abrogată de la 1 ianuarie 2027 prin Legea nr. 913/2020.');
+  for (const day of ['2099-01-01', '2099-01-05']) {
+    for (const slug of ['lege-909-2020', 'lege-910-2020']) assert.equal(line(slug, day), 'Abrogată de la 1 ianuarie 2099 prin Legea nr. 913/2020.');
     assert.equal(chip('lege-909-2020', day), null);
     assert.deepEqual([status('lege-909-2020', day).value, g.statusShown(g.bySlug('lege-909-2020'), day)], ['necunoscut', null]);
   }
@@ -146,7 +146,7 @@ test('abrogarea cu o condiție: motivul din date, iar fără el nu se trece sub 
 test('rândul din lista de legături nu contrazice antetul', () => {
   const row = (slug) => strip(page(slug)).match(/(?:Legea|Ordonanța de urgență a Guvernului) nr\. \d+\/2020 abrogă în întregime acest act[^<\n]{0,40}/)?.[0];
   assert.match(row('lege-911-2020'), /nr\. 914\/2020 abrogă în întregime acest act \(abrogarea nu mai are efect\)/);
-  assert.match(row('lege-909-2020'), /nr\. 913\/2020 abrogă în întregime acest act, de la 1 ianuarie 2027/);
+  assert.match(row('lege-909-2020'), /nr\. 913\/2020 abrogă în întregime acest act, de la 1 ianuarie 2099/);
   assert.match(row('lege-920-2020'), /abrogă în întregime acest act(?!,| \()/);
   // Abrogările nesigure: rândul spune ce spune și antetul, nu „în întregime”.
   const all = (slug) => strip(page(slug));
@@ -167,8 +167,8 @@ test('MCP: relația de abrogare apare confirmată, așa că starea spune că abr
   assert.equal(fallen.value, 'necunoscut');
   assert.match(fallen.note, /^Abrogarea prin OUG nr\. 914\/2020 nu mai are efect: Parlamentul a respins ordonanța/);
   const ahead = (await tool('get_act', { id: 'lege-909-2020' })).act.status;
-  assert.deepEqual([ahead.value, ahead.repealed_from.from, ahead.repealed_from.by.act_id], ['in_vigoare', '2027-01-01', 'lege-913-2020']);
-  assert.match(JSON.stringify((await tool('get_act_text', { id: 'lege-909-2020' })).warnings), /În vigoare până la 1 ianuarie 2027, când va fi abrogată/);
+  assert.deepEqual([ahead.value, ahead.repealed_from.from, ahead.repealed_from.by.act_id], ['in_vigoare', '2099-01-01', 'lege-913-2020']);
+  assert.match(JSON.stringify((await tool('get_act_text', { id: 'lege-909-2020' })).warnings), /În vigoare până la 1 ianuarie 2099, când va fi abrogată/);
 });
 
 test('legătura citită în hotărârea Curții are numele ei, pe pagină și în MCP', async () => {
@@ -179,7 +179,7 @@ test('legătura citită în hotărârea Curții are numele ei, pe pagină și î
 });
 
 test('API și MCP: o abrogare totală și confirmată, dar fără efect, își spune starea lângă ea, din ambele sensuri', async () => {
-  const notes = { 'lege-911-2020': /^Abrogarea prin OUG nr\. 914\/2020 nu mai are efect: Parlamentul a respins ordonanța/, 'lege-926-2020': /nu mai are efect: ordonanța a fost declarată neconstituțională/, 'lege-912-2020': /^Legea nr\. 913\/2020 spune că o abrogă, dar nu am confirmat/, 'lege-921-2020': /o abrogă abia după ce se termină cadastrul/, 'lege-909-2020': /^În vigoare până la 1 ianuarie 2027, când va fi abrogată/, 'oug-915-2020': /^OUG nr\. 915\/2020 a fost respinsă de Parlament prin Legea nr\. 913\/2020\.$/ };
+  const notes = { 'lege-911-2020': /^Abrogarea prin OUG nr\. 914\/2020 nu mai are efect: Parlamentul a respins ordonanța/, 'lege-926-2020': /nu mai are efect: ordonanța a fost declarată neconstituțională/, 'lege-912-2020': /^Legea nr\. 913\/2020 spune că o abrogă, dar nu am confirmat/, 'lege-921-2020': /o abrogă abia după ce se termină cadastrul/, 'lege-909-2020': /^În vigoare până la 1 ianuarie 2099, când va fi abrogată/, 'oug-915-2020': /^OUG nr\. 915\/2020 a fost respinsă de Parlament prin Legea nr\. 913\/2020\.$/ };
   for (const [slug, note] of Object.entries(notes)) {
     const r = relationsJson(g, g.bySlug(slug), { dir: 'in' }).items.find((x) => x.effect === 'abroga' && x.confirmed);
     assert.deepEqual([r.scope, r.confidence], ['total', 'confirmed'], slug);

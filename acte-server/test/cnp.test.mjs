@@ -43,3 +43,43 @@ test('în JSON: doar textele; numerele și amprentele fragmentelor nu se ating',
   assert.deepEqual(parseMasked(JSON.stringify(doc)), { items: [{ k: 'u', h: hash, n: Number(A) }, { k: 'p', text: `CNP ${CNP_MASK}`, cells: [['Nume', CNP_MASK]] }] });
   assert.equal(maskDeep(null), null);
 });
+
+// Opt coduri inventate, din aceeași zi, scrise ca în decretele din 2004.
+const LIST = Array.from({ length: 8 }, (_, i) => made(`19901314010${i}`));
+const WAYS = {
+  'cu spații': (c) => [c[0], c.slice(1, 3), c.slice(3, 5), c.slice(5, 7), c.slice(7)].join(' '),
+  'cu liniuțe': (c) => [c.slice(0, 7), c.slice(7, 9), c.slice(9)].join('-'),
+  'cu puncte': (c) => [c[0], ...c.slice(1).match(/../g)].join('.'),
+  'două cu spațiu': (c) => [c.slice(0, 7), c.slice(7)].join('\u00a0'),
+};
+
+test('pe bucăți, fără „CNP” în față: în listă, în celule de tabel și singure', () => {
+  for (const [name, way] of Object.entries(WAYS)) {
+    const list = LIST.map((c, i) => `${i + 1}. Nume Prenume ${way(c)} română 1.250,00`).join('\n');
+    const out = maskCnp(list);
+    assert.equal(out.split(CNP_MASK).length - 1, LIST.length, name);
+    assert.equal(out.match(/1\.250,00/g).length, LIST.length, name);
+    const doc = { items: LIST.map((c, i) => ({ k: 'u', cells: [[String(i + 1), 'Nume Prenume', way(c), '1.250,00']] })) };
+    const masked = JSON.stringify(parseMasked(JSON.stringify(doc)));
+    assert.equal(masked.split(CNP_MASK).length - 1, LIST.length, name);
+    assert.deepEqual(parseMasked(JSON.stringify({ cells: [[way(LIST[0])]] })), { cells: [[CNP_MASK]] }, name);
+  }
+});
+
+test('în aceeași listă, și cele greșite la tipar', () => {
+  const way = WAYS['cu liniuțe'];
+  const wrongDate = way(`${LIST[0].slice(0, 3)}99${LIST[0].slice(5)}`);
+  const long = `${LIST[1]}5`;
+  const out = maskCnp([...LIST.map(way), wrongDate, long].join('\n'));
+  assert.equal(out, Array(LIST.length + 2).fill(CNP_MASK).join('\n'));
+  assert.equal(maskCnp('cod numeric personal 199013140999, în calitate de alegător'), `cod numeric personal ${CNP_MASK}, în calitate de alegător`);
+});
+
+test('tabelele de sume, capetele de tabel, conturile și numerele străine din listele de sancțiuni rămân', () => {
+  const sums = ['1 650 101 400 010', '1 234 567 890 123', '2 991 231 529 981'].map((s) => `Total ${s} lei`).join('\n');
+  for (const s of [sums, '4 1 0 1 08 09 10 11 12 13 999.999', 'coloanele 10 11 12 13 14 15 16 17 18 19 20 21 22', 'cod numeric personal 000000000000', 'CNP 10 11 12 13 14 15', 'tel. 021.312.34.56, cont 1234567890',
+    'Sânpetru 101/2 455/1/3 1 990131 400015 - Teren 1.250,00', 'S.C. Exemplu S.A. 1990131 400015 din 9 septembrie 2004',
+    [...LIST.slice(0, 5).map(() => CNP_MASK), ...Array.from({ length: 9 }, (_, i) => `RO ${47000000000 + i * 7}`)].join('\n'),
+    'Tribunalul Penal Internațional; cod numeric personal 1307950123456', `${CNP_MASK} română 1.000 12.10.2008 2.500 3.11.2008`])
+    assert.equal(maskCnp(s), s);
+});

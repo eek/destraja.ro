@@ -98,17 +98,17 @@ export function loadBillMetadata(dataDir = DEFAULT_DATA_DIR) {
     const list = Array.isArray(raw) ? raw : raw.items ?? raw.proiecte ?? [];
     for (const g of list) {
       if (!g?.slug) continue;
-      const stage = g.stadiu ?? g.status ?? 'proiect Guvern';
       meta.set(g.slug, {
         slug: g.slug,
-        billId: g.id ?? g.slug,
-        title: g.title ?? g.titlu ?? g.slug,
+        billId: g.slug,
+        title: g.titlu ?? g.slug,
         chamber: 'guvern',
-        stage,
-        registered: g.date ?? g.data ?? null,
-        pending: !CLOSED_STAGE_RE.test(String(stage)),
-        url: `${BASE_URL}/ordonante`,
-        sourceUrl: g.url ?? null,
+        stage: 'proiect Guvern',
+        registered: g.publicat ?? null,
+        // Un proiect apărut în Monitorul Oficial nu mai e proiect.
+        pending: !g.publicatCa,
+        url: `${BASE_URL}/guvern/${g.slug}`,
+        sourceUrl: g.pagina ?? null,
       });
     }
   }
@@ -265,6 +265,7 @@ export function isHistoricalOrRetrospectiveRef(sentence, blockText = '') {
   const s = String(sentence ?? '');
   if (
     /(?:zonele|regiunile|teritoriile)\s+de\s+aplicare\s+a\s+Decretului(?:-lege)?/iu.test(s) ||
+    /(?<!\p{L})(?:repartiza(?:t|ta|te|ți|tă|rea|rii)|[îi]ncadra(?:t|te|ți|tă)|titulariza(?:t|te|ți|tă)|echivala(?:t|te|tă)|dob[âa]ndit[ăe]?|reangajat\p{L}*)(?:\s+[^\s.;]+){0,6}?\s+(?:[îi]n\s+(?:baza|temeiul)|conform|potrivit)\s+(?:prevederilor\s+)?art(?!\p{L})/iu.test(s) ||
     /(?:regiunile|zonele)\s+(?:de\s+carte\s+funciar[ăa]\s+supuse|unde\s+au\s+fost\s+aplicate\s+prevederile)/iu.test(s) ||
     /(?:contracte(?:le|lor)?|drepturi(?:le|lor)?|raporturi(?:le|lor)?|pensii(?:le|lor)?|acte(?:le|lor)?|cerer(?:ile|ilor))\s+[^\n.]{0,120}\b(?:[îi]ncheiat[eă]|dob[âa]ndit[eă]|stabilit[eă]|emise|n[ăa]scut[eă]|deschis[eă]|depus[eă])\s+(?:p[âa]n[ăa]\s+la|anterior|sub\s+imperiul|[îi]n\s+perioada|[îi]ncep[âa]nd\s+cu|potrivit|[îi]n\s+baza|[îi]n\s+temeiul)/iu.test(
       s,
@@ -291,6 +292,16 @@ export function isHistoricalOrRetrospectiveRef(sentence, blockText = '') {
   return false;
 }
 
+/**
+ * O listă goală de acte („Hotărârea Guvernului nr. 982/1998; Ordonanța de urgență a Guvernului nr. 1/2017; …”), ca în
+ * tabelele inventarului domeniului public: arată prin ce acte a trecut un teren, nu trimite la ele.
+ */
+export function isActList(sentence) {
+  const s = String(sentence ?? '');
+  const acts = s.match(/(?:Legea|Ordonan[țţ]a(?:\s+de\s+urgen[țţ][ăa])?(?:\s+a)?(?:\s+Guvernului)?|Hot[ăa]r[âa]rea(?:\s+Guvernului)?|Decretul)\s+(?:nr\.?\s*)?[\d.]+\/\d{4}\s*(?:;|$)/giu) ?? [];
+  return acts.length >= 2 && !/(?<!\p{L})(?:potrivit|conform|prev[ăa]zut\p{L}*|prevederi\p{L}*|dispozi[țţ]ii\p{L}*|temeiul|baza|aplic\p{L}*|se)(?!\p{L})/iu.test(s);
+}
+
 /** Expresie pentru identificarea clauzelor de renumerotare explicită („devine”, „se renumerotează ca/drept/în”). */
 export const RENUMBER_CLAUSE_RE =
   /(?<![\p{L}\p{N}_])(?:devine|devin|se\s+renumeroteaz[ăa]\s+(?:ca|drept|[îi]n))(?![\p{L}\p{N}_])/iu;
@@ -314,6 +325,27 @@ export function extractBillRepublicationYears(billText, actIndex) {
     if (repubYear > prev) out.set(textAct.slug, repubYear);
   }
   return out;
+}
+
+/**
+ * O lege sau o ordonanță „abrogată” de un ordin ori de o hotărâre a Guvernului: un act mai mic nu poate abroga unul mai mare,
+ * deci nota portalului e greșită. La art. 3 alin. (1) din OG nr. 18/2009, portalul trimite la art. 34 din anexa Ordinului nr.
+ * 1.066/2025, care nu abrogă nimic.
+ */
+export function repealedFromBelow(target, blame) {
+  return /^(?:lege|oug|og|cod|decret-lege)(?:-|$)/.test(target?.kind ?? '') && /^(?:ordin|hg|hotarare)-/.test(blame?.broken_by_slug ?? '');
+}
+
+/**
+ * „alin. (41)” lipsește, dar „alin. (4^1)” există: documentul și-a pierdut indicii, nu trimite la nimic greșit.
+ * `has`: există unitatea în lege?
+ */
+export function lostSuperscript(uid, has) {
+  const segs = uid.split('/');
+  return segs.some((seg, i) => {
+    const m = /^(art|alin|pct)-(\d{1,3})(\d)$/.exec(seg);
+    return Boolean(m) && has([...segs.slice(0, i), `${m[1]}-${m[2]}^${m[3]}`, ...segs.slice(i + 1)].join('/'));
+  });
 }
 
 /** Citește textul principal al unui proiect din `data/texts/<slug>/` pentru formularul preferat. */
@@ -355,13 +387,19 @@ export function hasForeignText(title, formText) {
   return ![...named].some((n) => inText.has(n));
 }
 
-/** Rulează linterul de proiecte de lege pe `data/citari/` și `data/texts/` împotriva `gen-40`. */
+/**
+ * Rulează linterul de proiecte de lege pe `data/citari/` și `data/texts/` împotriva arhivei actelor. `sources` înlocuiește
+ * proiectele din `data/citari/`: [{ slug, meta, cit, text, day }], cu punctele în forma din citari (ministere.mjs). `day`:
+ * ziua la care se citește legea, pentru un proiect devenit între timp act. `files: false` nu scrie nimic pe disc.
+ */
 export function runBillLint({
   acteDir = DEFAULT_ACTE_DIR,
   dataDir = DEFAULT_DATA_DIR,
   outDir = DEFAULT_OUT_DIR,
   includeClosed = false,
   includeGuvern = false,
+  sources = null,
+  files: writeFiles = true,
   log = console.log,
 } = {}) {
   const t0 = Date.now();
@@ -373,14 +411,17 @@ export function runBillLint({
     const billMeta = loadBillMetadata(dataDir);
 
     const targetCache = new Map();
+    // Ziua la care se citește legea pentru proiectul de acum; null = forma de azi.
+    let asOf = null;
     function loadTarget(actId) {
       const act = actIndex.getAct(actId);
       const textAct = actIndex.textTargetOf(act);
       if (!textAct) return null;
-      if (targetCache.has(textAct.id)) return targetCache.get(textAct.id);
-      const latest = store.latestDoc(textAct.id);
+      const cacheKey = `${textAct.id}@${asOf ?? ''}`;
+      if (targetCache.has(cacheKey)) return targetCache.get(cacheKey);
+      const latest = store.latestDoc(textAct.id, asOf);
       if (!latest) {
-        targetCache.set(textAct.id, null);
+        targetCache.set(cacheKey, null);
         return null;
       }
       const parsed = parseDocument(latest.doc, store.units(latest.doc));
@@ -398,15 +439,30 @@ export function runBillLint({
         integrated: latest.version?.integrated ?? null,
         validFrom: latest.version?.valid_from ?? latest.doc.as_of ?? null,
       };
-      targetCache.set(textAct.id, entry);
+      targetCache.set(cacheKey, entry);
       return entry;
     }
+    /** Actul era abrogat în ziua la care îl citim? Întoarce cine l-a abrogat, sau null. */
+    function repealedBy(act) {
+      if (actIndex.effectiveStatusOf(act)?.status !== 'abrogat') return null;
+      const blame = blameTracer.traceActBreak(act, dataDate);
+      const since = blame.broken_on ?? blame.published_on;
+      return asOf && since && since > asOf ? null : blame;
+    }
+
+    // Legea republicată după ultima formă din arhivă și-a schimbat numerotarea: „art. 18 alin. (4)” din Legea nr. 16/2000 e, în
+    // forma noastră din august 2020, art. 19 alin. (5); legea a fost republicată în septembrie.
+    const qRepublished = store.meta.prepare("SELECT max(mo_date) d FROM publications WHERE act_id = ? AND kind = 'republicare'");
+    const republishedAfter = (entry) => {
+      const d = qRepublished.get(entry.textAct.id)?.d;
+      return Boolean(d && entry.validFrom && d > entry.validFrom && (!asOf || d <= asOf));
+    };
 
     const redirectFinder = createRedirectFinder(store, actIndex, (id) => loadTarget(id)?.parsed ?? null);
     const blameTracer = createBlameTracer(store, actIndex);
 
     const citariDir = path.join(dataDir, 'citari');
-    const files = fs.readdirSync(citariDir).filter((f) => f.endsWith('.json')).sort();
+    const files = sources ?? fs.readdirSync(citariDir).filter((f) => f.endsWith('.json')).sort().map((f) => ({ slug: f.replace(/\.json$/, '') }));
 
     const stats = {
       total_citari_files: files.length,
@@ -437,13 +493,15 @@ export function runBillLint({
     // Ordonăm unitățile unui proiect în ordinea lor naturală (Art. I pct. 1, 2, ... 10) pentru overlay secvențial
     const sortUnitKey = (k) => {
       const m = /^art-([a-z0-9^]+)(?:\/pct-(\d+))?/i.exec(k);
+      if (k === 'preambul') return [-1, 0, k];
       if (!m) return [9999, 9999, k];
       return [m[1] === 'unic' ? 0 : m[1].length, Number(m[2] ?? 0), k];
     };
 
-    for (const fn of files) {
-      const slug = fn.replace(/\.json$/, '');
-      const bm = billMeta.get(slug) ?? {
+    for (const src of files) {
+      const { slug } = src;
+      asOf = src.day ?? null;
+      const bm = src.meta ?? billMeta.get(slug) ?? {
         slug,
         billId: slug,
         title: slug,
@@ -452,18 +510,18 @@ export function runBillLint({
         pending: true,
         url: slug.startsWith('plx') ? `${BASE_URL}/camera/${slug}` : `${BASE_URL}/legi/${slug}`,
       };
-      if ((!bm.pending && !includeClosed) || (bm.chamber === 'guvern' && !includeGuvern)) {
+      if (!src.cit && ((!bm.pending && !includeClosed) || (bm.chamber === 'guvern' && !includeGuvern))) {
         stats.closed_bills_skipped++;
         continue;
       }
 
-      const cit = JSON.parse(fs.readFileSync(path.join(citariDir, fn), 'utf8'));
+      const cit = src.cit ?? JSON.parse(fs.readFileSync(path.join(citariDir, `${slug}.json`), 'utf8'));
       const own = cit.own ?? {};
       const formOrder = ['camera', 'senat', 'initiator'];
       const pickedForm = formOrder.find((k) => own[k] && Object.keys(own[k]).length) ?? Object.keys(own)[0];
       if (!pickedForm) continue;
-      const billFormText = readBillFormText(slug, pickedForm, dataDir);
-      if (hasForeignText(bm.title, billFormText)) {
+      const billFormText = src.text ?? readBillFormText(slug, pickedForm, dataDir);
+      if (!src.cit && hasForeignText(bm.title, billFormText)) {
         stats.skipped_foreign_text.push(slug);
         continue;
       }
@@ -516,8 +574,8 @@ export function runBillLint({
           const tgt = resolvedActs[ai];
           if (!tgt) continue;
           const eff = actIndex.effectiveStatusOf(tgt);
-          if (eff?.status !== 'abrogat') continue;
-          const blame = blameTracer.traceActBreak(tgt, dataDate);
+          const blame = repealedBy(tgt);
+          if (!blame) continue;
           if (blame.repeal_suspect) {
             stats.skipped_suspect_abrogat++;
             continue;
@@ -585,6 +643,7 @@ export function runBillLint({
         const targetEntry = targetAct ? loadTarget(targetAct.id) : null;
         const targetTextAct = targetEntry?.textAct ?? targetAct;
         const targetEff = targetAct ? actIndex.effectiveStatusOf(targetAct) : null;
+        const targetDead = targetAct ? Boolean(repealedBy(targetAct)) : false;
 
         // Colectăm unitățile țintă menționate în antetul punctului (doar cele din `ptObj.refs` pentru `ptObj.act`)
         const targetRefIds = [];
@@ -599,7 +658,7 @@ export function runBillLint({
         const isAnnexScoped = /^(?:La|[ÎI]n)\s+anex[aă](?![\p{L}\p{N}])/iu.test(headerTargetText);
 
         // Check B3: Coliziune la inserare (`se introduce art. 12^1 / alin. (3^1) / lit. d^1)`)
-        if (op === 'introduce' && !isAnnexScoped && targetEntry && targetEff?.status !== 'abrogat') {
+        if (op === 'introduce' && !isAnnexScoped && targetEntry && !targetDead) {
           if (isStaleRepublicationTarget(targetEntry)) {
             stats.skipped_stale_republication_target++;
           } else {
@@ -644,7 +703,7 @@ export function runBillLint({
         if (
           (op === 'modifica' || op === 'abroga' || op === 'completeaza' || op === 'proroga') &&
           targetEntry &&
-          targetEff?.status !== 'abrogat' &&
+          !targetDead &&
           !cit.approval
         ) {
           if (isStaleRepublicationTarget(targetEntry)) {
@@ -680,6 +739,10 @@ export function runBillLint({
             }
             const checkName = chk.status === 'repealed' ? 'bill_targets_repealed_unit' : 'bill_targets_missing_unit';
             const blame = blameTracer.traceUnitBreak(targetTextAct, uid, chk);
+            if (chk.status === 'repealed' && repealedFromBelow(targetTextAct, blame)) {
+              stats.skipped_lower_rank = (stats.skipped_lower_rank ?? 0) + 1;
+              continue;
+            }
             const adopting = actIndex.adoptingActOf(targetTextAct);
             pushFinding(`B2:${slug}:${ptId}:${targetTextAct.id}:${uid}`, {
               check: checkName,
@@ -716,6 +779,10 @@ export function runBillLint({
           const { refs } = extractReferences(cleanedNew, actIndex, fakeSource, { allowBareInternal: false });
           for (const ref of refs) {
             if (ref.kind !== 'external' || ref.context !== 'active') continue;
+            if (isActList(ref.sentence)) {
+              stats.skipped_act_list = (stats.skipped_act_list ?? 0) + 1;
+              continue;
+            }
             if (isHistoricalOrRetrospectiveRef(ref.sentence, cleanedNew)) {
               stats.skipped_historical_ref++;
               continue;
@@ -723,8 +790,9 @@ export function runBillLint({
             const rTgt = ref.targetAct;
             const rEff = actIndex.effectiveStatusOf(rTgt);
 
-            if (rEff?.status === 'abrogat') {
-              const blame = blameTracer.traceActBreak(rTgt, dataDate);
+            const deadBy = repealedBy(rTgt);
+            if (deadBy) {
+              const blame = deadBy;
               if (blame.repeal_suspect) continue;
               const uid = ref.unitIds?.[0] ?? null;
               const redirect = redirectFinder.findRedirect(rTgt, uid);
@@ -756,13 +824,23 @@ export function runBillLint({
             if (!rEntry) continue;
             for (const uid of ref.unitIds) {
               const rChk = checkUnitPath(rEntry.parsed, uid);
-              if (rChk.status !== 'repealed') continue;
+              // Prevederea citată nu există: doar la proiectele ministerelor, citite întregi, și doar când forma legii e sigură,
+              // legea nu e schimbată chiar de proiect, iar trimiterea numește legea („din același act” se leagă prea ușor greșit).
+              if (rChk.status === 'missing') {
+                if (!src.missingRefs || ref.via !== 'explicit_tail' || rEntry.unconsolidatedWithAmendments || (rEntry.docSource === 'consolidated' && rEntry.integrated !== 'confirmed')) continue;
+                if (isStaleRepublicationTarget(rEntry) || republishedAfter(rEntry) || resolvedActs.some((a) => a && actIndex.isSameAct(a, rTgt))) continue;
+                if (lostSuperscript(uid, (u) => ['ok', 'repealed'].includes(checkUnitPath(rEntry.parsed, u).status))) continue;
+              } else if (rChk.status !== 'repealed') continue;
               const blame = blameTracer.traceUnitBreak(rEntry.textAct, uid, rChk);
+              if (repealedFromBelow(rEntry.textAct, blame)) {
+                stats.skipped_lower_rank = (stats.skipped_lower_rank ?? 0) + 1;
+                continue;
+              }
               if (redirectFinder.findUnitRedirect(rEntry.textAct, uid, blame.broken_by_id)) continue;
               const adopting = actIndex.adoptingActOf(rEntry.textAct);
               pushFinding(`B4_unit:${slug}:${rEntry.textAct.id}:${uid}`, {
                 check: 'bill_introduces_broken_ref',
-                subcheck: 'repealed_unit',
+                subcheck: rChk.status === 'missing' ? 'missing_unit' : 'repealed_unit',
                 severity: 'error',
                 bill: { ...billBlock, unit_id: ptId, unit_label: ptObj.label ?? ptId, op },
                 target: {
@@ -784,9 +862,10 @@ export function runBillLint({
       }
     }
 
-    fs.mkdirSync(outDir, { recursive: true });
-    const ndjsonPath = path.join(outDir, 'bill-lint.ndjson');
-    fs.writeFileSync(ndjsonPath, findings.map((f) => JSON.stringify(f)).join('\n') + (findings.length ? '\n' : ''), 'utf8');
+    if (writeFiles) {
+      fs.mkdirSync(outDir, { recursive: true });
+      fs.writeFileSync(path.join(outDir, 'bill-lint.ndjson'), findings.map((f) => JSON.stringify(f)).join('\n') + (findings.length ? '\n' : ''), 'utf8');
+    }
 
     const distinctBillsFlagged = new Set(findings.map((f) => f.bill.slug)).size;
     const runtimeMs = Date.now() - t0;
@@ -799,7 +878,7 @@ export function runBillLint({
       findings_total: findings.length,
       distinct_bills_flagged: distinctBillsFlagged,
     };
-    fs.writeFileSync(path.join(outDir, 'bill-lint-summary.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
+    if (writeFiles) fs.writeFileSync(path.join(outDir, 'bill-lint-summary.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
     log(`[bill-lint] Linted ${stats.pending_bills_linted} pending bills (skipped ${stats.closed_bills_skipped} enacted/closed) in ${(runtimeMs / 1000).toFixed(2)}s -> ${findings.length} findings across ${distinctBillsFlagged} bills.`);
     return { summary, findings };
   } finally {

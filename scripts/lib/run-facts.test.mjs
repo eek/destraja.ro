@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { actLabel, billLabel, factsFromLog, gazetteBehind, handTodo, heldTodos, idleIssue, laneOf, LANES, missingAnalysisIssue, parseRunLog, repairIssues, runRecorder, sourceNotes, staleLine, stepBlocked, stepQueue, timeline, unitLabel } from './run-facts.mjs';
+import { actLabel, billLabel, factsFromLog, gazetteBehind, handTodo, heldTodos, idleIssue, laneOf, LANES, ministryTodo, missingAnalysisIssue, parseRunLog, repairIssues, runRecorder, sourceNotes, staleLine, stepBlocked, stepQueue, timeline, unitLabel } from './run-facts.mjs';
 import { dayChart, duration, runEmail } from '../../email/run-report.mjs';
 
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'run-log');
@@ -228,6 +228,16 @@ test('heldTodos: cazul oprit cu motivul lui, legea fără nume cu titlul sub car
   const { subject, text } = runEmail({ kind: 'failed', day: DAY, facts: JSON.stringify({ ...FACTS, todo: [b, a] }), problems: ['1 fără analiză'] });
   assert.match(subject, /2 de făcut/);
   assert.match(text, /BV-0106[\s\S]*fișa spune 19 decembrie 2025[\s\S]*Pensiile militare de stat/);
+});
+
+test('ministryTodo: greșelile confirmate azi în proiectele ministerelor, cu locul și termenul', () => {
+  const c = (id, more) => ({ id, proiect: `guv-x-${id}`, titlu: 'Proiect de ordin', unde: 'art. 8 alin. (2)', nota: 'Trimite la un articol care nu există.', verificatPe: '2027-01-04', consultare: { stare: 'deschisa', pana: '2027-01-12' }, ...more });
+  const t = ministryTodo({ cazuri: [c('PM-0003'), c('PM-0002', { verificatPe: '2027-01-01' }), c('PM-0004', { consultare: { stare: 'publicat', act: 'ordin-men-6054-2026' } })] }, '2027-01-04');
+  assert.equal(t.title, '2 greșeli noi în proiectele ministerelor');
+  assert.deepEqual(t.lines.map((l) => [l.label, l.note]), [['PM-0003', 'se pot trimite observații până pe 12 ianuarie 2027'], ['PM-0004', 'publicat deja ca Ordinul 6054/2026']]);
+  assert.equal(t.lines[0].href, 'https://destraja.ro/guvern/guv-x-PM-0003');
+  assert.match(t.lines[0].text, /^Proiect de ordin, art\. 8 alin\. \(2\): Trimite la/);
+  assert.equal(ministryTodo({}, '2027-01-04'), null);
 });
 
 test('sourceNotes: ștampilele la un loc, conținutul schimbat pe proiect, cu ce s-a făcut', () => {

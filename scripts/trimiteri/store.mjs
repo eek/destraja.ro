@@ -38,6 +38,9 @@ export function openStore(dir, { gen = null, verify = false } = {}) {
   const qLatestVer = meta.prepare(
     'SELECT form_id, act_id, era, valid_from, seq, stated_date, integrated, doc, chars, quality FROM versions WHERE act_id = ? AND doc IS NOT NULL ORDER BY seq DESC LIMIT 1',
   );
+  const qVerAt = meta.prepare(
+    'SELECT form_id, act_id, era, valid_from, seq, stated_date, integrated, doc, chars, quality FROM versions WHERE act_id = ? AND doc IS NOT NULL AND valid_from <= ? ORDER BY seq DESC LIMIT 1',
+  );
   const qLatestText = meta.prepare(
     'SELECT id, act_id, portal_id, era, doc, chars, units, completeness, origin, quality FROM texts WHERE act_id = ? ORDER BY era DESC, id DESC LIMIT 1',
   );
@@ -74,10 +77,10 @@ export function openStore(dir, { gen = null, verify = false } = {}) {
 
   /**
    * Ultima formă consolidată cu doc (cel mai mare `seq`), sau textul publicat dacă nu există formă consolidată.
-   * Întoarce null dacă actul nu are niciun text (de ex. `too_large` sau CCR fără text).
+   * Întoarce null dacă actul nu are niciun text (de ex. `too_large` sau CCR fără text). Cu `day`, forma din ziua aceea.
    */
-  function latestDoc(actId) {
-    const version = qLatestVer.get(actId) ?? null;
+  function latestDoc(actId, day = null) {
+    const version = (day ? qVerAt.get(actId, day) : qLatestVer.get(actId)) ?? null;
     if (version?.doc) {
       return { source: 'consolidated', docHash: version.doc, doc: blob(version.doc), version, text: null };
     }

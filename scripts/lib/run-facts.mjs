@@ -277,9 +277,9 @@ export function billUrl(slug, hash = '') {
 
 const ACT_KIND = { lege: 'Legea', oug: 'OUG', og: 'OG', hg: 'HG', ordin: 'Ordinul', decret: 'Decretul' };
 
-/** „Legea 225/2015” din „lege-225-2015”. */
+/** „Legea 225/2015” din „lege-225-2015”, „Ordinul 6054/2026” din „ordin-men-6054-2026”. */
 export function actLabel(key) {
-  const m = /^([a-z]+)-(\d+)-(\d{4})$/.exec(key ?? '');
+  const m = /^([a-z]+)(?:-[a-z]+)?-(\d+)-(\d{4})$/.exec(key ?? '');
   return m ? `${ACT_KIND[m[1]] ?? m[1].toUpperCase()} ${m[2]}/${m[3]}` : (key ?? '');
 }
 
@@ -387,6 +387,22 @@ export function heldTodos({ held = [], unnamed = [] } = {}, file = '.cache/trimi
     });
   }
   return out;
+}
+
+/**
+ * Greșelile confirmate azi în proiectele puse în consultare de ministere (scripts/trimiteri/verify-ministere.mjs). Site-ul nu
+ * le arată: raportul zilei e singurul loc unde apar, cu proiectul, locul și până când se mai poate scrie ministerului.
+ */
+export function ministryTodo({ cazuri = [] } = {}, day, file = '.cache/trimiteri/ministere-registru.json') {
+  const today = cazuri.filter((c) => c.verificatPe === day);
+  if (!today.length) return null;
+  const state = ({ stare, pana, act } = {}) => (stare === 'deschisa' ? `se pot trimite observații până pe ${new Date(`${pana}T12:00:00Z`).toLocaleDateString('ro-RO', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}` : stare === 'publicat' ? `publicat deja ca ${actLabel(act)}` : 'consultarea s-a încheiat');
+  return {
+    key: 'ministere',
+    title: today.length === 1 ? 'O greșeală nouă într-un proiect de la minister' : `${today.length} greșeli noi în proiectele ministerelor`,
+    detail: `Nu apar pe site. Pe Mac, în ${file}.`,
+    lines: today.map((c) => ({ label: c.id, href: `${SITE}/guvern/${c.proiect}`, text: `${c.titlu.length > 90 ? `${c.titlu.slice(0, c.titlu.lastIndexOf(' ', 90))}…` : c.titlu}, ${c.unde}: ${c.nota}`, note: state(c.consultare) })),
+  };
 }
 
 const MODEL = { AGY: 'Gemini', Claude: 'Claude', Codex: 'ChatGPT' };

@@ -2,7 +2,7 @@
   "billId": "Pl-x 136/2022",
   "slug": "plx-136-2022",
   "version": "initiator",
-  "updatedAt": "2026-12-22T00:38:26.119Z",
+  "updatedAt": "2027-01-01T07:38:22.826Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -15,91 +15,105 @@
   "promptVersion": "22e2cc3b",
   "baseline": {
     "method": "baseline-v2",
+    "file": "data/baseline/plx-136-2022.json",
     "form": "initiator",
-    "included": false,
-    "reason": "legislatie.just.ro nu a răspuns: HTTP 403 pentru https://legislatie.just.ro/Public/DetaliiDocument/171282 (titlu: „Just a moment...”, 5472 caractere, început: „Just a moment... Enable JavaScript and cookies to continue”)"
+    "textHash": "f43264c095fc1c92",
+    "fetchedAt": "2026-12-23T18:59:22.172Z",
+    "acts": 1,
+    "actsFound": 1,
+    "actsRepealed": 0,
+    "articlesFound": 1,
+    "articlesShown": 1,
+    "articleCap": 8000,
+    "articlesCut": 0,
+    "chars": 3268,
+    "truncated": false,
+    "included": true,
+    "key": "488bcd2ec3f52352"
   },
   "consensus": {
-    "riskScore": 7.3,
+    "riskScore": 7.7,
     "riskLevel": "red",
-    "plainTitle": "Impozit de 90% pe partea din pensiile speciale care trece de salariul net al Președintelui",
-    "summaryTlDr": "Magistrații, militarii, diplomații, judecătorii CCR, piloții, funcționarii parlamentari și foștii primari cu pensii speciale ar pierde 90% din suma care depășește indemnizația netă a Președintelui, plus un 10% suplimentar pe tranșa de sub prag. Ținta are legitimitate politică, dar textul e redactat contradictoriu și se lovește frontal de jurisprudența CCR privind independența justiției și impozitarea justă.",
-    "initiatorClaim": "Inițiatorii spun că vor să reducă discrepanța dintre pensiile speciale, finanțate în proporție de peste 80% din bugetul de stat, și pensia medie contributivă de circa 1.673 lei. Invocă Deciziile CCR nr. 871/2010 și 900/2020, potrivit cărora partea necontributivă nu ține de dreptul constituțional la pensie.",
-    "realityCheck": "Legea introduce un nou Titlu IV¹ în Codul fiscal, cu un barem lunar: 0% până la 2.000 lei, 10% între 2.001 lei și indemnizația netă a Președintelui și 90% peste ea, aplicat pe pensia totală minus impozitul pe venit. Prin urmare, cine trece de prag plătește încă 10% pe tranșa de mijloc, peste impozitul pe venit de 10% deja reținut, și 90% pe excedent, plafonat doar la nivelul pensiei contributive. Restanțele stabilite pentru perioade anterioare prin lege sau hotărâri judecătorești definitive se impozitează separat, după regimul de la data calculului, cu baremul lunar aplicat întregii sume, inclusiv 90% pe ce trece de prag. Expunerea de motive promite o aplicare limitată până la 31.12.2025 și o bază formată doar din partea plătită de bugetul de stat, însă niciuna dintre aceste promisiuni nu apare în textul articolelor.",
+    "plainTitle": "Impozit de 90% pe partea din pensiile speciale care depășește indemnizația Președintelui",
+    "summaryTlDr": "Foștii magistrați, militari, diplomați, piloți și alți pensionari speciali cu venituri nete peste indemnizația netă a Președintelui ar pierde 90% din ce depășește acest prag, plus 10% din ce au între 2.001 lei și prag. Ținta sunt pensiile foarte mari, dar textul lovește și restanțe din trecut, se contrazice și are un risc major de neconstituționalitate.",
+    "initiatorClaim": "Inițiatorii vor să reducă discrepanța dintre pensiile speciale, plătite în mare parte de la bugetul de stat, și pensiile obișnuite bazate pe contribuții. Ei invocă echitatea, reechilibrarea sistemului de pensii și criza economică.",
+    "realityCheck": "Cine trece de prag plătește 90% din depășire, dar și 10% din venitul dintre 2.001 lei și prag, tranșă pe care fișa proiectului nu o menționează: un singur leu în plus declanșează impozitul pe toată tranșa. Restanțele de pensie pentru ani trecuți acordate prin lege sau câștigate în instanță ar fi taxate după regulile noi. Expunerea de motive prezintă impozitul ca temporar, până la 31 decembrie 2025, însă articolele nu conțin niciun termen de încetare.",
     "affectedGroups": [
       "Justiție & Drepturi Civile",
       "Contabili & Fiscalitate"
     ],
     "senatForm": {
-      "articleRef": "Art. I pct. 2 – art. 134³ alin. (2) și (8)",
-      "proposalContent": "Art.134³ alin.(2): «Impozitul de solidaritate este de 90% și se aplică exclusiv asupra părții necontributive a venitului lunar impozabil care depășește indemnizația netă lunară a Președintelui, publicată anual de MF. Sub acest prag nu se datorează impozit de solidaritate.» Alin.(8): sumele restante se defalcă pe lunile la care se referă.",
-      "argumentation": "Baremul actual adaugă 10% peste impozitul pe venit pe tranșa 2.001 lei-prag, contrazicând art.134¹ alin.(2) și (3), cu dublă impunere și efect de prag. Restanțele din hotărâri judecătorești, impozitate cumulat, ar cădea aproape integral în cota de 90%, inclusiv pentru perioade dinaintea legii (art.15 alin.(2) din Constituție).",
-      "otherComments": "Corectați trimiterile: art.134² alin.(2) trimite la art.134¹ alin.(3) în loc de (4), iar alin.(6) la alin.(4) în loc de (3). Introduceți în text termenul de aplicare promis în expunerea de motive, care lipsește. Lit. j) pare fără efect, fiindcă indemnizația foștilor șefi de stat nu atinge pragul. Clarificați art. II."
+      "articleRef": "Art. I pct. 2, art. 134³ alin. (2)",
+      "proposalContent": "(2) Impozitul de solidaritate se aplică lunar numai asupra părții necontributive din venitul lunar impozabil care depășește indemnizația netă lunară a Președintelui României, în cotă de 90%. Partea contributivă a pensiei și venitul situat sub acest plafon nu se impozitează.",
+      "argumentation": "Tranșa de 10% între 2.001 lei și plafon creează un prag nedrept: un leu în plus declanșează impozitul pe toată tranșa. În plus, baza include și partea contributivă, deși art. 134¹ alin. (3) o exclude. Forma propusă taxează doar depășirea necontributivă și elimină contradicția.",
+      "otherComments": "La alin. (8), restanțele ar trebui împărțite pe luni și taxate după regulile din perioada la care se referă, pentru a evita retroactivitatea. Cota de 90% cere o justificare de proporționalitate față de Decizia CCR nr. 900/2020. Trebuie corectate litera j) de la art. 2, deja ocupată, și trimiterile la legi înlocuite."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
       "modelId": "gemini-4-neon-high",
-      "durationMs": 81184,
+      "durationMs": 72726,
       "sourceEndMarker": "SF-F43264C0",
       "riskScore": 8,
       "riskLevel": "red",
-      "plainTitle": "Impozit de 10% și 90% pe pensiile speciale, inclusiv pe restanțe din instanțe",
-      "verdictShort": "Beneficiarii de pensii speciale care depășesc indemnizația netă a Președintelui (magistrați, militari, aviatori, diplomați, personal auxiliar, foști șefi de stat) pierd nu doar 90% din suma peste prag, ci și încă 10% din toată tranșa dintre 2.001 lei și prag, iar restanțele câștigate în instanță pentru ani trecuți sunt taxate retroactiv cu același barem lunar. Proiectul reia cu o cotă chiar mai mare (90% față de 85%) o impozitare declarată deja neconstituțională prin Decizia CCR nr. 900/2020 și conține contradicții majore de redactare.",
-      "initiatorClaim": "Inițiatorii susțin în expunerea de motive că urmăresc reducerea inechităților din sistemul de pensii și echilibrarea bugetului de stat printr-un impozit de solidaritate temporar (până la 31 decembrie 2025), aplicat exclusiv părții necontributive a pensiilor speciale care depășesc indemnizația netă a Președintelui României.",
-      "realityCheck": "În realitate, de îndată ce o pensie specială depășește cu un leu indemnizația netă a Președintelui, baremul din art. 134³ alin. (2) impune o taxă suplimentară de 10% pe întreaga tranșă dintre 2.001 lei și prag (peste impozitul pe venit de 10% deja reținut) plus 90% pentru excedent, până la nivelul pensiei contributive; totodată, art. 134³ alin. (8) aplică acest barem lunar asupra întregii sume forfetare reprezentând restanțe sau actualizări cu inflația câștigate prin hotărâri judecătorești definitive pentru perioade anterioare. Contrar expunerii de motive, articolele nu prevăd nicio dată de încetare (impozitul este permanent) și cuprind contradicții directe privind aplicarea Titlului IV și stabilirea bazei impozabile.",
-      "blindSpotsCaught": "Patru vicii majore ascunse în text: (1) art. 134¹ alin. (1) exclude expres aplicarea Titlului IV («Dispozițiile prevăzute la Titlul IV din prezenta lege nu sunt aplicabile»), dar art. 134¹ alin. (2), art. 134² alin. (1)–(2) și art. 134³ alin. (8) și (12) aplică direct Titlul IV (deducerea impozitului pe venit și art. 132); (2) art. 134² alin. (2) face o trimitere greșită la art. 134¹ alin. (3) în loc de alin. (4) (lista pensiilor vizate); (3) legea nu stabilește cum se determină oficial «indemnizația netă lunară a Președintelui României» și nici cum se calculează «partea contributivă» pentru pensiile militare (Legea nr. 223/2015) sau indemnizațiile foștilor șefi de stat; (4) expunerea de motive preia mecanic pasaje din 2020 (menționând eronat «recalcularea prin algoritmul Legii nr. 19/2000» și expirarea la 31 decembrie 2025, inexistente în textul propus).",
-      "constitutionalityNote": "Risc sever de neconstituționalitate din patru perspective: (1) Art. 56 alin. (2) – justa așezare a sarcinilor fiscale: prin Decizia nr. 900/2020, Curtea Constituțională a declarat neconstituțională impozitarea cu 85% a pensiilor speciale, reținând caracterul confiscatoriu și eliminarea mascată a unui drept sub forma unui impozit; cota de 90% și suprataxarea de 10% sub prag reproduc și agravează acest viciu; (2) Art. 15 alin. (2) – neretroactivitatea legii: art. 134³ alin. (8) impozitează după legea nouă drepturi de pensie cuvenite pentru perioade anterioare și recunoscute prin hotărâri judecătorești definitive; (3) Art. 124 alin. (3) – independența justiției: afectarea severă a pensiilor de serviciu ale magistraților (art. 134¹ alin. 4 lit. c) printr-o taxă confiscatorie contravine jurisprudenței constante a CCR; (4) Art. 1 alin. (5) – claritatea și previzibilitatea legii: contradicția privind Titlul IV, trimiterile eronate și absența definirii oficiale a pragului fac legea impredictibilă.",
-      "euLawNote": "Art. 19 alin. (1) al doilea paragraf TUE (jurisprudența CJUE, de ex. cauza C-64/16, Associação Sindical dos Juízes Portugueses): în măsura în care vizează pensiile de serviciu ale judecătorilor și procurorilor (art. 134¹ alin. 4 lit. c), măsurile naționale care diminuează substanțial garanțiile financiare ale magistraților trebuie să respecte independența judecătorească, proporționalitatea și caracterul nediscriminatoriu.",
+      "plainTitle": "Impozit de 90% pe pensiile speciale: taxare dublă la prag și retroactivă pe restanțe",
+      "verdictShort": "Beneficiarii de pensii speciale care depășesc cu măcar 1 leu indemnizația netă a Președintelui pierd 90% din excedent și, printr-un efect de prag absurd, încă 10% din toată tranșa de la 2.001 lei până la acel prag; în plus, pensionarii care încasează restanțe câștigate definitiv în instanță pentru ani trecuți riscă confiscarea a 90% din sumele cumulate. Proiectul are contradicții interne grave și vicii de neconstituționalitate deja sancționate de CCR.",
+      "initiatorClaim": "Inițiatorii susțin că vor să reducă inechitățile din sistemul de pensii printr-un impozit de solidaritate temporar (până la 31 decembrie 2025), aplicat exclusiv părții necontributive a pensiilor și indemnizațiilor speciale care depășesc indemnizația netă a Președintelui României.",
+      "realityCheck": "Față de Codul fiscal în vigoare, care impozitează pensiile în cadrul Titlului IV (fără un impozit separat de solidaritate), proiectul introduce permanent un nou Titlu IV^1 (fără termenul-limită din 31.12.2025 promis în expunerea de motive). Mecanismul se contrazice singur — declară Titlul IV inaplicabil, dar deduce impozitul din Titlul IV și apoi aplică un al doilea impozit de 10% plus 90% — și impozitează retroactiv, cu baremul lunar de 90%, restanțele și actualizările cu inflația obținute prin hotărâri judecătorești definitive. În plus, proiectul se suprapune peste lit. j) deja existentă la art. 2 alin. (1) din Codul fiscal și nu definește cum se calculează partea contributivă protejată pentru pensiile militare.",
+      "blindSpotsCaught": "Expunerea de motive promite că impozitul se aplică temporar până la 31 decembrie 2025 și susține greșit (prin preluarea unui pasaj din vechea jurisprudență pe Legea 119/2010) că legea ar recalcula pensiile după Legea 19/2000, dar textul normativ instituie un impozit permanent, fără nicio dată de expirare. Tehnic, proiectul propune introducerea lit. j) la art. 2 alin. (1) Cod fiscal, poziție deja ocupată de impozitul special pe bunurile de valoare mare (introdus prin Legea 296/2023), face o trimitere greșită în art. 134^2 alin. (2) către art. 134^1 alin. (3) în loc de alin. (4) și se raportează la acte între timp abrogate (Legea 263/2010, Legea 303/2004) și la un prag variabil nedefinit fiscal („indemnizația netă lunară a Președintelui României”).",
+      "constitutionalityNote": "Proiectul cumulează multiple motive serioase de neconstituționalitate: încalcă art. 15 alin. (2) (neretroactivitatea) prin impozitarea cu până la 90% a restanțelor și actualizărilor cu inflația stabilite pentru perioade anterioare prin hotărâri judecătorești definitive; încalcă art. 1 alin. (5) (claritatea și previzibilitatea legii) prin contradicția directă privind aplicabilitatea Titlului IV, lipsa metodologiei părții contributive la militari și pragul nedeterminat; încalcă art. 56 alin. (2) (justa așezare a sarcinilor fiscale), art. 16 alin. (1) și art. 44 prin cota confiscatorie de 90%, dubla impunere și efectul de prag discriminatoriu; și contravine art. 124 alin. (3) privind independența justiției în privința magistraților, exact pe liniile reținute de Curtea Constituțională în Decizia nr. 900/2020 (citată selectiv chiar de inițiatori) și în jurisprudența ulterioară.",
+      "euLawNote": "Impozitarea directă a pensiilor aparține competenței naționale și nu intră sub incidența unor directive UE de armonizare fiscală. Totuși, în măsura în care impozitul confiscatoriu de 90% vizează pensiile de serviciu ale judecătorilor, măsura atinge garanțiile de independență financiară a instanțelor naționale impuse de art. 19 alin. (1) al doilea paragraf din Tratatul privind Uniunea Europeană (TUE) și art. 47 din Carta drepturilor fundamentale a UE, care cer ca nivelul remunerației și al pensiei magistraților să rămână adecvat importanței funcției.",
       "affectedGroups": [
         "Justiție & Drepturi Civile",
         "Contabili & Fiscalitate"
       ],
       "keyFindings": [
-        "Efect de prag sever și dublă impozitare pentru beneficiarii de pensii speciale peste prag (art. 134¹ alin. 2, art. 134³ alin. 2–3): depășirea cu 1 leu a indemnizației nete a Președintelui declanșează nu doar cota de 90% pe surplus, ci și un impozit suplimentar de 10% pe toată tranșa dintre 2.001 lei și prag, aplicat peste venitul deja impozitat cu 10% potrivit Titlului IV (limitat doar la plafonul părții contributive).",
-        "Impozitare retroactivă a restanțelor câștigate prin hotărâri judecătorești definitive (art. 134³ alin. 8): diferențele de pensie și actualizările cu inflația stabilite pentru perioade anterioare intrării în vigoare a legii sunt taxate după regimul de la data calculării, aplicând baremul lunar de 10%/90% întregii sume plătite dintr-o dată, fără defalcare pe luni, ceea ce poate amputa aproape integral sumele câștigate în instanță.",
-        "Impozit permanent în pofida promisiunii temporare și obligații birocratice sub sancțiuni fiscale (art. 134² alin. 3–7, art. 134³ alin. 11, art. II): pensionarii care cumulează venituri de la mai mulți plătitori trebuie să depună declarații pe proprie răspundere și acte justificative până pe 15 ale lunii la fiecare modificare, sub sancțiunile Codului de procedură fiscală, iar termenul-limită de 31 decembrie 2025 anunțat în expunerea de motive lipsește din textul legii."
+        "Efect de prag absurd și dublă impozitare (art. 134^1 alin. 2 și art. 134^3 alin. 2): cine are o pensie netă din legi speciale (militari, magistrați, aviatori, diplomați, grefieri, personal al Curții de Conturi, funcționari parlamentari, foști șefi de stat sau aleși locali) egală cu indemnizația netă a Președintelui plătește 0 lei impozit de solidaritate; cine o depășește cu 1 leu intră sub baremul integral și plătește un al doilea impozit de 10% pe toată tranșa între 2.001 lei și indemnizația Președintelui, plus 90% peste prag, ajungând să rămână cu o sumă netă substanțial mai mică decât un pensionar cu pensie brută inferioară.",
+        "Retroactivitate pe hotărâri judecătorești definitive și lovitură pentru pensionari cu venituri modeste (art. 134^3 alin. 8): diferențele de pensie și actualizările cu inflația acordate pentru perioade anterioare intrării în vigoare a legii, prin lege sau hotărâri judecătorești definitive, se impozitează cu regimul în vigoare la data calculării, aplicând baremul lunar (până la 90%) asupra sumei globale; astfel, inclusiv militari sau personal auxiliar cu pensii lunare mici, sub plafon, pierd 90% din restanțele pe mai mulți ani plătite cumulat într-o singură lună.",
+        "Contradicție normativă directă privind Titlul IV (art. 134^1 alin. 1 vs. art. 134^1 alin. 2, art. 134^2 alin. 1–2 și art. 134^3 alin. 5, 8, 12): textul interzice expres aplicarea Titlului IV (impozitul pe venit), dar imediat deduce impozitul pe venit stabilit potrivit Titlului IV pentru a calcula baza de impozitare și trimite la art. 132 din Titlul IV, făcând legea incoerentă și imposibil de aplicat unitar.",
+        "Lipsa formulei pentru partea contributivă a pensiilor militare și birocrație lunară pe contribuabili (art. 134^2 alin. 3–6, art. 134^3 alin. 3, 10–11): pensiile militare (Legea 223/2015) nu au o componentă calculată în sistemul public de pensii, dar proiectul nu stabilește nicio metodologie de determinare a părții neimpozabile, în timp ce pensionarii cu mai mulți plătitori sunt obligați să depună declarații pe proprie răspundere și acte justificative până pe data de 15 la fiecare modificare a drepturilor, sub sancțiunile Codului de procedură fiscală."
       ],
       "senatForm": {
-        "articleRef": "Art. I pct. 2 (Art. 134¹–134³ Cod fiscal)",
-        "proposalContent": "Eliminarea cotei confiscatorii de 90% și a suprataxării de 10% sub prag din art. 134³ alin. (2), eliminarea impozitării retroactive a restanțelor stabilite prin hotărâri judecătorești (art. 134³ alin. 8) și reformularea art. 134¹–134² pentru a elimina contradicția cu Titlul IV și a defini clar pragul și baza necontributivă.",
-        "argumentation": "Prin Decizia CCR nr. 900/2020, impozitarea cu 85% a pensiilor speciale a fost declarată neconstituțională (caracter confiscatoriu, art. 56 alin. 2, și independența justiției). Cota de 90%, dubla taxare de 10% sub prag și aplicarea noii taxe pe restanțe anterioare din hotărâri definitive încalcă art. 15 alin. (2) și art. 1 alin. (5) din Constituție.",
-        "otherComments": "În plus, textul conține trimiteri greșite (art. 134² alin. 2 trimite la art. 134¹ alin. 3 în loc de alin. 4), nu include termenul-limită de 31 decembrie 2025 promis în expunerea de motive și nu prevede cum se stabilește partea contributivă pentru pensiile militare sau valoarea oficială a indemnizației nete a Președintelui."
+        "articleRef": "Art. I pct. 2 (art. 134^1 - 134^3 Cod fiscal)",
+        "proposalContent": "Eliminarea tranșei de 10% din art. 134^3 alin. (2) și înlocuirea cotei de 90% cu o cotă proporțională; eliminarea tezei finale a art. 134^1 alin. (1); modificarea art. 134^3 alin. (8) prin defalcarea restanțelor pe lunile aferente sub legea de atunci; stabilirea formulei părții contributive la militari.",
+        "argumentation": "Actuala formă aplică retroactiv impozitul pe restanțe din hotărâri definitive (art. 15 alin. 2 Constituție), creează dublă impunere și efect de prag (1 leu peste plafon aduce o taxă suplimentară de 10% pe toată suma anterioară) și conține o cotă confiscatorie de 90% contrară art. 56, 124 și jurisprudenței CCR (Deciziile 900/2020 și 724/2024).",
+        "otherComments": "Corelați art. 2 alin. (1) Cod fiscal (lit. j este deja ocupată), actualizați trimiterile la legi abrogate (Legea 263/2010, Legea 303/2004), corectați trimiterea greșită din art. 134^2 alin. (2) (alin. 4, nu alin. 3) și introduceți în text termenul-limită promis în expunerea de motive, dacă măsura e temporară."
       },
       "reachedEnd": true,
       "status": "ok"
     },
     "claude": {
       "model": "claude",
-      "modelId": "claude-opus-5-5",
-      "durationMs": 65115,
+      "modelId": "claude-opus-5-6",
+      "durationMs": 47813,
       "sourceEndMarker": "SF-F43264C0",
-      "riskScore": 6,
-      "riskLevel": "yellow",
-      "plainTitle": "Impozit de 90% pe partea din pensiile speciale care trece de salariul net al Președintelui",
-      "verdictShort": "Magistrații, militarii, diplomații, judecătorii CCR, piloții, funcționarii parlamentari și foștii primari cu pensii speciale ar pierde 90% din suma care depășește indemnizația netă a Președintelui, plus un 10% suplimentar pe tranșa de sub prag. Ținta are legitimitate politică, dar textul e redactat contradictoriu și se lovește frontal de jurisprudența CCR privind independența justiției și impozitarea justă.",
-      "initiatorClaim": "Inițiatorii spun că vor să reducă discrepanța dintre pensiile speciale, finanțate în proporție de peste 80% din bugetul de stat, și pensia medie contributivă de circa 1.673 lei. Invocă Deciziile CCR nr. 871/2010 și 900/2020, potrivit cărora partea necontributivă nu ține de dreptul constituțional la pensie.",
-      "realityCheck": "Legea introduce un nou Titlu IV¹ în Codul fiscal, cu un barem lunar: 0% până la 2.000 lei, 10% între 2.001 lei și indemnizația netă a Președintelui și 90% peste ea, aplicat pe pensia totală minus impozitul pe venit. Prin urmare, cine trece de prag plătește încă 10% pe tranșa de mijloc, peste impozitul pe venit de 10% deja reținut, și 90% pe excedent, plafonat doar la nivelul pensiei contributive. Expunerea de motive promite o aplicare limitată până la 31.12.2025 și o bază formată doar din partea plătită de bugetul de stat, însă niciuna dintre aceste promisiuni nu apare în textul articolelor.",
-      "blindSpotsCaught": "Expunerea de motive anunță o măsură temporară, până la 31.12.2025, și o bază limitată la suma suportată de bugetul de stat, dar textul normativ nu conține nicio clauză de încetare și aplică baremul pe întregul venit din pensie, limitat doar de plafonul contributiv. Impozitul ar deveni astfel permanent. Lit. j), indemnizația foștilor șefi de stat, pare fără efect practic, fiind calculată ca fracțiune din indemnizația Președintelui în funcție, deci sub prag. Art. II este ambiguu: dacă legea e publicată după 1 iulie, condiția celor 6 luni nu mai poate fi îndeplinită la 1 ianuarie următor, iar textul nu spune ce dată se aplică atunci. Expunerea de motive vorbește și de o recalculare după Legea nr. 19/2000, care nu apare nicăieri în articole.",
-      "constitutionalityNote": "Riscuri serioase. (1) Art. 56 alin. (2), așezarea justă a sarcinilor fiscale: o cotă marginală de 90%, cumulată cu impozitul pe venit, poate fi calificată drept confiscatorie. Faptul că partea necontributivă nu ține de dreptul la pensie (Decizia CCR 900/2020) nu scutește măsura de testul de proporționalitate din art. 53. (2) Art. 124 alin. (3) și art. 125: jurisprudența constantă a CCR leagă pensia de serviciu a magistraților de garanțiile independenței justiției, iar o reducere de facto de până la 90% a excedentului ar putea fi sancționată pe acest temei. (3) Art. 16: categoriile alese și pragul unic tratează identic situații diferite, de la piloți la judecători CCR, fără o justificare proprie fiecărei categorii. (4) Art. 15 alin. (2): impozitarea la cota nouă a restanțelor aferente perioadelor anterioare (art. 134³ alin. (8)). (5) Art. 1 alin. (5): contradicțiile dintre art. 134¹ alin. (2)-(3) și barem, trimiterile greșite și pragul nedefinit afectează claritatea și previzibilitatea. Fiind o propunere care modifică veniturile bugetare, este obligatoriu punctul de vedere al Guvernului (art. 111).",
-      "euLawNote": "Nu pare să se aplice o regulă UE anume.",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Impozit de 90% pe partea din pensiile speciale care depășește indemnizația Președintelui",
+      "verdictShort": "Foștii magistrați, militari, diplomați, piloți și alți pensionari speciali cu venituri nete peste indemnizația netă a Președintelui ar pierde 90% din ce depășește acest prag, plus 10% din ce au între 2.001 lei și prag. Ținta sunt pensiile foarte mari, dar textul lovește și restanțe din trecut, se contrazice și are un risc major de neconstituționalitate.",
+      "initiatorClaim": "Inițiatorii vor să reducă discrepanța dintre pensiile speciale, plătite în mare parte de la bugetul de stat, și pensiile obișnuite bazate pe contribuții. Ei invocă echitatea, reechilibrarea sistemului de pensii și criza economică.",
+      "realityCheck": "Cine trece de prag plătește 90% din depășire, dar și 10% din venitul dintre 2.001 lei și prag, tranșă pe care fișa proiectului nu o menționează: un singur leu în plus declanșează impozitul pe toată tranșa. Restanțele de pensie pentru ani trecuți, inclusiv cele câștigate în instanță, ar fi taxate după regulile noi. Expunerea de motive prezintă impozitul ca temporar, până la 31 decembrie 2025, însă articolele nu conțin niciun termen de încetare.",
+      "blindSpotsCaught": "Art. 134¹ alin. (1) spune că Titlul IV, impozitul pe venit, nu se aplică, dar calculul pornește tocmai de la impozitul stabilit după Titlul IV. Litera j) de la art. 2 alin. (1) din Codul fiscal este deja ocupată de impozitul special pe bunurile de valoare mare. Art. 134² alin. (2) trimite greșit la art. 134¹ alin. (3) în loc de alin. (4), iar Legea nr. 303/2004 și Legea nr. 263/2010, citate în text, au fost între timp înlocuite.",
+      "constitutionalityNote": "Risc ridicat. Decizia CCR nr. 900/2020, invocată de inițiatori în sprijinul lor, a declarat neconstituțională o lege asemănătoare, care impozita suplimentar pensiile speciale. Statul are o marjă largă asupra părții necontributive, dar un impozit de 90% aplicat doar unor pensionari ridică probleme de egalitate și de așezare justă a sarcinilor fiscale (art. 16 și art. 56), iar la magistrați și de independență a justiției (art. 124). Taxarea restanțelor de dinaintea legii ridică problema neretroactivității (art. 15 alin. (2)), iar contradicțiile din text afectează claritatea legii (art. 1 alin. (5)).",
+      "euLawNote": "Pentru pensiile magistraților poate fi relevant art. 19 alin. (1) TUE, care cere garantarea independenței judecătorilor. Reducerile drepturilor lor financiare trebuie să fie prevăzute de lege, justificate obiectiv și proporționale; o cotă de 90% fără termen de încetare este greu de apărat din acest punct de vedere. Pentru celelalte categorii, impozitarea pensiilor ține în principal de competența națională.",
       "affectedGroups": [
         "Justiție & Drepturi Civile",
         "Contabili & Fiscalitate"
       ],
       "keyFindings": [
-        "Art. 134³ alin. (2): pensionarul special care trece de prag pierde 90% din tot ce depășește indemnizația netă a Președintelui. Pe deasupra plătește încă 10% pe tranșa dintre 2.001 lei și prag, după ce a plătit deja 10% impozit pe venit, ceea ce înseamnă o dublă impunere pe aceeași sumă. Baremul contrazice art. 134¹ alin. (2), care spune că impozitul se datorează doar peste prag, și art. 134¹ alin. (3), care îl limitează la partea necontributivă.",
-        "Art. 134³ alin. (8): diferențele de pensie câștigate în instanță sau acordate prin lege pentru perioade anterioare se impozitează separat, ca sumă globală, după regimul în vigoare la data calculului. Consecința concretă: un magistrat sau un militar care încasează după intrarea în vigoare restanțe pentru ani dinaintea legii pierde 90% din ele, pentru că suma cumulată trece aproape integral de prag. Este un efect retroactiv asupra unor drepturi deja născute (art. 15 alin. (2) din Constituție). Alin. (9) aplică, corect, regimul perioadei, dar alin. (8) nu.",
-        "Lista de la art. 134¹ alin. (4) prinde, pe lângă magistrați, personalul auxiliar al instanțelor, piloții civili, diplomații, funcționarii parlamentari, toți pensionarii militari, foștii aleși locali cu indemnizație pentru limită de vârstă și foștii șefi de stat. Cei vizați sunt obligați să depună declarații pe proprie răspundere la casa de pensii, sub sancțiunile din Codul de procedură fiscală (art. 134² alin. (3)-(6) și art. 134³ alin. (11)).",
-        "Pragul, adică indemnizația netă lunară a Președintelui, nu este definit cifric și nu are o sursă oficială de publicare. Cuantumul net variază odată cu legislația salarizării și a contribuțiilor, așa că pensionarul nu își poate anticipa impozitul (previzibilitate, art. 1 alin. (5)).",
-        "Trimiterile interne sunt greșite: art. 134² alin. (2) trimite la art. 134¹ alin. (3) în loc de alin. (4), iar art. 134² alin. (6) trimite la alin. (4) în loc de alin. (3). Art. 134¹ alin. (1) declară Titlul IV inaplicabil, deși tot mecanismul ulterior deduce impozitul calculat după Titlul IV."
+        "Pensionarii speciali cu venit net peste indemnizația netă a Președintelui pierd 90% din depășire (art. 134³ alin. (2)). Impozitul se aplică după impozitul pe venit: la o cotă de 10% a acestuia, din 100 de lei bruți peste prag rămân circa 9 lei, în limita protecției pentru partea contributivă.",
+        "Pensionarii care primesc restanțe pentru perioade trecute, prin lege sau hotărâre judecătorească, sunt taxați după regulile de la data calculului, chiar dacă drepturile sunt de dinaintea legii (art. 134³ alin. (8)). Baremul lunar se aplică sumei, fără împărțire pe luni, așa că restanțe modeste adunate pe mai mulți ani pot ajunge la cota de 90%.",
+        "Cine depășește pragul cu un leu datorează și 10% pe tranșa dintre 2.001 lei și prag. De exemplu, la un prag ipotetic de 14.000 de lei, ar plăti aproximativ 1.200 de lei, deci ar rămâne cu mai puțin decât cineva aflat exact la prag.",
+        "Partea de pensie bazată pe contribuții nu este scoasă din calcul. Art. 134¹ alin. (3) spune că se impozitează doar partea necontributivă, dar art. 134² alin. (1) pune în bază toată pensia netă. Protecția vine abia la final: impozitul nu poate coborî venitul sub pensia contributivă (art. 134³ alin. (3)).",
+        "Pensionarii cu mai mulți plătitori trebuie să strângă documente de la fiecare și să depună o declarație pe propria răspundere până la data de 15, apoi din nou la fiecare modificare a drepturilor (art. 134² alin. (3)-(6)).",
+        "Lista veniturilor vizate cuprinde zece categorii, inclusiv indemnizațiile aleșilor locali și ale foștilor șefi de stat, dar nu menționează indemnizația pentru limită de vârstă a parlamentarilor (art. 134¹ alin. (4))."
       ],
       "senatForm": {
-        "articleRef": "Art. I pct. 2 – art. 134³ alin. (2) și (8)",
-        "proposalContent": "Art.134³ alin.(2): «Impozitul de solidaritate este de 90% și se aplică exclusiv asupra părții necontributive a venitului lunar impozabil care depășește indemnizația netă lunară a Președintelui, publicată anual de MF. Sub acest prag nu se datorează impozit de solidaritate.» Alin.(8): sumele restante se defalcă pe lunile la care se referă.",
-        "argumentation": "Baremul actual adaugă 10% peste impozitul pe venit pe tranșa 2.001 lei-prag, contrazicând art.134¹ alin.(2) și (3), cu dublă impunere și efect de prag. Restanțele din hotărâri judecătorești, impozitate cumulat, ar cădea aproape integral în cota de 90%, inclusiv pentru perioade dinaintea legii (art.15 alin.(2) din Constituție).",
-        "otherComments": "Corectați trimiterile: art.134² alin.(2) trimite la art.134¹ alin.(3) în loc de (4), iar alin.(6) la alin.(4) în loc de (3). Introduceți în text termenul de aplicare promis în expunerea de motive, care lipsește. Lit. j) pare fără efect, fiindcă indemnizația foștilor șefi de stat nu atinge pragul. Clarificați art. II."
+        "articleRef": "Art. I pct. 2, art. 134³ alin. (2)",
+        "proposalContent": "(2) Impozitul de solidaritate se aplică lunar numai asupra părții necontributive din venitul lunar impozabil care depășește indemnizația netă lunară a Președintelui României, în cotă de 90%. Partea contributivă a pensiei și venitul situat sub acest plafon nu se impozitează.",
+        "argumentation": "Tranșa de 10% între 2.001 lei și plafon creează un prag nedrept: un leu în plus declanșează impozitul pe toată tranșa. În plus, baza include și partea contributivă, deși art. 134¹ alin. (3) o exclude. Forma propusă taxează doar depășirea necontributivă și elimină contradicția.",
+        "otherComments": "La alin. (8), restanțele ar trebui împărțite pe luni și taxate după regulile din perioada la care se referă, pentru a evita retroactivitatea. Cota de 90% cere o justificare de proporționalitate față de Decizia CCR nr. 900/2020. Trebuie corectate litera j) de la art. 2, deja ocupată, și trimiterile la legi înlocuite."
       },
       "reachedEnd": true,
       "status": "ok"
@@ -107,69 +121,84 @@
     "codex": {
       "model": "codex",
       "modelId": "gpt-6.1-sol",
-      "durationMs": 81595,
+      "durationMs": 97018,
       "sourceEndMarker": "SF-F43264C0",
       "riskScore": 8,
       "riskLevel": "red",
-      "plainTitle": "Impozit de 90% peste un prag pentru pensii speciale, cu reguli contradictorii",
-      "verdictShort": "Pensionarii din categoriile enumerate, inclusiv magistrați și militari, pot pierde prin impozitare 90% din depășirea pragului legat de indemnizația Președintelui, cu protejarea declarată a componentei contributive. Formula contradictorie și tratamentul restanțelor creează riscuri serioase de rețineri neprevizibile și litigii.",
-      "initiatorClaim": "Inițiatorii urmăresc reducerea diferențelor dintre pensiile contributive și pensiile speciale, prin taxarea suplimentului necontributiv al veniturilor mari. Expunerea prezintă măsura ca temporară, până la 31 decembrie 2025, și justificată prin solidaritate și echilibru bugetar.",
-      "realityCheck": "Textul instituie un impozit distinct pentru veniturile enumerate care, după deducerea impozitului pe venit, depășesc indemnizația netă a Președintelui; nu elimină și nu recalculează în general pensiile speciale. Deși limitează impunerea la partea necontributivă, combină pragul de acces cu un barem de 0%, 10% și 90%, fără o formulă coerentă, și permite determinarea componentei contributive după reținere. Impozitul nu are termen final în lege, iar anumite restanțe aferente trecutului sunt supuse regimului existent la calcul.",
-      "blindSpotsCaught": "Termenul de 31 decembrie 2025 există numai în expunerea de motive: dispozitivul nu prevede încetarea impozitului. Art. II stabilește doar intrarea în vigoare și lasă neclară data aplicabilă dacă 1 ianuarie din anul următor adoptării cade înaintea împlinirii celor șase luni de la publicare. Trimiterea art. 134² alin. (2) la art. 134¹ alin. (3) este nepotrivită: lista veniturilor este la alin. (4).",
-      "constitutionalityNote": "Contradicțiile privind baza, baremul și aplicarea titlului IV ridică probleme serioase de claritate și previzibilitate potrivit art. 1 alin. (5). Cota de 90%, eventualul salt la depășirea pragului și tratamentul diferit al restanțelor trebuie justificate în raport cu justa așezare a sarcinilor fiscale, egalitatea și proprietatea: art. 56 alin. (2), art. 16 și art. 44; procentul singur nu demonstrează neconstituționalitatea. Protejarea componentei contributive este relevantă pentru art. 47 alin. (2), dar trebuie să funcționeze înaintea reținerii. Pentru magistrați trebuie respectate și garanțiile independenței justiției din art. 124 alin. (3), precum și jurisprudența obligatorie potrivit art. 147 alin. (4); citatele din motivare nu validează automat soluția. Art. 134³ alin. (8) necesită delimitare față de drepturile aferente perioadelor anterioare, prin raportare la art. 15 alin. (2); simpla plată ulterioară nu tranșează singură constituționalitatea. Art. 23 alin. (12) privește legalitatea pedepselor și nu constituie reperul direct pentru acest impozit.",
+      "plainTitle": "Impozit de 90% peste pragul prezidențial pentru pensii și indemnizații speciale",
+      "verdictShort": "Beneficiarii pensiilor și indemnizațiilor enumerate ar putea pierde, prin noul impozit, 90% din suma care depășește indemnizația netă a președintelui, cu protejarea componentei contributive. Taxarea restanțelor și contradicțiile privind baza de calcul creează riscuri serioase de sarcini disproporționate și aplicare neuniformă.",
+      "initiatorClaim": "Inițiatorii urmăresc reducerea inechităților dintre pensiile contributive și pensiile speciale, prin taxarea suplimentelor necontributive mari. Expunerea prezintă măsura drept solidaritate bugetară și afirmă că partea contributivă rămâne protejată.",
+      "realityCheck": "Proiectul introduce un impozit distinct pentru veniturile enumerate, inclusiv pensii militare și indemnizațiile foștilor șefi de stat, cu verificarea pragului și prin cumularea veniturilor de la mai mulți plătitori. Deși protejează declarativ componenta contributivă, calculează impozitul pornind de la venitul total după deducerea impozitului pe venit și conține un barem de 10% și 90% insuficient corelat cu condiția depășirii pragului prezidențial. Pentru anumite restanțe aplică regimul de la data calculării, iar beneficiarilor cu mai mulți plătitori le impune declarații și documente justificative.",
+      "blindSpotsCaught": "Expunerea vorbește despre aplicare până la 31 decembrie 2025 și despre recalcularea pensiilor prin algoritmul Legii nr. 19/2000. Aceste măsuri nu apar în dispozitiv: proiectul instituie fiscalitatea fără termen final, iar recalculările din art. 134³ privesc impozitul. Art. 134² alin. (2) trimite greșit la art. 134¹ alin. (3), care nu enumeră plătitori. Nu rezultă restricții directe asupra concurenței sau costuri fiscale noi pentru IMM-uri în general.",
+      "constitutionalityNote": "Contradicțiile privind aplicarea Titlului IV, baremul și baza impozabilă afectează previzibilitatea cerută de art. 1 alin. (5) și legalitatea impunerii potrivit art. 139 alin. (1). Cota de 90%, eventualul salt la depășirea pragului și tratamentul diferit al restanțelor necesită justificare prin art. 16 și art. 56 alin. (2), inclusiv evaluarea sarcinii efective prin raportare la art. 44. Pentru restanțele aferente drepturilor deja născute trebuie verificată respectarea art. 15 alin. (2); simplul fapt că plata intervine ulterior nu rezolvă toate situațiile. Protejarea componentei contributive este o garanție relevantă pentru art. 47 alin. (2), dar trebuie să poată fi aplicată efectiv. Pensiile magistraților cer și analiza garanțiilor independenței justiției din art. 124 alin. (3); citatele din Decizia CCR nr. 900/2020 nu validează automat mecanismul propus. Art. 23 alin. (12) nu este reperul principal, deoarece proiectul nu instituie pedepse penale.",
       "euLawNote": "Nu pare să se aplice o regulă UE anume.",
       "affectedGroups": [
         "Contabili & Fiscalitate",
         "Justiție & Drepturi Civile"
       ],
       "keyFindings": [
-        "Beneficiarii pensiilor și indemnizațiilor enumerate care depășesc pragul prezidențial pot pierde 90% din suma care depășește pragul, în limitele protecției componentei contributive. Cota nu se aplică automat întregii pensii și nici tuturor beneficiarilor de pensii speciale — art. 134¹ alin. (2)-(4) și art. 134³ alin. (2)-(3).",
-        "Un pensionar care trece puțin peste prag poate ajunge să suporte și cota de 10% pentru tranșa inferioară, dacă baremul este interpretat cumulativ. Art. 134¹ alin. (2) exclude impozitul sub prag, dar art. 134³ alin. (2) introduce această tranșă fără să explice calculul total, creând riscul unei scăderi bruște a venitului disponibil.",
-        "Pensionarii care încasează după intrarea în vigoare restanțe stabilite prin lege sau hotărâri definitive pentru perioade anterioare pot suporta impozitul după regimul de la data calculării — art. 134³ alin. (8). Nu se cere expres repartizarea pe lunile aferente, spre deosebire de alin. (9), ceea ce poate împinge artificial suma peste prag; aplicarea asupra drepturilor deja născute ridică și problema neretroactivității.",
-        "Protecția componentei contributive poate interveni abia după ce pensionarul a suportat reținerea: art. 134³ alin. (10) permite stabilirea ulterioară și recalcularea. Lipsesc metoda completă de separare a componentelor, inclusiv pentru pensiile militare, și un termen special pentru regularizarea sumelor reținute în plus.",
-        "Art. 134¹ alin. (1) declară inaplicabil titlul IV privind impozitul pe venit, dar articolele următoare cer calcularea și deducerea impozitului tocmai potrivit acelui titlu. Contradicția afectează direct suma datorată, nu doar redactarea.",
-        "Cei cu mai mulți plătitori trebuie să depună declarații și documente justificative, inițial și la modificarea drepturilor; casele de pensii trebuie să cumuleze și să regularizeze veniturile. Expunerea oferă statistici, dar nu o estimare explicită a încasărilor și costurilor administrării noului mecanism. Nu apar restricții directe asupra concurenței sau obligații generale pentru IMM-uri."
+        "Beneficiarii pensiilor de serviciu, militare și indemnizațiilor enumerate pot suporta o reținere de 90% asupra depășirii pragului prezidențial. Art. 134¹ alin. (3) și art. 134³ alin. (3) limitează însă impozitul la partea necontributivă și cer păstrarea cuantumului contributiv; cota de 90% nu se aplică automat întregii pensii.",
+        "Pensionarii care primesc restanțe acordate prin lege sau hotărâre judecătorească riscă o taxare mai mare din cauza concentrării plății: art. 134³ alin. (8) aplică baremul separat asupra venitului restant, fără să impună repartizarea pe lunile aferente. Astfel, plata cumulată poate ajunge în tranșa de 90%, deși drepturile lunare, analizate separat, ar putea rămâne sub prag.",
+        "Art. 134³ alin. (8) aplică regimul de la data calculării inclusiv unor drepturi aferente perioadelor anterioare. Pentru beneficiarii cu drepturi deja născute înaintea intrării în vigoare există un risc serios de retroactivitate, care trebuie analizat după natura și momentul dobândirii creanței; alin. (9) folosește, pentru alte restanțe, regimul perioadei aferente.",
+        "Art. 134¹ alin. (2) permite impozitul numai peste pragul prezidențial, dar art. 134³ alin. (2) introduce și o tranșă de 10% între 2.001 lei și acel prag. Dacă baremul se aplică progresiv integral după depășirea pragului, chiar și o depășire minimă poate activa suplimentar taxarea tranșei inferioare, producând un salt al sarcinii fiscale; formula trebuie precizată expres.",
+        "Art. 134¹ alin. (1) exclude aplicarea Titlului IV, însă articolele următoare cer calcularea și deducerea impozitului potrivit aceluiași titlu, iar art. 134³ alin. (12) preia expres art. 132. Nu este clar dacă noul impozit înlocuiește sau se adaugă impozitului obișnuit; nici delimitarea componentei contributive nu are o metodă comună explicită pentru toate categoriile, inclusiv pensiile militare.",
+        "Beneficiarii cu mai mulți plătitori trebuie să obțină documente de la fiecare și să depună declarații până la 15 ale primei luni de aplicare, apoi la modificarea drepturilor. Casele de pensii verifică, cumulează și recalculează, inclusiv retroactiv când componenta contributivă este stabilită ulterior; proiectul creează costuri administrative fără o estimare numerică a încasărilor și cheltuielilor.",
+        "În forma consolidată indicată, art. 2 alin. (1) lit. j) reglementează deja impozitul special pe bunurile imobile și mobile de valoare mare. Art. I pct. 1 propune încă o literă j), ceea ce impune renumerotare și corelare; această completare nu abrogă expres impozitul existent.",
+        "Art. II combină data de 1 ianuarie a anului următor adoptării cu minimum șase luni de la publicare, fără o soluție explicită când termenele nu coincid. Nu există un articol care să limiteze aplicarea până la 31 decembrie 2025."
       ],
       "senatForm": {
-        "articleRef": "Art. I pct. 2, art. 134³ alin. (2)-(3)",
-        "proposalContent": "Impozitul de solidaritate este 90% din minimul dintre componenta necontributivă netă și diferența pozitivă dintre venitul lunar net cumulat și indemnizația netă lunară a Președintelui României. Venitul net se determină după impozitul prevăzut la titlul IV. Componenta contributivă se stabilește înaintea reținerii impozitului de solidaritate.",
-        "argumentation": "Formula elimină ambiguitatea tranșei de 10%, evită saltul de impunere la depășirea pragului și protejează componenta contributivă înaintea reținerii. Menținerea cotei de 90% necesită separat o justificare concretă a proporționalității și o evaluare a impactului.",
-        "otherComments": "Corelați art. 134¹-134³ cu formula; definiți separarea componentelor, inclusiv pentru militari. Excludeți noul impozit pentru perioadele anterioare intrării în vigoare și repartizați restanțele pe luni. Precizați data intrării în vigoare și dacă măsura este temporară. Directivele 2018/958 și 2015/1535 nu sunt incidente prin obiectul acestei reglementări fiscale."
+        "articleRef": "Art. I pct. 2 – art. 134³ alin. (8)",
+        "proposalContent": "„(8) Veniturile și diferențele de venit aferente perioadelor anterioare, inclusiv cele stabilite prin hotărâri judecătorești sau acte normative, se defalcă pe lunile la care se referă. Pentru fiecare lună se aplică regimul fiscal în vigoare în acea lună. Nu se datorează impozit de solidaritate pentru perioade anterioare intrării în vigoare a prezentului titlu.”",
+        "argumentation": "Previne taxarea agravată prin cumularea restanțelor într-o singură plată și protejează drepturile aferente perioadelor anterioare. Corelează alin. (8) cu regula temporală din alin. (9) și reduce riscurile privind neretroactivitatea, egalitatea și justa așezare a sarcinilor fiscale.",
+        "otherComments": "Separat, trebuie clarificate raportul cu Titlul IV, calculul tranșei de 10%, identificarea componentei contributive și data intrării în vigoare. Noua literă de la art. 2 trebuie renumerotată. Dacă se dorește o măsură temporară, termenul final trebuie introdus expres în lege."
       },
       "reachedEnd": true,
       "status": "ok"
     }
   },
+  "history": [
+    {
+      "riskScore": 7.3,
+      "riskLevel": "red",
+      "analyzedAt": "2026-12-22T00:38:26.119Z",
+      "method": "whole-text-v1",
+      "textChars": 12963,
+      "form": "initiator",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5",
+      "scores": {
+        "agy": 8,
+        "claude": 6,
+        "codex": 8
+      },
+      "corrections": 0,
+      "replacedAt": "2027-01-01T07:38:22.826Z",
+      "reasons": [
+        "model"
+      ]
+    }
+  ],
   "check": {
-    "analysis": "2026-12-22T00:38:26.119Z",
-    "checkedAt": "2026-12-23T14:09:18.367Z",
+    "analysis": "2027-01-01T07:38:22.826Z",
+    "checkedAt": "2027-01-01T08:13:45.164Z",
     "model": "claude",
     "modelId": "claude-opus-5-5",
     "corrected": [
       {
         "field": "realityCheck",
-        "before": "Legea introduce un nou Titlu IV¹ în Codul fiscal, cu un barem lunar: 0% până la 2.000 lei, 10% între 2.001 lei și indemnizația netă a Președintelui și 90% peste ea, aplicat pe pensia totală minus impozitul pe venit. Prin urmare, cine trece de prag plătește încă 10% pe tranșa de mijloc, peste impozitul pe venit de 10% deja reținut, și 90% pe excedent, plafonat doar la nivelul pensiei contributive. Expunerea de motive promite o aplicare limitată până la 31.12.2025 și o bază formată doar din partea plătită de bugetul de stat, însă niciuna dintre aceste promisiuni nu apare în textul articolelor.",
+        "before": "Cine trece de prag plătește 90% din depășire, dar și 10% din venitul dintre 2.001 lei și prag, tranșă pe care fișa proiectului nu o menționează: un singur leu în plus declanșează impozitul pe toată tranșa. Restanțele de pensie pentru ani trecuți, inclusiv cele câștigate în instanță, ar fi taxate după regulile noi. Expunerea de motive prezintă impozitul ca temporar, până la 31 decembrie 2025, însă articolele nu conțin niciun termen de încetare.",
         "proofs": [
           {
-            "wrong": null,
-            "why": "Lipsea faptul că restanțele de pensie pentru perioade anterioare, acordate prin lege sau prin hotărâri judecătorești definitive, sunt și ele supuse impozitului de solidaritate, calculat separat.",
-            "quote": "stabilite pentru perioade anterioare, în baza unei legi de acordare expresă a acestora sau în baza hotărârilor judecătorești rămase definitive și irevocabile/hotărârilor judecătorești definitive, impozitul de solidaritate se calculează separat",
-            "article": "art. I pct. 2 (art. 134³ alin. (8))",
-            "found": "codex"
+            "wrong": "Restanțele de pensie pentru ani trecuți, inclusiv cele câștigate în instanță",
+            "why": "Regimul de la data calculării se aplică doar restanțelor acordate printr-o lege expresă sau prin hotărâri judecătorești definitive, nu tuturor restanțelor.",
+            "quote": "stabilite pentru perioade anterioare, în baza unei legi de acordare expresă a acestora sau în baza hotărârilor judecătorești rămase definitive și irevocabile/hotărârilor judecătorești definitive",
+            "article": "art. I pct. 2 (art. 134³ alin. (8) din Codul fiscal)"
           },
           {
-            "wrong": null,
-            "why": "Pe aceste restanțe se aplică baremul lunar asupra sumei întregi, nu împărțită pe luni, așa că partea de peste prag ajunge la cota de 90%.",
-            "quote": "prin aplicarea baremului lunar prevăzut la alin. (2) asupra venitului impozabil",
-            "article": "art. I pct. 2 (art. 134³ alin. (8))",
-            "found": "agy"
-          },
-          {
-            "wrong": null,
-            "why": "Pentru restanțe se aplică regimul în vigoare la data calculului, nu cel din perioada pentru care se plătesc.",
-            "quote": "În acest caz, se aplică regimul de impozitare în vigoare la data calculării impozitului de solidaritate",
-            "article": "art. I pct. 2 (art. 134³ alin. (8))",
-            "found": "codex"
+            "wrong": "Restanțele de pensie pentru ani trecuți, inclusiv cele câștigate în instanță",
+            "why": "Celelalte restanțe se împart pe lunile la care se referă și se taxează după regimul în vigoare în acele perioade, nu după regulile noi.",
+            "quote": "În acest caz, se aplică regimul de impozitare cu impozitul de solidaritate în vigoare în perioadele cărora le sunt aferente veniturile.",
+            "article": "art. I pct. 2 (art. 134³ alin. (9) din Codul fiscal)"
           }
         ]
       }

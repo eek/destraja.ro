@@ -1,0 +1,95 @@
+{
+  "slug": "plx-119-2022",
+  "billId": "Pl-x 119/2022",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2027-01-01T08:16:09.848Z",
+  "basis": {
+    "text": "SF-92ABB36E",
+    "baseline": "5bcc5a8af3893135",
+    "analysis": 3.3,
+    "prompt": 2
+  },
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 1642,
+    "memoChars": 3781,
+    "baseline": {
+      "file": "data/baseline/plx-119-2022.json",
+      "key": "5bcc5a8af3893135",
+      "articlesShown": 0,
+      "truncated": false
+    }
+  },
+  "summary": "O modificare simbolică a stemei, fără poveri directe pentru cetățeni, dar stricată de costuri publice nefinanțate și de un termen de aplicare deja expirat.",
+  "good": [
+    {
+      "text": "Monedele și bancnotele emise înainte de termenul din lege rămân în circulație în paralel cu cele noi, astfel încât oamenii nu sunt obligați să își schimbe numerarul vechi.",
+      "article": "Art. II alin. (3)",
+      "quote": "Monedele și bancnotele emise de Banca Națională a României anterior datei de 31 decembrie 2022 vor continua să circule și după această dată, în paralel cu monedele și bancnotele cu stema nouă.",
+      "weight": 2
+    },
+    {
+      "text": "Obligația de înlocuire a stemelor și sigiliilor privește doar autoritățile publice, fără taxe noi, amenzi sau obligația cetățenilor de a-și preschimba documentele personale.",
+      "article": "Art. II alin. (1)",
+      "quote": "Până la data de 31 decembrie 2022, autoritățile publice au obligația să înlocuiască stemele și sigiliile existente în prezent cu noile modele ale acestora, astfel cum sunt modificate potrivit dispozițiilor prezentei legi.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Toate autoritățile publice, de la ministere la primării mici și școli, trebuie să înlocuiască stemele și sigiliile din bani publici, fără estimarea costului și fără sursa de finanțare cerută de Constituție.",
+      "article": "Art. II alin. (1)",
+      "quote": "Până la data de 31 decembrie 2022, autoritățile publice au obligația să înlocuiască stemele și sigiliile existente în prezent cu noile modele ale acestora, astfel cum sunt modificate potrivit dispozițiilor prezentei legi.",
+      "weight": 2
+    },
+    {
+      "text": "Termenul de înlocuire și perioada de folosire în paralel a stemelor și sigiliilor vechi au expirat pe 31 decembrie 2022; adoptată așa, legea pune toate instituțiile în întârziere din prima zi, fără nicio tranziție.",
+      "article": "Art. II alin. (1) și (2)",
+      "quote": "Până la data prevăzută în alin. (1), cele două modele de stemă a României și respectiv de sigiliu al statului pot fi folosite în continuare.",
+      "weight": 2
+    },
+    {
+      "text": "Legea menține expres în circulație doar monedele și bancnotele emise înainte de 31 decembrie 2022, lăsând neacoperit și neclar regimul numerarului emis după această dată cu stema actuală.",
+      "article": "Art. II alin. (3)",
+      "quote": "Monedele și bancnotele emise de Banca Națională a României anterior datei de 31 decembrie 2022 vor continua să circule și după această dată, în paralel cu monedele și bancnotele cu stema nouă.",
+      "weight": 2
+    },
+    {
+      "text": "Proiectul nu precizează expres că actele personale cu stema actuală (pașapoarte, diplome, acte de stare civilă) rămân valabile, ceea ce poate crea confuzii la ghișee, chiar dacă nu le anulează.",
+      "article": "Art. II",
+      "quote": null,
+      "weight": 1
+    },
+    {
+      "text": "Păstrează acvila «încoronată» (introdusă în 2016) și adaugă simultan Coroana de oțel deasupra scutului mare, dublând coroana fără a corela celelalte prevederi ale Legii nr. 102/1992.",
+      "article": "Art. I pct. (1)",
+      "quote": "încoronată, cu ciocul și ghearele roșii, cu aripile deschise, ținând în cioc o cruce ortodoxă din aur, în gheara dreaptă o sabie, iar în gheara stângă un buzdugan. Scutul mare este timbrat cu Coroana de oțel a României.",
+      "weight": 1
+    },
+    {
+      "text": "Are erori de redactare și tehnică legislativă: titlul vorbește de «completare», dar art. I dispune «modificarea», numerotarea sare de la «(1)» la «2.», iar citarea legii ca «revizuită și completată» este improprie.",
+      "article": "Titlu, Art. I",
+      "quote": "Legea nr. 102/1992 privind stema țării și sigiliul statului, revizuită și completată, publicată în Monitorul Oficial al României, Partea I. nr. 236 din 24 septembrie 1992, se modifică după cum urmează:",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Modificarea art. II pentru a înlocui data expirată de 31 decembrie 2022 cu un termen calculat de la intrarea în vigoare (inclusiv pentru tot numerarul existent) și pentru a permite înlocuirea treptată, din bugetele aprobate sau cu sursă de finanțare indicată.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.5
+  },
+  "quotes": {
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

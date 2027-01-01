@@ -24,9 +24,10 @@ const NO_CACHE = new Set(['/acte/api/sanatate', '/acte/date/site-export.ndjson.g
 // Antetele interne ale copiei din cache; nu pleacă la vizitator.
 const FRESH_UNTIL = 'x-acte-fresh-until';
 const ORIGIN_CC = 'x-acte-cc';
-// Copiile făcute înainte de ascunderea CNP-urilor (acte-server/lib/cnp.mjs) nu se mai servesc deloc, nici când originea
-// întârzie sau e căzută. După 30 decembrie 2026 au expirat toate (STALE_MAX_S), iar rândul ăsta poate pleca.
-const DISTRUST_BEFORE = Date.parse('2026-12-23T10:15:00Z');
+// Copiile făcute înainte ca serverul să ascundă și CNP-urile scrise pe bucăți (acte-server/lib/cnp.mjs, 1 ianuarie 2027) nu se
+// mai servesc deloc, nici când originea întârzie sau e căzută. Când se schimbă regula, ora de aici e cea a versiunii noi a
+// serverului plus cele 5 minute cât e proaspătă o pagină. După 8 ianuarie 2027 au expirat toate (STALE_MAX_S).
+const DISTRUST_BEFORE = Date.parse('2027-01-01T18:43:00Z');
 
 export const isActePath = (path: string) => path === '/acte' || path.startsWith('/acte/');
 

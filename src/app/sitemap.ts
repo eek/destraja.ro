@@ -6,6 +6,8 @@ import { computeMpStats } from '@/lib/stats';
 import { getOugAnalysis, getOugPageSlugs, getOugYears } from '@/lib/ordonante';
 import { getGuvernAnalysis, getGuvernIndex } from '@/lib/guvern';
 import { SITE_URL } from '@/lib/site';
+import { getCases } from '@/lib/trimiteri';
+import { casePath } from '@/lib/trimiteri-list';
 
 // /sitemap.xml, scris la build. Intră doar paginile indexabile, fiecare cu adresa ei canonică (fără / la final). Paginile
 // cu noindex (/cauta, /abonare/confirma, /abonare/preferinte, /acte-shell, /admin) nu intră; acte.destraja.ro are sitemap-ul lui.
@@ -76,6 +78,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const p of (await getGuvernIndex()).proiecte) {
     entries.push({ url: url(`/guvern/${p.slug}`), lastModified: latest(p.publicat, (await getGuvernAnalysis(p.slug))?.updatedAt) });
   }
+
+  // Trimiterile greșite, câte una pe pagină; cele ieșite de pe listă au noindex.
+  for (const r of (await getCases()).rows) entries.push({ url: url(casePath(r.id)) });
 
   for (const mp of computeMpStats([...(await getAllBillsLite()), ...(await getCdepSigned())])) entries.push({ url: url(`/parlamentari/${mp.slug}`) });
 

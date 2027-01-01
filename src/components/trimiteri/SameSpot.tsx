@@ -4,6 +4,7 @@
 
 import { useEffect, useRef } from 'react';
 import { Container } from '@/components/ui';
+import { casePath } from '@/lib/trimiteri-list';
 import Wires from './Wires';
 import css from './cases.module.css';
 
@@ -48,7 +49,7 @@ export default function SameSpot({ caseId, slips, place, law, total }: { caseId:
             Toate vor să fie alineatul {place}, dar un alineat nu poate avea trei texte.
           </p>
           <p className="mt-2 flex flex-wrap gap-x-7">
-            <a href={`/trimiteri/cazuri#${caseId}`} data-case={caseId} className={link}>
+            <a href={casePath(caseId)} data-case={caseId} className={link}>
               Vezi cazul
             </a>
             <a href="/trimiteri/cazuri#suprapuneri" data-kind="loc" className={link}>

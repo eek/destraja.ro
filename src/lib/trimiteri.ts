@@ -2,7 +2,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { TrimiteriData, VerifiedBillRow, VerifiedConflictRow } from './trimiteri-shared';
 import { caseProofs, caseRows, findReference } from './trimiteri-cases';
-import type { CaseProofs, CaseRow } from './trimiteri-list';
+import { KINDS, type CaseProof, type CaseProofs, type CaseRow } from './trimiteri-list';
+import { NO_CLOSED, type ClosedCase, type ClosedCases } from './trimiteri-closed';
 
 export * from './trimiteri-shared';
 
@@ -87,4 +88,73 @@ export function getCases(): Promise<Cases> {
     return data ? casesOf(data, await getLawTitles()) : { rows: [], proofs: {} };
   })();
   return cases;
+}
+
+let closed: Promise<Cases & { info: ClosedCases['cases'] }> | null = null;
+
+/** Cazurile ieșite de pe listă, cu ultima lor dovadă (src/lib/trimiteri-closed.ts). */
+export function getClosedCases() {
+  closed ??= (async () => {
+    const data = (await readJson<ClosedCases>('trimiteri-incheiate.json')) ?? NO_CLOSED;
+    return { ...(await casesOf(data, await getLawTitles())), info: data.cases };
+  })();
+  return closed;
+}
+
+/** Toate numerele care au pagină: cazurile de azi și cele ieșite de pe listă. */
+export async function getCaseIds(): Promise<string[]> {
+  const [{ rows }, { info }] = await Promise.all([getCases(), getClosedCases()]);
+  return [...new Set([...rows.map((r) => r.id), ...Object.keys(info)])];
+}
+
+/** Cazul de pe pagina lui; `row` lipsește la unul retras, a cărui dovadă nu se mai arată. */
+export async function getCase(id: string): Promise<{ row?: CaseRow; proof?: CaseProof; closed?: ClosedCase } | null> {
+  const { rows, proofs } = await getCases();
+  const row = rows.find((r) => r.id === id);
+  if (row) return { row, proof: proofs[id] };
+  const old = await getClosedCases();
+  const info = Object.hasOwn(old.info, id) ? old.info[id] : undefined;
+  return info ? { row: old.rows.find((r) => r.id === id), proof: old.proofs[id], closed: info } : null;
+}
+
+/** Paginile proiectelor și legea pe care le atinge un caz, ca să găsim cazurile din apropiere. */
+const touches = (data: TrimiteriData) =>
+  new Map<string, { pages: readonly string[]; law: string }>([
+    ...data.verified_rows.broken.map((r) => [r.id, { pages: [], law: r.ss }] as const),
+    ...data.verified_rows.cycles.map((r) => [r.id, { pages: [], law: r.ns[0].s }] as const),
+    ...data.verified_rows.bills.map((r) => [r.id, { pages: [r.bp], law: r.ts }] as const),
+    ...(data.verified_rows.conflicts ?? []).map((c) => [c.id, { pages: c.bills.map((b) => b.bill_path), law: c.target_slug }] as const),
+  ]);
+
+/** Alte cazuri din aceleași proiecte, apoi din aceeași lege. */
+export async function getNearbyCases(id: string, max = 5): Promise<CaseRow[]> {
+  const [data, { rows }] = await Promise.all([getTrimiteriData(), getCases()]);
+  if (!data) return [];
+  const map = touches(data);
+  const own = map.get(id);
+  if (!own) return [];
+  const near = (r: CaseRow) => {
+    const t = map.get(r.id);
+    return !t || r.id === id ? 0 : t.pages.some((p) => own.pages.includes(p)) ? 2 : t.law === own.law ? 1 : 0;
+  };
+  return rows
+    .filter(near)
+    .sort((a, b) => near(b) - near(a))
+    .slice(0, max);
+}
+
+/**
+ * Cazurile unui proiect, pentru capul paginii lui: întâi greșelile, apoi suprapunerile, la urmă ce a depășit o lege nouă.
+ * `others`: celelalte proiecte dintr-o suprapunere.
+ */
+const ON_BILL = ['proiect', 'loc', 'depasit', 'lege'] as const satisfies readonly (typeof KINDS)[number][];
+export async function getBillCases(pagePath: string): Promise<(CaseRow & { others: string[] })[]> {
+  const [data, { rows }] = await Promise.all([getTrimiteriData(), getCases()]);
+  if (!data) return [];
+  const map = touches(data);
+  const overlaps = new Map((data.verified_rows.conflicts ?? []).map((c) => [c.id, c.bills.filter((b) => b.bill_path !== pagePath).map((b) => b.bill_id)]));
+  return rows
+    .filter((r) => map.get(r.id)?.pages.includes(pagePath))
+    .map((r) => ({ ...r, others: overlaps.get(r.id) ?? [] }))
+    .sort((a, b) => ON_BILL.indexOf(a.kind) - ON_BILL.indexOf(b.kind));
 }

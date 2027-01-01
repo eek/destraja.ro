@@ -8,7 +8,7 @@ import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } f
 import { ArrowRight, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import { btnSecondary, Container, inputCls } from '@/components/ui';
 import { many } from '@/components/uitate/parts';
-import { indexWords, KIND, KINDS, matches, queryWords, topicParam, type CaseKind, type CaseProofs, type CaseRow, type Index } from '@/lib/trimiteri-list';
+import { caseIdIn, casePath, indexWords, KIND, KINDS, matches, queryWords, topicParam, type CaseKind, type CaseProofs, type CaseRow, type Index } from '@/lib/trimiteri-list';
 import CaseMark from './CaseMark';
 import CasePanel from './CasePanel';
 
@@ -116,10 +116,15 @@ export default function CaseExplorer({ rows, topics }: { rows: CaseRow[]; topics
     const clean = (hash = '') => window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search + hash);
     const sync = () => {
       const hash = decodeURIComponent(window.location.hash.slice(1));
-      if (ids.has(hash)) {
+      const id = caseIdIn(window.location);
+      if (id && ids.has(id)) {
         load();
-        return setOpenId(hash);
+        // Linkurile vechi (/trimiteri#BC-0055) capătă adresa cazului, cea care se poate trimite mai departe.
+        if (hash) window.history.replaceState(window.history.state, '', casePath(id));
+        return setOpenId(id);
       }
+      // Un caz ieșit de pe listă are pagină, cu ce s-a întâmplat; unul necunoscut, 404.
+      if (id) return window.location.replace(casePath(id));
       setOpenId(null);
       const old = Object.hasOwn(OLD_ANCHORS, hash) ? OLD_ANCHORS[hash] : undefined;
       if (!old) return;
@@ -156,7 +161,7 @@ export default function CaseExplorer({ rows, topics }: { rows: CaseRow[]; topics
       e.preventDefault();
       if (el.dataset.case) {
         load();
-        window.history.pushState({ case: true }, '', `#${el.dataset.case}`);
+        window.history.pushState({ case: true }, '', casePath(el.dataset.case));
         setOpenId(el.dataset.case);
       } else if (el.dataset.kind) {
         setQuery('');
@@ -174,7 +179,7 @@ export default function CaseExplorer({ rows, topics }: { rows: CaseRow[]; topics
   const close = useCallback(() => {
     // Un caz deschis din pagină are intrarea lui în istoric, deci „închide” și „înapoi” fac același lucru.
     if (window.history.state?.case) return window.history.back();
-    window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+    window.history.replaceState(window.history.state, '', '/trimiteri');
     setOpenId(null);
   }, []);
   const order = openId && shown.some((r) => r.id === openId) ? shown : rows;
@@ -182,7 +187,7 @@ export default function CaseExplorer({ rows, topics }: { rows: CaseRow[]; topics
     (d: 1 | -1) => {
       const i = order.findIndex((r) => r.id === openId);
       const next = order[(i + d + order.length) % order.length];
-      window.history.replaceState(window.history.state, '', `#${next.id}`);
+      window.history.replaceState(window.history.state, '', casePath(next.id));
       setOpenId(next.id);
     },
     [order, openId],
@@ -322,7 +327,7 @@ export default function CaseExplorer({ rows, topics }: { rows: CaseRow[]; topics
                 {visible.map((r) => (
                   <li key={r.id}>
                     <a
-                      href={`/trimiteri/cazuri#${r.id}`}
+                      href={casePath(r.id)}
                       data-case={r.id}
                       onPointerEnter={load}
                       onFocus={load}

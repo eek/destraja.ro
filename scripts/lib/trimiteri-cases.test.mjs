@@ -7,9 +7,9 @@ import fs from 'node:fs';
 
 register('./ts-resolve.mjs', import.meta.url);
 const { billSpan, billText, caseIdAt, findReference, lawName, lawNumberSpan, missingLaws, overlapText, topicOf, TOPICS } = await import('../../src/lib/trimiteri-cases.ts');
-const { indexWords, matches, queryWords, topicParam } = await import('../../src/lib/trimiteri-list.ts');
+const { caseIdIn, caseMessage, casePath, indexWords, matches, queryWords, topicParam } = await import('../../src/lib/trimiteri-list.ts');
 const { EXAMPLES, FIRST, HERO_CASE, SAME_SPOT } = await import('../../src/lib/trimiteri-topics.ts');
-const { getCases, getLawTitles, getTrimiteriData } = await import('../../src/lib/trimiteri.ts');
+const { getBillCases, getCase, getCaseIds, getCases, getClosedCases, getLawTitles, getNearbyCases, getTrimiteriData } = await import('../../src/lib/trimiteri.ts');
 const { caseFaults, repealDays } = await import('../trimiteri/case-checks.mjs');
 
 const marked = (text, span) => span && text.slice(...span);
@@ -130,4 +130,45 @@ test('cazurile de lămurit din audit nu apar pe pagină', () => {
   const shown = new Set(read('data/trimiteri.json').verified_rows.broken.map((r) => r.id));
   assert.ok(held.every((it) => it.finding_id && it.de_lamurit.length > 20), 'fiecare are motivul scris');
   assert.deepEqual(held.filter((it) => shown.has(it.finding_id)).map((it) => it.finding_id), []);
+});
+
+test('adresa unui caz, dus-întors, și linkurile trimise înainte să aibă pagină', () => {
+  assert.equal(casePath('BC-0055'), '/trimiteri/bc-0055');
+  assert.equal(caseIdIn({ pathname: '/trimiteri/bc-0055' }), 'BC-0055');
+  assert.equal(caseIdIn({ pathname: '/trimiteri', hash: '#F-000065' }), 'F-000065');
+  for (const pathname of ['/trimiteri', '/trimiteri/cazuri', '/trimiteri/metoda', '/trimiteri/legi-ca-date', '/legi/b687-2026']) assert.equal(caseIdIn({ pathname, hash: '#conflicte' }), null, pathname);
+});
+
+test('mesajul spune întâi cine greșește, iar la o suprapunere, unde', () => {
+  assert.equal(caseMessage({ kind: 'lege', place: 'Legea nr. 56/2010 · art. 8', text: 'Trimite la art. 5 alin. (1), care a dispărut în 2025.' }), 'Legea nr. 56/2010, art. 8: trimite la art. 5 alin. (1), care a dispărut în 2025.');
+  assert.equal(caseMessage({ kind: 'loc', place: 'OUG nr. 195/2002 · art. 70 alin. (2¹)', text: 'Trei proiecte vor același alineat: două cer curs rutier, unul interzice sub 14 ani.' }), 'Trei proiecte vor același alineat: două cer curs rutier, unul interzice sub 14 ani (OUG nr. 195/2002, art. 70 alin. (2¹)).');
+});
+
+test('date reale: orice caz de azi sau de altădată are pagină, iar cele încheiate spun de ce', async () => {
+  const [{ rows }, closed, ids] = await Promise.all([getCases(), getClosedCases(), getCaseIds()]);
+  assert.equal(ids.length, rows.length + Object.keys(closed.info).length, 'un caz nu e și pe listă, și în arhivă');
+  assert.equal(new Set(ids.map((id) => id.toLowerCase())).size, ids.length);
+  for (const id of ids) {
+    assert.equal(caseIdIn({ pathname: casePath(id) }), id);
+    const c = await getCase(id);
+    assert.ok(c.closed || (c.row && c.proof), id);
+    if (c.closed?.why !== 'retras') assert.ok(c.row?.text && c.proof, id);
+    if (c.closed?.why === 'inlocuit') assert.ok(rows.some((r) => r.id === c.closed.next), `${id} → ${c.closed.next}`);
+  }
+});
+
+test('date reale: proiectul își arată cazurile, greșelile întâi, iar cazul, vecinii lui', async () => {
+  const data = await getTrimiteriData();
+  const pages = new Set([...data.verified_rows.bills.map((r) => r.bp), ...data.verified_rows.conflicts.flatMap((c) => c.bills.map((b) => b.bill_path))]);
+  const order = ['proiect', 'loc', 'depasit'];
+  for (const p of pages) {
+    const cases = await getBillCases(p);
+    assert.ok(cases.length, p);
+    assert.deepEqual(cases.map((c) => order.indexOf(c.kind)), cases.map((c) => order.indexOf(c.kind)).sort(), p);
+    for (const c of cases) if (c.kind === 'loc') assert.ok(c.others.length, c.id);
+  }
+  assert.deepEqual(await getBillCases('/legi/nu-exista'), []);
+  const c = data.verified_rows.conflicts[0];
+  const near = await getNearbyCases(c.id);
+  assert.ok(near.length <= 5 && near.every((r) => r.id !== c.id));
 });

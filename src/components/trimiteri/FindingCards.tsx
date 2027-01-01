@@ -24,6 +24,7 @@ import {
   type VerifiedBillRow,
   type VerifiedConflictRow,
 } from '@/lib/trimiteri-shared';
+import { casePath } from '@/lib/trimiteri-list';
 import TrimRef, { RefLink, RefParts } from '@/components/trimiteri/TrimRef';
 
 const card = 'flex min-w-0 flex-col px-4 py-5 sm:px-6';
@@ -126,8 +127,18 @@ export function BillFindingCard({ r }: { r: VerifiedBillRow }) {
             {r.tu && r.ch !== 'bill_targets_missing_unit' ? `Vezi ${supText(unitOf(r.tu, r.tc))}` : `Vezi ${shortCite(r.tc)}`}
           </RefLink>
         )}
+        <CaseLink id={r.id} />
       </Proof>
     </article>
+  );
+}
+
+/** Pagina cazului, de trimis cuiva. */
+function CaseLink({ id }: { id: string }) {
+  return (
+    <Link href={casePath(id)} className={evidence}>
+      Pagina cazului
+    </Link>
   );
 }
 
@@ -168,6 +179,7 @@ export function ConflictCard({ c, currentPath }: { c: VerifiedConflictRow; curre
         <a href={actHref(c.target_slug, c.target_unit, true)} className={evidence}>
           Vezi {unitOf(c.target_unit?.split('/')[0], c.target_cite)} în forma de azi
         </a>
+        <CaseLink id={c.id} />
       </Proof>
     </article>
   );

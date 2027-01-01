@@ -23,11 +23,13 @@ export const LAWS: Record<string, Record<string, [about: string, words: string]>
     'lege-360-2023': ['pensiile publice', 'pensie'],
     'lege-411-2004': ['pensiile administrate privat', 'pilonul 2 ii pensie privata'],
     'lege-226-2006': ['locurile de muncă în condiții speciale', 'pensie munca'],
+    'oug-163-2020': ['măsuri despre pensii din 2020', 'pensie'],
   },
   'Școală': {
     'lege-198-2023': ['învățământul preuniversitar', 'elevi profesori scoli licee educatie'],
     'lege-199-2023': ['învățământul superior', 'studenti facultate universitate educatie'],
     'lege-1-2011': ['vechea lege a educației', 'elevi profesori studenti'],
+    'lege-123-2008': ['mâncarea din școli', 'alimentatie sanatoasa elevi meniu'],
   },
   'Justiție': {
     'cod-penal-2009': ['infracțiuni și pedepse', 'minori inchisoare'],
@@ -40,6 +42,7 @@ export const LAWS: Record<string, Record<string, [about: string, words: string]>
     'lege-49-2022': ['desființarea Secției speciale din justiție', 'siij magistrati'],
     'oug-80-2013': ['taxele judiciare de timbru', 'proces taxe'],
     'og-2-2001': ['contravenții și amenzi', 'amenda contraventie'],
+    'lege-304-2004': ['vechea lege a organizării judiciare', 'instante parchete tribunale'],
   },
   'Trafic și transport': {
     'oug-195-2002': ['Codul rutier', 'codul rutier circulatie drumuri soferi permis masini'],
@@ -47,6 +50,7 @@ export const LAWS: Record<string, Record<string, [about: string, words: string]>
     'oug-49-2019': ['transportul prin aplicații', 'transport alternativ soferi ridesharing'],
     'og-27-2011': ['transporturile rutiere', 'autobuze camioane'],
     'oug-12-1998': ['căile ferate', 'tren cfr'],
+    'og-15-2002': ['rovinieta și taxele de pod', 'rovinieta drumuri nationale pod'],
   },
   'Păduri și natură': {
     'cod-silvic-2008': ['vechiul Cod silvic', 'padure lemn'],
@@ -55,6 +59,7 @@ export const LAWS: Record<string, Record<string, [about: string, words: string]>
     'lege-56-2010': ['drumurile din păduri', 'padure forestier'],
     'oug-57-2007': ['ariile naturale protejate', 'parcuri nationale animale'],
     'lege-82-1993': ['Delta Dunării', 'rezervatie'],
+    'lege-211-2011': ['vechea lege a deșeurilor', 'deseuri gunoi reciclare'],
   },
   'Case și terenuri': {
     'cod-amenajarii-2026': ['amenajarea teritoriului', 'constructii urbanism'],
@@ -70,6 +75,8 @@ export const LAWS: Record<string, Record<string, [about: string, words: string]>
     'lege-7-1996': ['cadastrul și cartea funciară', 'intabulare'],
     'oug-94-2000': ['retrocedările către culte', 'biserica retrocedare'],
     'og-19-2002': ['locuințele de protocol', 'rapps demnitari'],
+    'lege-350-2001': ['amenajarea teritoriului și urbanismul', 'urbanism constructii puz pug'],
+    'lege-114-1996': ['locuințele', 'legea locuintei chirie locuinte sociale'],
   },
   'Primării și ministere': {
     'lege-544-2001': ['informațiile de interes public', 'informatii publice transparenta'],
@@ -87,6 +94,7 @@ export const LAWS: Record<string, Record<string, [about: string, words: string]>
     'lege-215-2016': ['ceremoniile oficiale', 'imn drapel'],
     'lege-102-2014': ['cimitirele și serviciile funerare', 'cimitir inmormantare'],
     'oug-124-2021': ['banii din PNRR', 'fonduri europene pnrr'],
+    'lege-155-2010': ['poliția locală', 'politisti locali'],
   },
   'Bănci și firme': {
     'lege-236-2018': ['vânzarea asigurărilor', 'asigurari rca'],
@@ -101,6 +109,7 @@ export const LAWS: Record<string, Record<string, [about: string, words: string]>
     'lege-148-2000': ['publicitatea', 'reclame reclama'],
     'hg-1102-2014': ['vânzarea articolelor pirotehnice', 'artificii petarde'],
     'og-26-2000': ['asociațiile și fundațiile', 'ong'],
+    'og-21-1992': ['protecția consumatorilor', 'anpc cumparaturi'],
   },
   'Droguri': {
     'lege-143-2000': ['traficul și consumul de droguri', 'trafic consum'],
@@ -136,6 +145,8 @@ export const LAWS: Record<string, Record<string, [about: string, words: string]>
     'lege-62-2011': ['dialogul social', 'sindicate greva'],
     'lege-200-2004': ['recunoașterea calificărilor profesionale', 'diplome profesii'],
     'oug-8-2009': ['tichetele de vacanță', 'vouchere vacanta'],
+    'hg-556-2011': ['Autoritatea Națională pentru Calificări', 'calificari profesionale'],
+    'og-25-2014': ['angajarea străinilor', 'munca straini detasare'],
   },
   'Alegeri și politică': {
     'lege-208-2015': ['alegerile parlamentare', 'vot senat camera deputatilor'],
@@ -158,12 +169,14 @@ export const LAWS: Record<string, Record<string, [about: string, words: string]>
     'lege-123-2012': ['energia electrică și gazele', 'curent gaz facturi'],
     'oug-80-2018': ['benzina și motorina', 'carburanti emisii'],
     'lege-51-2006': ['serviciile de utilități publice', 'apa canal gunoi caldura'],
+    'lege-121-2014': ['eficiența energetică', 'energie caldura repartitoare contoare'],
   },
   'Internet și televiziune': {
     'lege-362-2018': ['securitatea cibernetică', 'hackeri retele'],
     'oug-111-2011': ['telefonie și internet', 'ancom telefon'],
     'lege-135-2007': ['arhivarea electronică', 'documente semnatura electronica'],
     'lege-54-2002': ['număr greșit pentru Legea audiovizualului', 'audiovizual televiziune radio cna 504/2002'],
+    'lege-196-2003': ['combaterea pornografiei', 'pornografie internet minori'],
   },
   'Cetățenie și acte': {
     'lege-21-1991': ['cetățenia română', 'cetatenie'],

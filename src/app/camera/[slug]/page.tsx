@@ -85,8 +85,9 @@ import FormText, { latestForm } from '@/components/camera/FormText';
 import Signers from '@/components/camera/Signers';
 import type { ShareInput } from '@/lib/share';
 import { SITE_URL } from '@/lib/site';
-import { getVerifiedBillNotices } from '@/lib/trimiteri';
+import { getBillCases, getVerifiedBillNotices } from '@/lib/trimiteri';
 import BillLintNotice from '@/components/trimiteri/BillLintNotice';
+import CaseCallout from '@/components/trimiteri/CaseCallout';
 import BillNews, { PressLink } from '@/components/bills/BillNews';
 import { getBillNews, pressSummary } from '@/lib/bills';
 
@@ -326,6 +327,7 @@ export default async function CameraBillPage({ params }: PageProps) {
               />
             )}
             <h1 className="font-display mt-4 text-[clamp(1.7rem,3.6vw,2.6rem)] font-normal leading-[1.15]">{c?.plainTitle ?? bill.titlu}</h1>
+            <CaseCallout cases={await getBillCases(`/camera/${slug}`)} billId={bill.numar} />
             {c && (
               <p className="mt-4 text-[17px] leading-7 text-ink sm:text-lg sm:leading-8">
                 <Cited slug={slug} text={c.summaryTlDr} />

@@ -3,11 +3,12 @@
 // Panoul din dreapta în care se deschide un caz. E un <dialog> nativ: Esc îl închide, focusul rămâne în el și se întoarce
 // la rândul de la care ai plecat. Săgețile stânga și dreapta trec la cazul vecin din listă.
 
-import { useEffect, useRef, useState } from 'react';
-import { Check, ChevronLeft, ChevronRight, Link2, X } from 'lucide-react';
-import { KIND, type CaseProof, type CaseRow } from '@/lib/trimiteri-list';
+import { useEffect, useRef } from 'react';
+import { ArrowRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { casePath, KIND, type CaseProof, type CaseRow } from '@/lib/trimiteri-list';
 import CaseMark from './CaseMark';
 import CaseProofBody from './CaseProofBody';
+import ShareCase from './ShareCase';
 import css from './cases.module.css';
 
 const icon = 'inline-flex h-11 w-11 items-center justify-center rounded-lg text-ink transition-colors hover:bg-sunken';
@@ -30,7 +31,6 @@ export default function CasePanel({
   const ref = useRef<HTMLDialogElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
-  const [copied, setCopied] = useState(false);
   const id = row?.id;
 
   useEffect(() => {
@@ -42,7 +42,6 @@ export default function CasePanel({
       root.style.overflow = '';
       return;
     }
-    setCopied(false);
     if (!d.open) {
       d.showModal();
       root.style.overflow = 'hidden';
@@ -51,15 +50,6 @@ export default function CasePanel({
     body.current?.scrollTo(0, 0);
   }, [id]);
   useEffect(() => () => void (document.documentElement.style.overflow = ''), []);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(`${window.location.origin}/trimiteri#${id}`);
-      setCopied(true);
-    } catch {
-      // Fără acces la clipboard, linkul e oricum în bara de adrese.
-    }
-  };
 
   return (
     <dialog
@@ -105,14 +95,15 @@ export default function CasePanel({
               {row.name}
             </h2>
             <p className="mt-1.5 text-sm font-semibold text-muted">{row.place}</p>
-            <p className="mb-6 mt-3 text-[17px] leading-7 text-ink">{row.text}</p>
+            <p className="mt-3 text-[17px] leading-7 text-ink">{row.text}</p>
+            <ShareCase key={`trimite-${row.id}`} row={row} place="panel" className="mb-6 mt-4" />
             {proof ? (
               <CaseProofBody key={row.id} kind={row.kind} proof={proof} />
             ) : failed ? (
               <p className="text-[15.5px] leading-6 text-body">
                 Dovada nu s-a încărcat acum. O găsești și pe{' '}
-                <a href={`/trimiteri/cazuri#${row.id}`} className="font-semibold text-link underline underline-offset-4">
-                  pagina cu toate cazurile
+                <a href={casePath(row.id)} className="font-semibold text-link underline underline-offset-4">
+                  pagina cazului
                 </a>
                 .
               </p>
@@ -120,10 +111,11 @@ export default function CasePanel({
               <p className="text-[15.5px] text-muted">Se încarcă dovada…</p>
             )}
             <p className="mt-6 flex flex-wrap items-center gap-x-6 border-t border-line pt-3 text-sm text-muted">
-              <button type="button" onClick={copy} className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-link hover:underline">
-                {copied ? <Check aria-hidden className="h-4 w-4" /> : <Link2 aria-hidden className="h-4 w-4" />}
-                <span aria-live="polite">{copied ? 'Link copiat' : 'Copiază linkul cazului'}</span>
-              </button>
+              {/* Încărcare întreagă: adresa din bară e deja a cazului, iar o navigare spre ea n-ar schimba nimic. */}
+              <a href={casePath(row.id)} className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-link hover:underline">
+                Pagina cazului
+                <ArrowRight aria-hidden className="h-4 w-4" />
+              </a>
               <span className="tabular-nums">Cazul {row.id}</span>
             </p>
           </div>

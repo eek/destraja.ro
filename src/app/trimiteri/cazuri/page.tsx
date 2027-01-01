@@ -6,10 +6,10 @@ import CaseMark from '@/components/trimiteri/CaseMark';
 import { kindTone, QuoteText } from '@/components/trimiteri/CaseProofBody';
 import TrimiteriNav, { PageTitle } from '@/components/trimiteri/TrimiteriNav';
 import { getCases } from '@/lib/trimiteri';
-import { KIND, KINDS } from '@/lib/trimiteri-list';
+import { casePath, KIND, KINDS } from '@/lib/trimiteri-list';
 
 // Toate cazurile, scrise întregi în pagină: pentru motoarele de căutare, pentru cine n-are JavaScript și pentru Ctrl+F.
-// Rândurile din /trimiteri trimit aici; cu JavaScript, ele deschid panoul.
+// Fiecare caz are și pagina lui (/trimiteri/bc-0055), spre care trimit rândurile din /trimiteri; cu JavaScript, ele deschid panoul.
 
 const DESCRIPTION = 'Lista întreagă a trimiterilor greșite găsite în legi și în proiectele din Parlament, fiecare cu textul citat și cu sursa oficială.';
 
@@ -62,6 +62,9 @@ export default async function CazuriPage() {
                         </blockquote>
                       ))}
                       <p className="mt-1 flex flex-wrap gap-x-5 text-[15px]">
+                        <a href={casePath(r.id)} className={linkCls}>
+                          Pagina cazului
+                        </a>
                         {[...(p.bills ?? []).map((b) => ({ label: b.id, href: b.href })), ...p.links].map((l) => (
                           <a key={l.href} href={l.href} className={linkCls}>
                             {l.label}

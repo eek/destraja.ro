@@ -28,6 +28,18 @@ export interface ChangeDay {
 
 export const CHANGELOG: ChangeDay[] = [
   {
+    date: '2027-01-01',
+    items: [
+      {
+        kind: 'nou',
+        title: 'Fiecare trimitere greșită are pagina ei',
+        text: 'Acum poți trimite cuiva un singur caz: are pagina lui, cu textul exact, sursa oficială și o imagine care apare în WhatsApp sau pe Facebook. Pe pagina unui proiect de lege, cazurile sunt sus, imediat sub titlu. La B687/2026, de exemplu, vezi din prima că trei proiecte vor același alineat din Codul rutier, fiecare cu altă regulă pentru trotinete. Dacă un caz iese de pe listă, pagina lui rămâne și îți spune ce s-a întâmplat.',
+        link: { href: '/trimiteri/bc-0055', label: 'Trei proiecte, același alineat' },
+        shot: { id: '2027-01-01-pagina-cazului', alt: 'Pagina cazului „Trotinete electrice”: B687/2026, Pl-x 267/2026 și Pl-x 672/2026 vor toate art. 70 alin. (2¹) din OUG nr. 195/2002' },
+      },
+    ],
+  },
+  {
     date: '2026-12-27',
     items: [
       {

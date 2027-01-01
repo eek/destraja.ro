@@ -42,6 +42,7 @@ test('candidates: cheile React lipite de adresă și majusculele', () => {
   assert.deepEqual(candidates('/legi/b636-2026-1'), ['/legi/b636-2026']);
   assert.deepEqual(candidates('/legi/B517-2026'), ['/legi/b517-2026']);
   assert.deepEqual(candidates('/camera/PLX-1-2026-2'), ['/camera/plx-1-2026-2', '/camera/plx-1-2026']);
+  assert.deepEqual(candidates('/trimiteri/BC-0055'), ['/trimiteri/bc-0055']);
   assert.deepEqual(candidates('/metodologie'), []);
   assert.deepEqual(candidates('/Agenda'), []);
   // /acte și /documente le servește Worker-ul înaintea fallback-ului; oricum nu le atinge.

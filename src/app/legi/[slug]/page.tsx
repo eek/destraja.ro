@@ -71,8 +71,9 @@ import type { ShareInput } from '@/lib/share';
 import { SITE_URL } from '@/lib/site';
 import { getBillDossier } from '@/lib/open-data';
 import { kitBill, type KitTarget } from '@/lib/opinie';
-import { getVerifiedBillNotices } from '@/lib/trimiteri';
+import { getBillCases, getVerifiedBillNotices } from '@/lib/trimiteri';
 import BillLintNotice from '@/components/trimiteri/BillLintNotice';
+import CaseCallout from '@/components/trimiteri/CaseCallout';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -115,6 +116,7 @@ export default async function BillDetailPage({ params }: PageProps) {
   const mpPages = votes ? await getMpPageSlugs() : new Set<string>();
   const related = await getRelatedActs({ senat: slug });
   const trimiteriNotices = await getVerifiedBillNotices(`/legi/${slug}`);
+  const cases = await getBillCases(`/legi/${slug}`);
   const otherChamber = await nonCanonicalPair(`/legi/${slug}`);
   // Copiile noastre ale PDF-urilor de pe senat.ro (data/documente/manifest.jsonl, servite din R2 la /documente/…).
   const copies = await getDocumentCopies(slug);
@@ -297,6 +299,7 @@ export default async function BillDetailPage({ params }: PageProps) {
               </span>
             </div>
             <h1 className="font-display mt-4 text-[clamp(1.9rem,4.2vw,3rem)] font-normal leading-[1.1]">{c.plainTitle}</h1>
+            <CaseCallout cases={cases} billId={bill.id} />
             <p className="mt-4 text-[17px] leading-7 text-ink sm:text-xl sm:leading-9">
               <Linked text={oneLiner(lite)} slug={slug} />
             </p>

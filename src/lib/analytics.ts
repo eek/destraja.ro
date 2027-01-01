@@ -22,6 +22,8 @@
 // tech_details_open (un detaliu pentru programatori deschis pe /metodologie: topic), source_open (un link spre
 // codul de pe GitHub: link = repo, ai_cli, contributing, security, license_data), bill_share (butonul „Trimite” al unui
 // proiect: bill_id, channel = native, menu, whatsapp, copy; place = header, end; niciodată mesajul sau destinatarul),
+// case_share (la fel, pentru un caz de pe /trimiteri: case_id, channel, place = page, panel), case_open (banda din capul unui
+// proiect, spre pagina cazului: bill_id, case_id),
 // home_azi_open (un rând de pe prima pagină: bill_id, from = termene pentru „Se închide curând” sau lista pentru „Ce e
 // nou”, tier = treapta din ordine; și un rând de pe /termene, from = pagina-termene sau guvern), subscribe_sent are și from (abonare, acasa), mcp_copy (adresa sau o comandă
 // copiată de pe /mcp: item), mcp_open (legătura spre /mcp, „Conectează-ți AI-ul”: from), bill_follow și bill_unfollow

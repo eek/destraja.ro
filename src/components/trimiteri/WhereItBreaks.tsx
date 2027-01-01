@@ -3,7 +3,7 @@
 
 import { ArrowRight } from 'lucide-react';
 import { Container } from '@/components/ui';
-import { KIND, type CaseKind, type CaseRow } from '@/lib/trimiteri-list';
+import { casePath, KIND, type CaseKind, type CaseRow } from '@/lib/trimiteri-list';
 import CaseMark from './CaseMark';
 import css from './cases.module.css';
 
@@ -18,7 +18,7 @@ export default function WhereItBreaks({ examples }: { examples: { row: CaseRow; 
           {examples.map(({ row, text }) => (
             <li key={row.kind}>
               <a
-                href={`/trimiteri/cazuri#${row.id}`}
+                href={casePath(row.id)}
                 data-case={row.id}
                 className="group grid grid-cols-[52px_minmax(0,1fr)] items-center gap-x-4 gap-y-0.5 py-3.5 no-underline transition-colors hover:bg-on-band/5 focus-visible:outline-on-band sm:py-4 md:grid-cols-[72px_minmax(0,17.5rem)_minmax(0,1fr)_24px]"
               >

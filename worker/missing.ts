@@ -4,6 +4,7 @@
 //   /camera/plx-122-2026-0   cheile React de pe paginile parlamentarilor (`${href}-${i}`, până pe 26 noiembrie 2026)
 //                            ajungeau în datele din HTML; Google le-a luat drept adrese și le-a raportat ca 404
 //   /legi/B517-2026          numărul scris cu majuscule, cum apare pe senat.ro
+//   /trimiteri/BC-0055       numărul unui caz, cum scrie pe pagina lui
 //   /camera/plx-747-2026     un proiect al Senatului ajuns la Cameră are o singură pagină, cea de la Senat, iar adresa de la
 //                            Cameră dispare când e legat de el; ținta vine din /date/index-id.json, scris la fiecare build
 //
@@ -11,7 +12,7 @@
 
 import { normalizeId } from '../src/lib/bill-ids';
 
-const SECTIONS = /^\/(legi|camera|parlamentari)\//;
+const SECTIONS = /^\/(legi|camera|parlamentari|trimiteri)\//;
 
 export function candidates(pathname: string): string[] {
   const out: string[] = [];

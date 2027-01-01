@@ -25,6 +25,13 @@ export interface ShareInput {
   canAct?: boolean;
 }
 
+/** Un mesaj gata de trimis: textul, linkul și amândouă la un loc. */
+export interface ShareMessage {
+  text: string;
+  url: string;
+  full: string;
+}
+
 /** Cât poate avea mesajul înainte de link (un tweet, o previzualizare de notificare). */
 export const SHARE_TEXT_MAX = 280;
 
@@ -59,7 +66,7 @@ function cut(s: string, max: number) {
  * Mesajul, fără link (`text`, pentru foaia de partajare a telefonului, care pune linkul separat) și cu link (`full`,
  * pentru WhatsApp). `today` e ziua trimiterii (ISO, ora României).
  */
-export function shareMessage(input: ShareInput, today: string) {
+export function shareMessage(input: ShareInput, today: string): ShareMessage {
   const url = shareUrl(input.url);
   const open = Boolean(input.consultationEnd && input.consultationEnd >= today);
   const tail: string[] = [];
@@ -72,6 +79,13 @@ export function shareMessage(input: ShareInput, today: string) {
 
   const after = ` (${input.number})${lead} ${tail.join(' ')}`;
   const text = `${cut(clean(input.title), SHARE_TEXT_MAX - after.length)}${after}`;
+  return { text, url, full: `${text} ${url}` };
+}
+
+/** Mesajul unui caz de pe /trimiteri: fraza lui (caseMessage din src/lib/trimiteri-list.ts) și linkul paginii lui. */
+export function plainMessage(sentence: string, page: string): ShareMessage {
+  const url = shareUrl(page);
+  const text = cut(sentence.replace(/\s+/g, ' ').trim(), SHARE_TEXT_MAX);
   return { text, url, full: `${text} ${url}` };
 }
 

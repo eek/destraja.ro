@@ -2,7 +2,7 @@
 // deși aproape niciuna nu se schimbă de la o zi la alta. Le ținem în .cache/og, după conținut: cheia e chiar arborele
 // desenat (textele, culorile, cifrele) plus sursa desenului (og.tsx, fonturile), așa că orice schimbare care se vede în
 // imagine o redesenează, iar restul vin din fișier.
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { ReactElement } from 'react';
@@ -40,7 +40,8 @@ export async function ogImage(tree: ReactElement, options: Options): Promise<Res
   }
   const fresh = Buffer.from(await new ImageResponse(tree, options).arrayBuffer());
   await fs.mkdir(DIR, { recursive: true });
-  const tmp = `${file}.${process.pid}.tmp`;
+  // Două pagini pot avea aceeași imagine și o pot desena deodată, în același proces: fiecare cu fișierul ei temporar.
+  const tmp = `${file}.${randomUUID()}.tmp`;
   await fs.writeFile(tmp, fresh);
   await fs.rename(tmp, file);
   return new Response(fresh, { headers: { 'content-type': 'image/png' } });

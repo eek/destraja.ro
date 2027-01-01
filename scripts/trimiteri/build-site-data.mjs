@@ -13,6 +13,7 @@ import { openStore } from './store.mjs';
 import { createTextRefs, billKey } from './text-refs.mjs';
 import { filedOn, readFilings } from './depuneri.mjs';
 import { caseFaults, MAX_HELD } from './case-checks.mjs';
+import { closeCases } from './incheiate.mjs';
 import { ROOT, ACTE_DIR, hasActeArchive, TRIMITERI_CACHE_DIR as OUT_DIR, resolveAuditFile } from './paths.mjs';
 
 // casesOf citește analizele și textele proiectelor din dosarul în care rulează.
@@ -22,6 +23,7 @@ const { casesOf } = await import('../../src/lib/trimiteri.ts');
 const { missingLaws } = await import('../../src/lib/trimiteri-cases.ts');
 
 const TARGET_PATH = path.join(ROOT, 'data/trimiteri.json');
+const CLOSED_PATH = path.join(ROOT, 'data/trimiteri-incheiate.json');
 const HELD_PATH = path.join(OUT_DIR, 'oprite.json');
 
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -341,8 +343,10 @@ const featuredBroken = FEATURED_BROKEN_SPECS.flatMap((spec) => {
 // ─── 2. Auto-referințe verificate pe textele originale din Monitorul Oficial ────────────────────────────────────
 // Definițiile lexicale (Codul vamal art. 4 pct. 17 — Codul Vamal al UE; Legea nr. 161/2003 art. 35 — Convenția de la
 // Budapesta; Legea nr. 72/2016 art. 3 lit. b)) au fost eliminate: sunt formulări legislative/tratate uzuale, nu defecte.
+// `id`: numărul din adresa paginii cazului; cel din rularea de azi (cycles.mjs) se schimbă când apar sau dispar altele.
 const VERIFIED_SELF_REF_SPECS = [
   {
+    id: 'CY-0009',
     match: (c) => c.check === 'self_reference' && c.nodes[0]?.slug === 'lege-265-2022' && c.nodes[0]?.unit_id === 'art-90',
     headline: 'Art. 90 trimite la „cele prevăzute la art. 90”',
     highlight: 'prevăzute la art. 90',
@@ -351,6 +355,7 @@ const VERIFIED_SELF_REF_SPECS = [
     note: 'Legea registrului comerțului: art. 89 enumeră datele pentru societăți, iar art. 90 trimite la el însuși („art. 90”) în loc de art. 89 — lapsus de numerotare prezent chiar din publicarea inițială.',
   },
   {
+    id: 'CY-0007',
     match: (c) =>
       c.check === 'self_reference' && c.nodes[0]?.slug === 'oug-124-2021' && c.nodes[0]?.unit_id === 'art-31/alin-12',
     headline: 'Alin. (12) începe cu „Prevederile alin. (12) nu aduc atingere...”',
@@ -368,7 +373,7 @@ const featuredCycles = VERIFIED_SELF_REF_SPECS.flatMap((spec) => {
     return [];
   }
   return [{
-    id: c.id,
+    id: spec.id,
     check: c.check,
     cycle_length: c.cycle_length,
     kind_label: spec.kind_label,
@@ -604,7 +609,7 @@ const verifiedBillRows = [...billAuditById.values()]
 
 // 4c. Auto-referințe: STRICT cele 2 verificate pe textele originale din Monitorul Oficial
 const verifiedCycleRows = featuredCycles.map((fc) => {
-  const raw = cycleFindings.find((c) => c.id === fc.id);
+  const raw = cycleFindings.find(VERIFIED_SELF_REF_SPECS.find((s) => s.id === fc.id).match);
   return {
     id: fc.id,
     ch: fc.check,
@@ -860,6 +865,25 @@ if (quoteMisses.length) console.warn(`[build-site-data] ATENȚIE: citate fără 
 fs.mkdirSync(path.dirname(TARGET_PATH), { recursive: true });
 // Numerele proiectelor vin din cdep.ro când „PL-x”, când „Pl-x”; pe pagină le scriem la fel peste tot.
 const sameBillIds = (k, v) => (typeof v === 'string' && /bill_id$|^bid?$/.test(k) ? v.replace(/^PL-x\b/, 'Pl-x') : v);
+// Pagina unui caz care iese azi de pe listă rămâne, cu ultima dovadă publicată (incheiate.mjs). Registrele spun care mai sunt
+// adevărate; unul infirmat între timp rămâne fără dovadă.
+const confirmed = new Set([
+  ...audit.items.filter((it) => it.verdict === 'TP' && it.strict_live && !it.de_lamurit).map((it) => it.finding_id),
+  ...FEATURED_BROKEN_SPECS.filter((s) => !rejectedKeys.has(s.natural_key)).map((s) => s.id),
+  ...billAuditById.keys(),
+  ...(conflictAudit?.items ?? []).filter((it) => it.verdict === 'TP').map((it) => it.id),
+  ...VERIFIED_SELF_REF_SPECS.map((s) => s.id),
+]);
+const closed = closeCases({
+  old: fs.existsSync(CLOSED_PATH) ? readJson(CLOSED_PATH) : null,
+  before: fs.existsSync(TARGET_PATH) ? readJson(TARGET_PATH).verified_rows : null,
+  now: verifiedRows,
+  confirmed,
+  held: new Set(faults.keys()),
+  day: new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Bucharest' }),
+});
+fs.writeFileSync(CLOSED_PATH, JSON.stringify(closed, sameBillIds) + '\n', 'utf8');
+console.log(`[build-site-data] Cazuri ieșite de pe listă, cu pagina păstrată: ${Object.keys(closed.cases).length}`);
 fs.writeFileSync(TARGET_PATH, JSON.stringify(payload, sameBillIds) + '\n', 'utf8');
 fs.writeFileSync(REFS_PATH, JSON.stringify(cards) + '\n', 'utf8');
 console.log(`[build-site-data] Fișe pentru trimiterile din fraze: ${Object.keys(cards).length} (${(fs.statSync(REFS_PATH).size / 1024).toFixed(1)} KB)`);

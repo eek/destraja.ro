@@ -2,6 +2,7 @@
 // dar o parte din regula pentru care se dă a fost scoasă de Codul silvic din 2024. Întâi cade bucata, apoi se trage firul.
 
 import { btnPrimary, btnSecondary, Container } from '@/components/ui';
+import { casePath } from '@/lib/trimiteri-list';
 import Wires from './Wires';
 import css from './cases.module.css';
 
@@ -22,7 +23,7 @@ export default function Hero({ caseId }: { caseId: string | null }) {
               Caută o lege
             </a>
             {caseId && (
-              <a href={`/trimiteri/cazuri#${caseId}`} data-case={caseId} className={`${btnSecondary} min-h-12 px-6 text-[15px] max-sm:sr-only`}>
+              <a href={casePath(caseId)} data-case={caseId} className={`${btnSecondary} min-h-12 px-6 text-[15px] max-sm:sr-only`}>
                 Vezi cazul
               </a>
             )}

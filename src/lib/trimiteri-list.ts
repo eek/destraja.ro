@@ -32,6 +32,20 @@ export interface CaseRow {
   text: string;
 }
 
+/** Pagina unui caz: „BC-0055” → /trimiteri/bc-0055. Numărul vine din registrul verificărilor și nu se dă altui caz. */
+export const casePath = (id: string) => `/trimiteri/${id.toLowerCase()}`;
+/** Cazul de la o adresă: din cale (/trimiteri/bc-0055) sau din linkurile trimise până pe 1 ianuarie 2027 (#BC-0055). */
+export const caseIdIn = ({ pathname, hash = '' }: { pathname: string; hash?: string }): string | null =>
+  (pathname.match(/^\/trimiteri\/([a-z]{1,2}-\d+)\/?$/i)?.[1] ?? hash.match(/^#([a-z]{1,2}-\d+)$/i)?.[1])?.toUpperCase() ?? null;
+
+/** „OUG nr. 195/2002 · art. 70 alin. (2¹)” → „OUG nr. 195/2002, art. 70 alin. (2¹)”, pentru o frază. */
+const inWords = (place: string) => place.replaceAll(' · ', ', ');
+const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+
+/** Cazul într-un mesaj, fără link: cine greșește și ce nu se potrivește. */
+export const caseMessage = (r: Pick<CaseRow, 'kind' | 'place' | 'text'>) =>
+  r.kind === 'loc' ? `${r.text.replace(/[.\s]+$/, '')} (${inWords(r.place)}).` : `${inWords(r.place)}: ${lowerFirst(r.text)}`;
+
 /** Adresa unui domeniu: „Păduri și natură” → `paduri-si-natura`. */
 export const topicParam = (topic: string) =>
   topic

@@ -20,6 +20,38 @@ export function freeAfter(anchor, taken, n = 1) {
   return { anchor: segOf({ ...a, idx: last }), units: Array.from({ length: n }, (_, i) => segOf({ ...a, idx: last + 1 + i })) };
 }
 
+/**
+ * Ca freeAfter, dar textul nou se introduce după o prevedere în vigoare (`live`). Când toate cu același număr sunt abrogate
+ * (pct. 22), urcă la cea dinainte (pct. 21, deci pct. 21^1). Null dacă înainte nu e nimic în vigoare.
+ */
+export function freeAfterLive(anchor, taken, live, n = 1) {
+  const a = parseSeg(anchor);
+  const family = (x) => taken.filter((t) => parseSeg(t)?.kind === x.kind && parseSeg(t).base === x.base && live(t));
+  let base = a;
+  let own = family(a);
+  if (!own.length) {
+    const before = taken.slice(0, taken.indexOf(anchor)).findLast((t) => parseSeg(t)?.kind === a.kind && live(t));
+    if (!before) return null;
+    base = parseSeg(before);
+    own = family(base);
+  }
+  return { anchor: own.sort((x, y) => parseSeg(x).idx - parseSeg(y).idx).at(-1), units: freeAfter(segOf(base), taken, n).units };
+}
+
+/**
+ * La sfârșitul listei, după o prevedere abrogată: când alt proiect a cerut deja numărul următor (pct. 23 după pct. 22),
+ * numerotarea continuă după el (pct. 24). `law`: numerele din lege, `reserved`: cele cerute de proiectele dinainte.
+ */
+export function continueList(anchor, law, reserved, n = 1) {
+  const a = parseSeg(anchor);
+  const same = (t) => t?.kind === a.kind;
+  if (law.filter((s) => same(parseSeg(s))).at(-1) !== anchor || !/^\d+$/.test(a.base)) return null;
+  const last = Math.max(0, ...reserved.map(parseSeg).filter((t) => same(t) && !t.idx && /^\d+$/.test(t.base)).map((t) => Number(t.base)));
+  if (last <= Number(a.base)) return null;
+  const seg = (base) => segOf({ kind: a.kind, base: String(base), idx: 0 });
+  return { anchor: seg(last), units: Array.from({ length: n }, (_, i) => seg(last + 1 + i)) };
+}
+
 const NUMBER = { art: String.raw`(?<![\d^(])(\d{1,4}(?:\^\d+)?)(?![\d^)])`, pct: String.raw`(?<![\d^(])(\d{1,3}(?:\^\d+)?)(?![\d^)])`, alin: String.raw`\((\d{1,3}(?:\^\d+)?)\)(?:\^(\d+))?`, lit: String.raw`(?<![\p{L}\d^])([a-zăâîșț](?:\^\d+)?)(?=\))` };
 const INTRO = /(?<!\p{L})se\s+(?:introduc(?:e)?|completeaz[ăa])(?!\p{L})/iu;
 const AFTER = { art: 'art(?:icol(?:ul|ului)?)?', alin: 'alin(?:eat(?:ul|ului)?)?', lit: 'lit(?:er[ae]|ere?i)?', pct: '(?:pct|punct(?:ul|ului)?)' };

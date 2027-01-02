@@ -116,8 +116,15 @@ export default async function MetodaPage() {
             <p className="mt-3 max-w-[72ch] text-[15px] leading-6 text-body">
               La unele cazuri arătăm și cum s-ar corecta fraza. Un program verifică dacă fraza veche e chiar în document, dacă restul ei
               a rămas la fel și dacă locul spre care trimite acum există în lege. Apoi un model AI citește propunerea lângă textul legii.
-              Punem text doar unde corectura e sigură; unde se poate corecta în mai multe feluri, alege inițiatorul sau comisia. E
-              propunerea noastră, nu un text oficial.
+              Unde se poate corecta în mai multe feluri, arătăm fiecare soluție și cine decide. E propunerea noastră, nu un text oficial.
+            </p>
+            <p className="mt-3 max-w-[72ch] text-[15px] leading-6 text-body">
+              Când mai multe proiecte cer același număr, pornim de la cel depus primul la Parlament. Celelalte primesc un număr liber, de
+              obicei al prevederii de dinainte, cu un indice, cum cere{' '}
+              <Link href="/acte/lege-24-2000#art-60" className={linkCls}>
+                Legea nr. 24/2000
+              </Link>
+              .
             </p>
           </div>
           <div className="md:col-span-2">

@@ -1,5 +1,5 @@
-// Textul corectat de pe paginile cazurilor (src/lib/trimiteri-fixes.ts): doar corecturile sigure, iar ce se vede e chiar
-// fraza veche și fraza nouă din registru.
+// Textul corectat de pe paginile cazurilor (src/lib/trimiteri-fixes.ts): corecturile sigure și soluțiile dintre care alege
+// altcineva, iar ce se vede e chiar fraza veche și fraza nouă din registru.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -30,19 +30,22 @@ test('o corectură care schimbă și altceva în frază nu se arată', () => {
 });
 
 test('citatul cuprins deja în fraza de azi nu apare de două ori', () => {
-  const fix = { texts: [{ where: 'x', before: [{ t: 'La ' }, { t: 'art. 5', c: 1 }, { t: ' se abrogă.' }], after: [] }], why: '', sources: [] };
+  const fix = { options: [{ texts: [] }, { texts: [{ where: 'x', before: [{ t: 'La ' }, { t: 'art. 5', c: 1 }, { t: ' se abrogă.' }], after: [] }] }], sources: [] };
   const quote = (t, mark = [0, 2]) => ({ label: 'l', text: t, mark });
   const { quotes } = withFix({ quotes: [quote('…La art. 5 se abrogă.'), quote('Altă frază'), quote('La art. 5', null)] }, fix);
   assert.deepEqual(quotes.map((q) => Boolean(q.inFix)), [true, false, false]);
 });
 
-test('pe site ajung doar corecturile sigure, confirmate și de al doilea model', () => {
+test('pe site ajung corecturile și variantele confirmate și de al doilea model', () => {
   const k = (fel, verificat) => ({ fel, verificat });
   assert.equal(onSite('BV-0001', k('corectura', { parere: 'corect' })), true);
   assert.equal(onSite('BV-0001', k('corectura', { parere: 'incert', raspuns: 'verificat în lege' })), true);
   assert.equal(onSite('BV-0001', k('corectura', { parere: 'incert' })), false);
   assert.equal(onSite('BV-0001', k('corectura', {})), false);
-  assert.equal(onSite('BV-0001', k('variante', { parere: 'corect' })), false);
+  assert.equal(onSite('BC-0001', k('variante', { parere: 'corect' })), true);
+  assert.equal(onSite('BC-0001', k('variante', { parere: 'gresit' })), false);
+  assert.equal(onSite('BC-0001', k('decizie', { parere: 'corect' })), false);
+  assert.equal(onSite('PM-0001', k('variante', { parere: 'corect' })), false);
   assert.equal(onSite('PM-0001', k('corectura', { parere: 'corect' })), false);
 });
 
@@ -55,13 +58,23 @@ test('datele publicate: fiecare corectură e a cazului ei și se vede întreagă
     // Între două publicări un caz poate ieși de pe listă; corectura lui pur și simplu nu se mai arată.
     if (keys.get(id) !== c.cheie) continue;
     const { fix } = proofs[id];
-    assert.ok(fix.texts.length || fix.what, `${id}: fără text și fără ce e de făcut`);
-    assert.equal(fix.texts.length, c.propuneri[0].texte.length, id);
-    for (const [i, t] of c.propuneri[0].texte.entries()) {
-      assert.equal(text(fix.texts[i].before), supText(t.inainte), id);
-      assert.equal(text(fix.texts[i].after), supText(t.dupa), id);
-      assert.ok(marked(fix.texts[i].after).length && marked(fix.texts[i].before).length, id);
+    // Unde alege altcineva se văd toate soluțiile și cine alege; la o corectură sigură, doar ea.
+    assert.equal(fix.options.length, c.fel === 'variante' ? c.propuneri.length : 1, id);
+    assert.equal(Boolean(fix.who), c.fel === 'variante', id);
+    for (const [n, o] of fix.options.entries()) {
+      const { texte } = c.propuneri[n];
+      assert.ok(o.texts.length || o.what, `${id}: fără text și fără ce e de făcut`);
+      assert.equal(o.texts.length, texte.length, id);
+      for (const [i, t] of texte.entries()) {
+        assert.equal(text(o.texts[i].before), supText(t.inainte), id);
+        assert.equal(text(o.texts[i].after), supText(t.dupa), id);
+        assert.ok(marked(o.texts[i].before).length, id);
+        // Când doar se taie ceva, în fraza nouă n-are ce să fie evidențiat.
+        assert.ok(marked(o.texts[i].after).length || t.schimbari.every(([, to]) => !to), id);
+      }
     }
-    assert.doesNotMatch(`${fix.why} ${fix.also ?? ''} ${fix.what ?? ''} ${fix.sources.map((s) => s.label).join(' ')}`, /\^\d|undefined|null|gemini/i, id);
+    const said = [fix.why, fix.who, fix.also, ...fix.options.flatMap((o) => [o.title, o.what]), ...fix.sources.map((s) => s.label)].filter(Boolean).join(' ');
+    assert.doesNotMatch(said, /\^\d|undefined|null|gemini/i, id);
+    assert.doesNotMatch(said, /PL-x/, id);
   }
 });

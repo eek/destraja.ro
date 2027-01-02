@@ -28,6 +28,18 @@ export interface ChangeDay {
 
 export const CHANGELOG: ChangeDay[] = [
   {
+    date: '2027-01-02',
+    items: [
+      {
+        kind: 'nou',
+        title: 'Cum se pot rezolva suprapunerile',
+        text: 'La încă 81 de cazuri de pe /trimiteri, unde sunt mai multe soluții, le vezi acum pe toate și cine decide. La trotinete, de exemplu, trei proiecte cer același număr. Dacă trece întâi Pl-x 267/2026, depus primul, el păstrează alin. (2¹), iar celelalte două primesc alin. (2²) și (2³). Sau comisia le unește într-un singur text. Frazele corectate au buton de copiere. Sunt propunerile noastre, nu texte oficiale.',
+        link: { href: '/trimiteri/bc-0055', label: 'Trotinete: cum se poate rezolva' },
+        shot: { id: '2027-01-02-variante', alt: 'Secțiunea „Cum se poate rezolva” la cazul trotinetelor: numerele pe care le-ar primi Pl-x 672/2026 și B687/2026, cu fraza de azi lângă cea corectată' },
+      },
+    ],
+  },
+  {
     date: '2027-01-01',
     items: [
       {

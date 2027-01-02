@@ -72,12 +72,19 @@ export interface FixPart {
   t: string;
   c?: 1;
 }
-/** Cum s-ar corecta un caz (src/lib/trimiteri-fixes.ts). */
-export interface CaseFix {
-  /** Când nu e un text de schimbat: „Punctul se scoate.” */
+/** O soluție: ce se face și, unde se poate scrie, textul nou. */
+export interface CaseOption {
+  title?: string;
+  /** „Punctul se scoate.” */
   what?: string;
   texts: { where: string; before: FixPart[]; after: FixPart[] }[];
-  why: string;
+}
+/** Cum s-ar corecta un caz (src/lib/trimiteri-fixes.ts). */
+export interface CaseFix {
+  options: CaseOption[];
+  /** Cine alege; lipsește când corectura e sigură. */
+  who?: string;
+  why?: string;
   also?: string;
   sources: { label: string; href: string }[];
 }
@@ -97,7 +104,7 @@ export interface CaseProof {
   bills?: { id: string; href: string; stage: string; text: RefPart[]; pdf?: string }[];
   /** `k`: fișa legii, care știe forma de dinainte de abrogare (TrimRef); până se încarcă, legătura duce la `href`. */
   links: { label: string; href: string; k?: string; main?: true; out?: true }[];
-  /** Textul corectat, la cazurile unde e sigur. */
+  /** Textul corectat sau soluțiile dintre care alege altcineva. */
   fix?: CaseFix;
   /** Cuvinte după care se caută și care nu apar în listă. */
   words: string;

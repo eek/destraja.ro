@@ -11,6 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { REGISTRU, createReader, flat, loadCases, readJson, saveCorrections } from './corecturi.mjs';
 import { DOVEZI } from './corecturi-reguli.mjs';
+import { filedOn } from './depuneri.mjs';
 import { unitLabel } from './verify-conflicts.mjs';
 import { addDays } from '../lib/guvern-termen.mjs';
 
@@ -52,7 +53,7 @@ export function dossier(R, c, k) {
     const at = Math.max(0, whole.indexOf(flat(c.row.rw ?? '')));
     out.push(`Textul cu trimiterea, ${c.source.name}, ${unitLabel(c.source.unit)}: … ${whole.slice(Math.max(0, at - 900), at + 900)} …`);
   }
-  if (c.tip === 'suprapunere') for (const b of c.f.bills) out.push(`Proiectul ${b.bill_id}, depus la ${b.registered ?? '?'}: ${cut(R.point(b.slug, b.form, b.unit_id)?.text ?? b.quote, 1300)}`);
+  if (c.tip === 'suprapunere') for (const b of c.f.bills) out.push(`Proiectul ${b.bill_id}, depus la ${filedOn(b) ?? `o zi pe care n-o știm; înregistrat la Cameră la ${b.registered ?? '?'}`}: ${cut(R.point(b.slug, b.form, b.unit_id)?.text ?? b.quote, 1300)}`);
   // Numerele luate, ca să se vadă că numărul propus e liber.
   const target = c.f?.target;
   if (target?.unit_id && (c.tip === 'suprapunere' || /insert_collision|repealed_unit/.test(c.f.check))) {
@@ -70,7 +71,7 @@ export function dossier(R, c, k) {
   for (const [slug, unit, day] of DOVEZI[`${target?.slug ?? c.row.ts}|${(target?.unit_id ?? c.row.tu ?? '').split('/')[0]}`] ?? []) show(slug, unit, 'De comparat', day ?? null, 7000);
   out.push(`PROPUNEREA (${k.fel}). De ce: ${k.deCe}`);
   for (const p of k.propuneri) {
-    if (p.ce) out.push(`- ${p.ce}`);
+    if (p.ce) out.push(`- ${p.titlu ? `${p.titlu}. ` : ''}${p.ce}`);
     for (const t of p.texte) out.push(`  ${t.unde}`, `  VECHI: ${t.inainte}`, `  NOU: ${t.dupa}`);
   }
   for (const l of k.locuri ?? []) show(k.legeaNoua, l.nou, `Loc asemănător pentru ${unitLabel(l.vechi)}`);

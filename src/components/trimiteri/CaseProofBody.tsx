@@ -131,7 +131,7 @@ export default function CaseProofBody({ id, kind, proof }: { id: string; kind: C
           </blockquote>
         </figure>
       ))}
-      {proof.fix && <CaseFix id={id} fix={proof.fix} />}
+      {proof.fix && !proof.bills && <CaseFix id={id} fix={proof.fix} />}
       {proof.bills && (
         <ul className="divide-y divide-line border-y border-line">
           {proof.bills.map((b) => (
@@ -158,6 +158,8 @@ export default function CaseProofBody({ id, kind, proof }: { id: string; kind: C
           ))}
         </ul>
       )}
+      {/* La suprapuneri, soluțiile numesc proiectele de mai sus. */}
+      {proof.fix && proof.bills && <CaseFix id={id} fix={proof.fix} rule={false} />}
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
         <RefLink k={main.k} fallback={main.href} className={main.main ? `${btnPrimary} min-h-12 px-5 text-[15px]` : linkCls}>
           {main.label}

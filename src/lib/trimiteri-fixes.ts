@@ -1,5 +1,5 @@
-// Textul corectat al unui caz: fraza de azi lângă cea îndreptată, cu ce s-a schimbat. Datele vin din
-// data/trimiteri-corecturi.json (scripts/trimiteri/corecturi.mjs), unde ajung doar corecturile sigure.
+// Textul corectat al unui caz: fraza de azi lângă cea îndreptată, cu ce s-a schimbat. Unde sunt mai multe soluții, toate, cu
+// cine alege. Datele vin din data/trimiteri-corecturi.json (scripts/trimiteri/corecturi.mjs).
 
 import { formatUnitId, shortCite, supText, type TrimiteriData } from './trimiteri-shared';
 import type { CaseFix, CaseProof, FixPart } from './trimiteri-list';
@@ -7,9 +7,11 @@ import type { CaseFix, CaseProof, FixPart } from './trimiteri-list';
 export interface Correction {
   /** Cheia semnalării: dacă numărul cazului ajunge la altă greșeală, corectura nu se mai arată. */
   cheie: string;
+  fel: 'corectura' | 'variante';
   deCe: string;
+  cine?: string;
   atentie?: string;
-  propuneri: { ce?: string; texte: { unde: string; inainte: string; dupa: string; schimbari: [string, string][] }[] }[];
+  propuneri: { titlu?: string; ce?: string; texte: { unde: string; inainte: string; dupa: string; schimbari: [string, string][] }[] }[];
   surse: { lege: string; nume: string; prevedere: string | null }[];
 }
 export interface Corrections {
@@ -78,14 +80,19 @@ const lawShort = (name: string) => shortCite(name).replace(/^(Codul (?!silvic).+
 const shown = (parts: FixPart[]) => parts.map((p) => ({ ...p, t: supText(p.t) }));
 
 export function caseFix(c: Correction): CaseFix {
-  const [p] = c.propuneri;
+  const choice = c.fel === 'variante';
   return {
-    ...(p.ce ? { what: p.ce } : {}),
-    texts: p.texte.map((t) => {
-      const parts = fixParts(t.inainte, t.dupa, t.schimbari);
-      return { where: plain(shortCite(t.unde)), before: shown(parts.before), after: shown(parts.after) };
-    }),
-    why: plain(c.deCe),
+    options: (choice ? c.propuneri : c.propuneri.slice(0, 1)).map((p) => ({
+      ...(p.titlu ? { title: p.titlu } : {}),
+      ...(p.ce ? { what: plain(p.ce) } : {}),
+      texts: p.texte.map((t) => {
+        const parts = fixParts(t.inainte, t.dupa, t.schimbari);
+        return { where: plain(shortCite(t.unde)), before: shown(parts.before), after: shown(parts.after) };
+      }),
+    })),
+    ...(choice && c.cine ? { who: c.cine } : {}),
+    // La suprapuneri, chiar fraza cazului spune de ce: proiectele cer același număr.
+    ...(c.cheie.startsWith('concurrent_') ? {} : { why: plain(c.deCe) }),
     ...(c.atentie ? { also: plain(c.atentie) } : {}),
     sources: c.surse.map((s) => ({
       label: s.prevedere ? `${lawShort(s.nume)}, ${formatUnitId(s.prevedere)}` : lawShort(s.nume),
@@ -100,6 +107,7 @@ export const caseKeys = ({ verified_rows: v }: Pick<TrimiteriData, 'verified_row
     ...v.broken.map((r) => [r.id, [r.ch, r.ss, r.su, r.ts, r.tu ?? ''].join('|')] as const),
     ...v.cycles.map((r) => [r.id, ['self_reference', r.ns[0].s, r.ns[0].u].join('|')] as const),
     ...v.bills.map((r) => [r.id, [r.ch, r.bs, r.ts, r.tu ?? ''].join('|')] as const),
+    ...(v.conflicts ?? []).map((r) => [r.id, [r.conflict_kind, r.target_slug, r.target_unit, r.bills.map((b) => b.slug).sort().join(',')].join('|')] as const),
   ]);
 
 /** Textul fără tăieturile „…” de la capete și cu spațiile la fel, ca să comparăm două citate. */
@@ -107,6 +115,6 @@ const bare = (s: string) => s.replace(/\s+/g, ' ').replace(/^[…\s]+|[…\s]+$/
 
 /** Dovada cu textul corectat. Citatul cuprins deja în „Cum scrie azi” e însemnat, ca pagina cazului să nu-l arate de două ori. */
 export function withFix(proof: CaseProof, fix: CaseFix): CaseProof {
-  const old = fix.texts.map((t) => bare(t.before.map((p) => p.t).join('')));
+  const old = fix.options.flatMap((o) => o.texts).map((t) => bare(t.before.map((p) => p.t).join('')));
   return { ...proof, quotes: proof.quotes.map((q) => (q.mark && old.some((t) => t.includes(bare(q.text))) ? { ...q, inFix: 1 } : q)), fix };
 }

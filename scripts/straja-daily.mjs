@@ -1396,8 +1396,8 @@ async function upkeep() {
       log(`Proiectele ministerelor: ${r.proiecte} citite, ${r.semnalari} semnalări (${r.noi} noi: ${r.tp} confirmate, ${r.fp} infirmate, ${r.nesigure} nesigure, ${r.erori} erori)`);
     } else if (!pm.ok) log('Trimiterile din proiectele ministerelor: pasul a eșuat; registrul rămâne cel de ieri');
 
-    // Textul corectat pentru fiecare greșeală, citit și de un al doilea model. Paginile cazurilor le arată doar pe cele sigure
-    // (data/trimiteri-corecturi.json). Se citesc doar corecturile noi sau schimbate, cel mult 30 pe zi.
+    // Textul corectat pentru fiecare greșeală, citit și de un al doilea model. Paginile cazurilor arată ce a fost confirmat,
+    // corecturi sigure și variante (data/trimiteri-corecturi.json). Se citesc doar corecturile noi sau schimbate, cel mult 30 pe zi.
     const kw = await step('Corecturile pentru trimiteri', 'node', ['scripts/trimiteri/corecturi.mjs', '--scrie']);
     if (kw.ok) await step('Citirea corecturilor', 'node', ['scripts/trimiteri/citire-corecturi.mjs', '--max=2']);
     else log('Corecturile pentru trimiteri: pasul a eșuat; registrul rămâne cel de ieri');

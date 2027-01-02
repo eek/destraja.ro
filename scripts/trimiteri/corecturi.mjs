@@ -6,7 +6,7 @@
 //   --scrie: scrie registrul întreg, .cache/trimiteri/corecturi.json, și ce arată site-ul, data/trimiteri-corecturi.json;
 //   păstrează citirile făcute de model pentru corecturile neschimbate.
 //
-// Pe site ajung doar corecturile sigure, citite și de al doilea model (onSite). Variantele, deciziile și proiectele
+// Pe site ajung corecturile sigure și variantele, citite și de al doilea model (onSite). Deciziile fără text și proiectele
 // ministerelor rămân în registrul de pe calculator: tot ce e în data/ ajunge pe GitHub.
 //
 // Ce iese (cheia e numărul cazului, BC-0055):
@@ -14,7 +14,7 @@
 //   fel        „corectura”: textul bun e sigur; „variante”: măcar una are text, dar alege altcineva; „decizie”: nicio variantă
 //              nu se poate scrie fără cineva care hotărăște
 //   deCe       de ce e greșit și de unde vine textul nou
-//   propuneri  [{ ce?, texte: [{ unde, proiect?, inainte, dupa, schimbari: [[din, in]] }] }]
+//   propuneri  [{ titlu?, ce?, texte: [{ unde, proiect?, inainte, dupa, schimbari: [[din, in]] }] }]
 //   cine       cine hotărăște, la variante și decizii
 //   atentie    ce mai trebuie schimbat sau verificat odată cu textul
 //   locuri     la un proiect scris pe o lege înlocuită: unde e azi fiecare prevedere, după asemănarea textului
@@ -30,10 +30,11 @@ import { openStore } from './store.mjs';
 import { buildActIndex, extractReferences, findActMentions } from './resolver.mjs';
 import { checkUnitPath } from './doc.mjs';
 import { allUnits, likeness, nearest, parsedDoc } from './succesoare.mjs';
-import { anchorSeg, freeAfter, insertedSegs, parseSeg, renumberHeader } from './numerotare.mjs';
+import { anchorSeg, continueList, freeAfter, freeAfterLive, insertedSegs, parseSeg, renumberHeader } from './numerotare.mjs';
 import { ACTE, ATENTIE, CAZURI, CHEI, INCA, MUTAT_IN, MUTATE, RASPUNSURI } from './corecturi-reguli.mjs';
 import { readBillFormText } from './lint-bills.mjs';
 import { unitLabel } from './verify-conflicts.mjs';
+import { filedOn, readFilings, refreshFilings } from './depuneri.mjs';
 import { addDays } from '../lib/guvern-termen.mjs';
 
 register('../lib/ts-resolve.mjs', import.meta.url);
@@ -57,6 +58,12 @@ const ending = (name) => (/^Codul/.test(name) ? '' : 'ă');
 const list = (ids) => {
   const tail = ids.slice(1).map((u) => unitLabel(u.split('/').at(-1)));
   return [Place(ids[0]), ...tail.slice(0, -1)].join(', ') + (tail.length ? ` și ${tail.at(-1)}` : '');
+};
+/** Numerele unui proiect, unul după altul: „alin. (3^1)”, „alin. (3^1) și (3^2)”, „alin. (3^1)-(3^3)”. */
+export const numbers = (segs) => {
+  const first = unitLabel(segs[0]);
+  const last = unitLabel(segs.at(-1)).replace(/^\S+\s/, '');
+  return segs.length === 1 ? first : `${first}${segs.length === 2 ? ' și ' : '-'}${last}`;
 };
 /** „Art. 5 alin. (2)”, la început de frază. */
 const Place = (uid) => unitLabel(uid).replace(/^./, (x) => x.toUpperCase());
@@ -167,7 +174,10 @@ function renumber(R, slug, target, header, reserved = []) {
   const digits = /^([a-z]+)-(\d{1,2})(\d)$/.exec(written);
   const anchor = !taken.includes(written) && digits && taken.includes(`${digits[1]}-${digits[2]}^${digits[3]}`) ? `${digits[1]}-${digits[2]}^${digits[3]}` : written;
   if (!taken.includes(anchor)) return null;
-  const free = freeAfter(anchor, taken, asked.length);
+  // Legile nu adaugă după un text abrogat: numim ultima prevedere în vigoare de dinainte. Ce cer celelalte proiecte e ca și adoptat.
+  const live = (seg) => reserved.includes(seg) || R.unit(slug, [parent, seg].filter(Boolean).join('/')).status === 'ok';
+  const free = (live(anchor) ? null : continueList(anchor, R.taken(slug, parent), reserved, asked.length)) ?? freeAfterLive(anchor, taken, live, asked.length);
+  if (!free) return null;
   const out = renumberHeader(header, asked.map((s, i) => [s, free.units[i]]), [written, free.anchor]);
   return out && { inainte: header, dupa: out.text, schimbari: out.changes, asked, numere: free.units, parent, scris: anchor === written ? null : [written, anchor] };
 }
@@ -210,9 +220,14 @@ function takenNumber(R, f, reservedByBill) {
   };
 }
 
-function conflict(R, c) {
+/** `filed`: ziua depunerii unui proiect, și cea de la Senat, sau null când n-o știm (depuneri.mjs). */
+export function conflict(R, c, filed = filedOn) {
   const place = unitLabel(c.target.unit_id);
-  const order = [...c.bills].sort((a, b) => (a.registered ?? '9999').localeCompare(b.registered ?? '9999') || a.slug.localeCompare(b.slug, 'ro', { numeric: true }));
+  // Un proiect venit de la Senat a fost depus înainte să ajungă la Cameră. Cât timp nu știm toate zilele, nu spunem cine a fost primul.
+  const days = new Map(c.bills.map((b) => [b, filed(b)]));
+  const known = [...days.values()].every(Boolean);
+  const dayOf = (b) => (known ? days.get(b) : b.registered) ?? '9999';
+  const order = [...c.bills].sort((a, b) => dayOf(a).localeCompare(dayOf(b)) || a.slug.localeCompare(b.slug, 'ro', { numeric: true }));
   const now = R.unit(c.target.slug, c.target.unit_id).status;
   const surse = [[c.target.slug, c.conflict_kind === 'concurrent_insert_collision' || !['ok', 'repealed'].includes(now) ? null : c.target.unit_id, now === 'repealed' && 'abrogat']];
   const atentie = now === 'repealed' && c.conflict_kind !== 'concurrent_insert_collision' ? { atentie: `În lege, ${place} e deja ${/\/lit-/.test(c.target.unit_id) ? 'abrogată' : 'abrogat'}.` } : {};
@@ -238,6 +253,7 @@ function conflict(R, c) {
   const parent = c.target.unit_id.split('/').slice(0, -1).join('/');
   const inLaw = R.taken(c.target.slug, parent);
   let kept = null;
+  const given = [];
   for (const b of order) {
     const header = headerOf(R.point(b.slug, b.form, b.unit_id)?.text ?? b.quote);
     const asked = insertedSegs(header, c.target.unit_id);
@@ -246,21 +262,28 @@ function conflict(R, c) {
       reserved.push(...asked);
       liber.push(...asked.map((s) => [c.target.slug, [parent, s].filter(Boolean).join('/')]));
       kept ??= b;
+      given.push(`${b.bill_id} păstrează ${numbers(asked)}`);
       continue;
     }
     const r = renumber(R, c.target.slug, c.target.unit_id, header, reserved);
     if (!r) return byHandOnly;
     reserved.push(...r.numere);
+    given.push(`${b.bill_id} primește ${numbers(r.numere)}`);
     liber.push(...r.numere.map((s) => [c.target.slug, [parent, s].filter(Boolean).join('/')]));
     texte.push({ unde: `${b.bill_id}, ${b.unit_label}`, proiect: b.slug, inainte: r.inainte, dupa: r.dupa, schimbari: r.schimbari });
   }
   if (!texte.length) return byHandOnly;
+  const all = (xs) => (xs.length === 1 ? xs[0] : `${xs.slice(0, -1).join(', ')}, iar ${xs.at(-1)}`);
+  const ce =
+    kept === order[0]
+      ? `Dacă trece întâi ${given[0].replace(' păstrează ', `${known && dayOf(order[0]) < dayOf(order[1]) ? ', depus primul,' : ','} el păstrează `)}. ${all(given.slice(1))}.`
+      : `${kept ? '' : 'Numărul e luat și în lege, deci toate iau numere noi. '}Dacă trec în ${known ? 'ordinea în care au fost depuse' : 'ordinea aceasta'}, ${all(given)}.`;
   return {
     fel: 'variante',
     deCe: `Proiectele cer același număr, ${place}, pentru texte diferite. Două prevederi nu pot avea același număr.`,
     propuneri: [
-      { ce: kept ? `Primul adoptat păstrează numărul. Dacă trece întâi ${kept.bill_id}, depus primul, ${texte.length > 1 ? 'celelalte se scriu' : 'celălalt se scrie'} așa:` : 'Numărul e luat și în lege, deci toate iau indici liberi. Dacă trec în ordinea în care au fost depuse, se scriu așa:', texte },
-      { ce: 'Dacă textele vor să rezolve aceeași problemă, comisia le unește într-unul singur.', texte: [] },
+      { titlu: 'Numere diferite', ce, texte },
+      { titlu: 'Un singur text', ce: 'Dacă proiectele vor să rezolve aceeași problemă, comisia le unește.', texte: [] },
     ],
     cine: COMISII,
     atentie: 'Numărul se schimbă și în textul propus, și oriunde proiectul trimite la el.',
@@ -511,8 +534,8 @@ export function checkCorrection(R, c, k) {
 /** Semnătura textului propus: o corectură schimbată se citește din nou. */
 export const signature = (k) => createHash('sha256').update(JSON.stringify([k.fel, k.deCe, k.propuneri, k.cine ?? null, k.atentie ?? null])).digest('hex').slice(0, 12);
 
-/** Se arată pe pagina cazului: textul bun e sigur, iar al doilea model l-a confirmat ori i-am răspuns din textul legii. */
-export const onSite = (id, k) => !id.startsWith('PM-') && k.fel === 'corectura' && (k.verificat.parere === 'corect' || Boolean(k.verificat.raspuns));
+/** Se arată pe pagina cazului: are un text de propus, iar al doilea model l-a confirmat ori i-am răspuns din textul legii. */
+export const onSite = (id, k) => !id.startsWith('PM-') && ['corectura', 'variante'].includes(k.fel) && (k.verificat.parere === 'corect' || Boolean(k.verificat.raspuns));
 
 /** Registrul întreg și partea lui publică. */
 export function saveCorrections(data) {
@@ -532,6 +555,8 @@ export function buildCorrections({ acteDir = ACTE_DIR, dataDir = DATA_DIR, cache
   const cases = loadCases({ dataDir, cacheDir });
   const cazuri = {};
   const fara = [];
+  const filings = readFilings();
+  const filed = (b) => filedOn(b, { items: filings, dataDir });
   const reserved = new Map();
   const wanted = new Map();
   const byKey = new Map(Object.entries(CHEI).map(([id, key]) => [key, id]));
@@ -547,7 +572,7 @@ export function buildCorrections({ acteDir = ACTE_DIR, dataDir = DATA_DIR, cache
       if ((c.tip === 'proiect' || c.tip === 'suprapunere') && !c.f) throw new Error('semnalarea nu mai apare în verificarea de azi');
       let k = null;
       if (rule) k = byHand(R, c, rule);
-      else if (c.tip === 'suprapunere') k = conflict(R, c.f);
+      else if (c.tip === 'suprapunere') k = conflict(R, c.f, filed);
       else if (c.tip === 'proiect') {
         if (c.f.check === 'bill_insert_collision') k = takenNumber(R, c.f, reserved);
         else if (c.f.check === 'bill_targets_repealed_unit') k = repealedUnit(R, c.f);
@@ -605,13 +630,15 @@ export function buildCorrections({ acteDir = ACTE_DIR, dataDir = DATA_DIR, cache
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   const day = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Bucharest' });
+  // Ziua depunerii la Senat, pentru proiectele care cer același număr: soluția începe cu cel depus primul.
+  if (args.includes('--scrie')) await refreshFilings(loadCases().filter((c) => c.f?.conflict_kind === 'concurrent_insert_collision').flatMap((c) => c.f.bills));
   const r = buildCorrections({ day, previous: knownCorrections() });
   const only = args.find((a) => a.startsWith('--arata='))?.slice(8).split(',');
   for (const [id, k] of Object.entries(r.cazuri)) {
     if (!only?.some((o) => id.startsWith(o))) continue;
     console.log(`\n${id} [${k.fel}] ${k.deCe}`);
     for (const p of k.propuneri) {
-      if (p.ce) console.log(`  • ${p.ce}`);
+      if (p.ce) console.log(`  • ${p.titlu ? `${p.titlu}. ` : ''}${p.ce}`);
       for (const t of p.texte) console.log(`    ${t.unde}\n    − ${t.inainte}\n    + ${t.dupa}`);
     }
     if (k.locuri) console.log(`  locuri: ${k.locuri.map((l) => `${l.vechi}→${l.nou} ${l.asemanare}`).join('; ')}`);

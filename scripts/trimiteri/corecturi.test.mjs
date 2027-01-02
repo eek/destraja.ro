@@ -3,10 +3,10 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { TEST_ACTE_DIR } from './paths.mjs';
-import { anchorSeg, freeAfter, insertedSegs, renumberHeader } from './numerotare.mjs';
+import { anchorSeg, continueList, freeAfter, freeAfterLive, insertedSegs, renumberHeader } from './numerotare.mjs';
 import { likeness } from './succesoare.mjs';
 import { ATENTIE, CAZURI, CHEI, RASPUNSURI } from './corecturi-reguli.mjs';
-import { CORECTURI, applyChanges, checkCorrection, createReader, excerpt, restUnchanged, signature } from './corecturi.mjs';
+import { CORECTURI, applyChanges, checkCorrection, conflict, createReader, excerpt, numbers, restUnchanged, signature } from './corecturi.mjs';
 import { applyAnswers, needsReading, parseAnswers } from './citire-corecturi.mjs';
 
 /** Antetul renumerotat, cum îl face corecturi.mjs. */
@@ -38,6 +38,19 @@ describe('numărul unei prevederi noi', () => {
   it('un număr abrogat nu se dă din nou', () => {
     assert.deepEqual(freeAfter('art-18', ['art-18', 'art-18^1', 'art-18^2', 'art-18^3']), { anchor: 'art-18^3', units: ['art-18^4'] });
   });
+  it('nu adaugă după un text abrogat, dar nici nu-i dă numărul din nou', () => {
+    const live = (...dead) => (s) => !dead.includes(s);
+    assert.deepEqual(freeAfterLive('art-18', ['art-18', 'art-18^1', 'art-18^2', 'art-18^3', 'art-19'], live('art-18^2', 'art-18^3')), { anchor: 'art-18^1', units: ['art-18^4'] });
+    assert.deepEqual(freeAfterLive('pct-22', ['pct-20', 'pct-21', 'pct-22', 'pct-23'], live('pct-22')), { anchor: 'pct-21', units: ['pct-21^1'] });
+    assert.deepEqual(freeAfterLive('alin-2', ['alin-1', 'alin-2', 'alin-2^1'], live(), 2), { anchor: 'alin-2^1', units: ['alin-2^2', 'alin-2^3'] });
+    assert.equal(freeAfterLive('alin-1', ['alin-1', 'alin-2'], live('alin-1')), null);
+  });
+  it('la sfârșitul listei, după un text abrogat, continuă numerotarea celuilalt proiect', () => {
+    assert.deepEqual(continueList('pct-22', ['pct-21', 'pct-22'], ['pct-23']), { anchor: 'pct-23', units: ['pct-24'] });
+    assert.equal(continueList('pct-22', ['pct-21', 'pct-22', 'pct-23'], ['pct-24']), null);
+    assert.equal(continueList('pct-22', ['pct-21', 'pct-22'], []), null);
+    assert.equal(continueList('lit-x', ['lit-y', 'lit-x'], ['lit-z']), null);
+  });
   it('numărul legii din antet nu se ia drept articol', () => {
     const h = 'Art. I Legea nr. 61/1993 privind alocația de stat pentru copii se completează după articolul 3 cu un nou articol, articolul 3^1, cu următorul cuprins:';
     const r = renumber(h, 'art-3^1', ['art-3', 'art-3^1']);
@@ -66,6 +79,48 @@ describe('fraza corectată', () => {
     const a = 'Dispozițiile art. 4 din Codul penal sunt aplicabile și atunci când, în urma unei decizii a Curții Constituționale, o faptă nu mai întrunește elementele constitutive';
     assert.ok(likeness(a, a.replace('o faptă', 'o faptă determinată')) > 0.8);
     assert.ok(likeness(a, 'Cuantumul bursei sociale se aprobă prin hotărâre a Guvernului, la propunerea ministerului') < 0.2);
+  });
+});
+
+describe('proiecte care cer același număr', () => {
+  const ask = { 'plx-2-2026': 'alin. (4)', 'b9-2026': 'alin. (4)', 'plx-7-2026': 'alineate, alin. (4) și (5)' };
+  const body = { 'plx-2-2026': 'Trotinetele se înmatriculează la primăria din localitate.', 'b9-2026': 'Bursa de merit se dă elevilor cu medii mari, în fiecare lună.', 'plx-7-2026': 'Cabinetele medicale trimit rapoarte despre vaccinuri și rețete.' };
+  const R = {
+    unit: (_, uid) => ({ status: uid === 'art-70/alin-4' ? 'missing' : 'ok' }),
+    taken: () => ['alin-1', 'alin-2', 'alin-3'],
+    point: (slug) => ({ text: `1. La articolul 70, după alineatul (3) se introduce un nou ${/^alineate/.test(ask[slug]) ? ask[slug] : `alineat, ${ask[slug]}`}, cu următorul cuprins: „${body[slug]}”` }),
+  };
+  const bill = (slug, registered) => ({ slug, bill_id: slug.replace(/^plx-(\d+)-/, 'Pl-x $1/').replace(/^b(\d+)-/, 'B$1/'), unit_label: 'Art. I pct. 1', registered });
+  const c = (...bills) => ({ conflict_kind: 'concurrent_insert_collision', divergent_texts: true, target: { slug: 'oug-195-2002', unit_id: 'art-70/alin-4' }, bills });
+  const a = bill('plx-2-2026', '2026-02-10');
+  const b = bill('b9-2026', '2026-01-20');
+  const d = bill('plx-7-2026', '2026-03-01');
+  const first = (k) => k.propuneri[0];
+
+  it('începe cu cel depus primul, chiar dacă a ajuns mai târziu la Cameră', () => {
+    const k = conflict(R, c(a, b), (x) => (x === a ? '2025-10-01' : x.registered));
+    assert.equal(k.fel, 'variante');
+    assert.equal(first(k).titlu, 'Numere diferite');
+    assert.equal(first(k).ce, 'Dacă trece întâi Pl-x 2/2026, depus primul, el păstrează alin. (4). B9/2026 primește alin. (3^1).');
+    assert.deepEqual(first(k).texte.map((t) => t.proiect), ['b9-2026']);
+    assert.ok(k.cine);
+  });
+  it('fără toate zilele de depunere, nu spune cine a fost primul', () => {
+    const k = conflict(R, c(a, b), (x) => (x === a ? null : x.registered));
+    assert.equal(first(k).ce, 'Dacă trece întâi B9/2026, el păstrează alin. (4). Pl-x 2/2026 primește alin. (3^1).');
+  });
+  it('trei proiecte: fiecare cu numerele lui, fără suprapuneri', () => {
+    const k = conflict(R, c(a, b, d), (x) => x.registered);
+    assert.equal(first(k).ce, 'Dacă trece întâi B9/2026, depus primul, el păstrează alin. (4). Pl-x 2/2026 primește alin. (3^1), iar Pl-x 7/2026 primește alin. (3^2) și (3^3).');
+    assert.match(first(k).texte[1].dupa, /după alineatul \(3\^1\) se introduce .* alin\. \(3\^2\) și \(3\^3\)/);
+  });
+  it('numărul luat și în lege: toate primesc numere noi', () => {
+    const k = conflict({ ...R, taken: () => ['alin-3', 'alin-4'] }, c(a, b), (x) => x.registered);
+    assert.equal(first(k).ce, 'Numărul e luat și în lege, deci toate iau numere noi. Dacă trec în ordinea în care au fost depuse, B9/2026 primește alin. (3^1), iar Pl-x 2/2026 primește alin. (3^2).');
+  });
+  it('scrie un șir de numere pe scurt', () => {
+    assert.equal(numbers(['lit-u^1']), 'lit. u^1)');
+    assert.equal(numbers(['art-6^2', 'art-6^3', 'art-6^4']), 'art. 6^2-6^4');
   });
 });
 
@@ -106,7 +161,7 @@ describe('registrul de corecturi', () => {
       for (const t of k.propuneri.flatMap((p) => p.texte)) if (t.schimbari[0][0] !== t.inainte) assert.ok(restUnchanged(t.inainte, t.dupa, t.schimbari), id);
   });
   it('nu rămâne o corectură publicabilă pe care al doilea model a găsit-o greșită', () => {
-    for (const [id, k] of Object.entries(data.cazuri)) if (k.fel === 'corectura') assert.notEqual(k.verificat.parere === 'gresit' && !k.verificat.raspuns, true, id);
+    for (const [id, k] of Object.entries(data.cazuri)) assert.notEqual(k.verificat.parere === 'gresit' && !k.verificat.raspuns, true, id);
   });
   it('regulile scrise de mână trimit la cazuri care există', () => {
     for (const r of Object.values(CAZURI)) if (r.la) assert.ok(CAZURI[r.la]);
